@@ -1,0 +1,115 @@
+---
+import Slide from '../Slide.astro';
+import { project, totalSlides } from '../../data/slides';
+
+const decisions = [
+  'Postgres con PostGIS antes que cualquier atajo de cercanía',
+  'Una historia que sobrevive al borrado del chat',
+  'Un código en la puerta como única prueba de la visita',
+  'Una reseña que se escribe una vez, atada a un hecho',
+  'Cobrar la suscripción fuera de la app, como exigen las tiendas',
+];
+---
+
+<Slide id="cierre" matter="Cierre">
+  <div class="cover">
+    <div class="stack">
+      <p class="kicker">Cierre · 02</p>
+      <h2 class="pull">
+        El oficio ya existía.<br />
+        Lo que construimos fue <em>la prueba</em>.
+      </h2>
+      <p class="lede">
+        MOFI no inventó el mercado de oficios: le agregó identidad verificada,
+        visitas que se pueden probar, reseñas que no se negocian y una forma de
+        cobrar que las tiendas permiten.
+      </p>
+
+      <div class="stack stack--tight">
+        <p class="kicker kicker--ink">Cinco decisiones que sostienen la app</p>
+        <ul class="list">
+          {decisions.map((d) => <li>{d}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card card--sunk">
+        <p class="card__kicker">Ficha del proyecto</p>
+        <dl class="cierre">
+          <div>
+            <dt>Proyecto</dt>
+            <dd>{project.name} · {project.longName}</dd>
+          </div>
+          <div>
+            <dt>Cátedra</dt>
+            <dd>{project.chair}</dd>
+          </div>
+          <div>
+            <dt>Carrera</dt>
+            <dd>{project.career}</dd>
+          </div>
+          <div>
+            <dt>Universidad</dt>
+            <dd>{project.university}</dd>
+          </div>
+          <div>
+            <dt>Repositorios</dt>
+            <dd>{project.repos}</dd>
+          </div>
+          <div>
+            <dt>Autores</dt>
+            <dd>{project.authors}</dd>
+          </div>
+          <div>
+            <dt>Diapositivas</dt>
+            <dd>{totalSlides} · versión {project.version}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <p class="mono">Gracias. Preguntas.</p>
+
+      <div class="dim">
+        <span class="dim__line"></span>
+        <span class="dim__label">Fin de la presentación</span>
+        <span class="dim__line"></span>
+      </div>
+    </div>
+  </div>
+</Slide>
+
+<style>
+  .cierre {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    font-size: var(--fs-small);
+  }
+
+  .cierre > div {
+    display: grid;
+    grid-template-columns: 6.4rem minmax(0, 1fr);
+    gap: 8px;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--rule-faint);
+  }
+
+  .cierre > div:last-child {
+    border-bottom: 0;
+  }
+
+  .cierre dt {
+    font-family: var(--mono);
+    font-size: var(--fs-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    align-self: center;
+  }
+
+  .cierre dd {
+    margin: 0;
+    color: var(--ink);
+  }
+</style>

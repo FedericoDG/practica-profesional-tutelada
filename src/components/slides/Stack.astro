@@ -1,0 +1,83 @@
+---
+import Slide from '../Slide.astro';
+import { kickerNumber } from '../../data/slides';
+---
+
+<Slide id="stack" matter="Stack y decisiones">
+  <div class="stack">
+    <p class="kicker">Decisión técnica · {kickerNumber('stack')}</p>
+    <h2 class="pull">Elegir es también descartar.</h2>
+    <p class="lede">
+      Cada fila es una decisión que tomamos y la alternativa que dejamos afuera.
+      Si no hay una alternativa concreta descartada, no es una decisión: es una
+      costumbre.
+    </p>
+  </div>
+
+  <div class="tablewrap">
+    <table class="spec">
+      <thead>
+        <tr>
+          <th scope="col">Pieza</th>
+          <th scope="col">Elegimos</th>
+          <th scope="col">Descartamos</th>
+          <th scope="col">Por qué</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Lenguaje</td>
+          <td>TypeScript 5.9 en todo el stack web</td>
+          <td>JavaScript suelto</td>
+          <td>Un solo lenguaje y tipos compartidos entre API y panel.</td>
+        </tr>
+        <tr>
+          <td>API</td>
+          <td>Express 5</td>
+          <td>NestJS</td>
+          <td>Nest traía ceremonia (módulos, decoradores, DI) que no íbamos a mantener. Express se lee de arriba a abajo.</td>
+        </tr>
+        <tr>
+          <td>ORM</td>
+          <td>Prisma 6.19</td>
+          <td>TypeORM · SQL a mano</td>
+          <td>Migraciones versionadas y tipos generados. El SQL crudo queda reservado para geoespacial.</td>
+        </tr>
+        <tr>
+          <td>Base</td>
+          <td>PostgreSQL + PostGIS</td>
+          <td>MySQL · MongoDB</td>
+          <td>Necesitábamos distancia real (<span class="mono-cell">ST_DWithin</span>) y transacciones. Mongo no resuelve ni una ni otra.</td>
+        </tr>
+        <tr>
+          <td>Mobile</td>
+          <td>Flutter</td>
+          <td>React Native</td>
+          <td>Un código, dos tiendas, y el equipo ya trabajaba en Dart.</td>
+        </tr>
+        <tr>
+          <td>Estado mobile</td>
+          <td>flutter_bloc (Cubit)</td>
+          <td>Riverpod · Provider</td>
+          <td>Estados explícitos y testeables sin generación de código.</td>
+        </tr>
+        <tr>
+          <td>Panel</td>
+          <td>Next 16 + shadcn/ui</td>
+          <td>Panel artesanal</td>
+          <td>La operación no era el producto: mejor comprar velocidad en UI.</td>
+        </tr>
+        <tr>
+          <td>Sitio de proveedores</td>
+          <td>Astro estático</td>
+          <td>Otra app Next</td>
+          <td>Cuatro páginas que no cambian: HTML plano, sin servidor que mantener.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="note">
+    Regla propia: <strong>ninguna librería entra sin explicar qué resuelve</strong>.
+  </p>
+</Slide>

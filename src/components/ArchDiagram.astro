@@ -1,0 +1,202 @@
+---
+/**
+ * Installation diagram for the MOFI system.
+ * Boxes describe real parts; arrows show the direction of traffic.
+ */
+---
+
+<figure class="figure ad">
+  <svg
+    viewBox="0 0 1120 444"
+    role="img"
+    aria-label="Esquema de arquitectura: app móvil, panel admin y web entran por Nginx hacia la API Express, que usa PostgreSQL con PostGIS, almacenamiento de media, Firebase, MercadoPago y Resend. Todo corre en Docker Compose sobre un VPS, desplegado por SSH desde GitHub Actions."
+  >
+    <defs>
+      <marker
+        id="arw"
+        viewBox="0 0 8 8"
+        refX="7"
+        refY="4"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto-start-reverse"
+      >
+        <path d="M0 0 L8 4 L0 8 z" class="ad-head" />
+      </marker>
+    </defs>
+
+    <!-- Canales -->
+    <g class="ad-box">
+      <rect x="48" y="34" width="250" height="62" />
+      <rect x="330" y="34" width="250" height="62" />
+      <rect x="612" y="34" width="250" height="62" />
+    </g>
+    <g class="ad-title">
+      <text x="62" y="58">APP MÓVIL · FLUTTER</text>
+      <text x="344" y="58">PANEL ADMIN · NEXT 16</text>
+      <text x="626" y="58">WEB · ASTRO (ESTÁTICA)</text>
+    </g>
+    <g class="ad-sub">
+      <text x="62" y="78">cliente + profesional</text>
+      <text x="344" y="78">14 pestañas · sólo administrador</text>
+      <text x="626" y="78">proveedores · cuenta · cobro</text>
+    </g>
+
+    <!-- Borde y aplicación -->
+    <g class="ad-box">
+      <rect x="330" y="152" width="170" height="100" />
+      <rect x="530" y="152" width="250" height="100" class="ad-box--core" />
+    </g>
+    <g class="ad-title">
+      <text x="344" y="180">NGINX</text>
+      <text x="544" y="180">API · EXPRESS 5 + SOCKET.IO</text>
+    </g>
+    <g class="ad-sub">
+      <text x="344" y="199">TLS · Certbot</text>
+      <text x="344" y="213">proxy reverso</text>
+      <text x="544" y="199">15 routers · 4 capas</text>
+      <text x="544" y="213">11 crons · JWT + refresh</text>
+      <text x="544" y="227">rooms chat:&lt;id&gt;</text>
+    </g>
+
+    <!-- Datos -->
+    <g class="ad-box">
+      <rect x="330" y="286" width="260" height="86" />
+      <rect x="630" y="286" width="180" height="86" />
+    </g>
+    <g class="ad-title">
+      <text x="344" y="314">POSTGRESQL + POSTGIS · NEON</text>
+      <text x="644" y="314">MEDIA · S3 / R2</text>
+    </g>
+    <g class="ad-sub">
+      <text x="344" y="333">32 modelos · 14 enums</text>
+      <text x="344" y="347">ST_DWithin</text>
+      <text x="644" y="333">sharp · thumbhash</text>
+      <text x="644" y="347">avatares · galería</text>
+    </g>
+
+    <!-- Servicios externos -->
+    <g class="ad-box ad-box--ext">
+      <rect x="900" y="34" width="172" height="62" />
+      <rect x="900" y="130" width="172" height="62" />
+      <rect x="900" y="226" width="172" height="62" />
+    </g>
+    <g class="ad-title ad-title--sm">
+      <text x="914" y="58">FIREBASE</text>
+      <text x="914" y="154">MERCADOPAGO</text>
+      <text x="914" y="250">RESEND</text>
+    </g>
+    <g class="ad-sub">
+      <text x="914" y="78">Google · FCM</text>
+      <text x="914" y="174">PreApproval</text>
+      <text x="914" y="270">mails</text>
+    </g>
+
+    <!-- Soportes -->
+    <g class="ad-box ad-box--dash">
+      <rect x="48" y="390" width="1024" height="34" />
+    </g>
+    <text x="64" y="412" class="ad-sub ad-sub--wide">
+      VPS · DOCKER COMPOSE · DEPLOY POR SSH DESDE GITHUB ACTIONS
+    </text>
+
+    <!-- Conexiones -->
+    <g class="ad-link">
+      <path d="M173 96 V120 H737 M455 96 V120 M737 96 V120" />
+      <path d="M415 120 V152" marker-end="url(#arw)" />
+      <path d="M500 202 H530" marker-end="url(#arw)" />
+      <path d="M560 252 V286" marker-end="url(#arw)" />
+      <path d="M700 252 V286" marker-end="url(#arw)" />
+      <path d="M780 202 H884" />
+      <path d="M884 65 V257" />
+      <path d="M884 65 H900" marker-end="url(#arw)" />
+      <path d="M884 161 H900" marker-end="url(#arw)" />
+      <path d="M884 257 H900" marker-end="url(#arw)" />
+    </g>
+
+    <text x="186" y="114" class="ad-link-label">HTTPS</text>
+    <text x="505" y="196" class="ad-link-label">proxy</text>
+    <text x="568" y="272" class="ad-link-label">prisma</text>
+    <text x="708" y="272" class="ad-link-label">sdk</text>
+    <text x="790" y="194" class="ad-link-label">api · webhooks</text>
+  </svg>
+  <figcaption class="figure__cap">
+    Arquitectura del sistema · esquema general · v1.0
+  </figcaption>
+</figure>
+
+<style>
+  .ad {
+    padding: 0.25rem 0.4rem 0.7rem;
+  }
+
+  .ad svg {
+    max-height: 42vh;
+  }
+
+  .ad-box rect {
+    fill: none;
+    stroke: var(--rule-soft);
+    stroke-width: 1;
+  }
+
+  .ad-box--core rect {
+    stroke: var(--rule);
+    stroke-width: 1.6;
+  }
+
+  .ad-box--ext rect {
+    stroke-dasharray: 3 3;
+  }
+
+  .ad-box--dash rect {
+    fill: none;
+    stroke: var(--rule-soft);
+    stroke-width: 0.8;
+    stroke-dasharray: 5 4;
+  }
+
+  .ad-title text {
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    fill: var(--ink);
+  }
+
+  .ad-title--sm text {
+    font-size: 14px;
+  }
+
+  .ad-sub text {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    fill: var(--ink-soft);
+  }
+
+  .ad-sub--wide {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    fill: var(--ink-mid);
+  }
+
+  .ad-link path {
+    fill: none;
+    stroke: var(--rule);
+    stroke-width: 0.9;
+  }
+
+  .ad-head {
+    fill: var(--rule);
+  }
+
+  .ad-link-label {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    fill: var(--mark);
+  }
+</style>

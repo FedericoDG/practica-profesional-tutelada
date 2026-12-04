@@ -1,0 +1,66 @@
+---
+import Slide from '../Slide.astro';
+import { kickerNumber } from '../../data/slides';
+---
+
+<Slide id="tiendas" matter="El problema que casi nos frena">
+  <div class="stack">
+    <p class="kicker">Decisión de producto · {kickerNumber('tiendas')} · el conflicto</p>
+    <h2 class="pull">La app no puede vender su propia suscripción.</h2>
+    <p class="lede">
+      Integramos MercadoPago dentro de la app y el profesional pagaba ahí mismo.
+      Una suscripción digital que desbloquea funciones es, para las dos tiendas,
+      plata que sólo puede cobrar su sistema de pagos.
+    </p>
+  </div>
+
+  <div class="tablewrap">
+    <table class="spec">
+      <thead>
+        <tr>
+          <th scope="col">Tienda</th>
+          <th scope="col">La regla</th>
+          <th scope="col">Lo que se llevan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Apple · 3.1.1</td>
+          <td>Desbloquear funciones dentro de la app exige usar su compra integrada.</td>
+          <td class="mono-cell">30 % · 15 % hasta USD 1 M/año · 15 % en suscripciones desde el mes 13</td>
+        </tr>
+        <tr>
+          <td>Google Play</td>
+          <td>La facturación de Play es obligatoria para bienes y servicios digitales.</td>
+          <td class="mono-cell">15 % hasta USD 1 M/año · 30 % arriba · 15 % en suscripciones</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cols cols-2">
+    <div class="card">
+      <p class="card__kicker">La grieta que sí existe</p>
+      <ul class="list">
+        <li>Apple 3.1.3 permite <strong>comunicar afuera de la app</strong> cómo pagar.</li>
+        <li>En EE. UU. desde 2025 (Epic) se permiten links externos. <strong>En Argentina, no.</strong></li>
+        <li>El revisor mira la app; el mail y la web quedan fuera de su alcance.</li>
+      </ul>
+    </div>
+
+    <div class="card card--sunk">
+      <p class="card__kicker">Cómo lo resolvimos</p>
+      <ul class="list">
+        <li>Cero checkout, cero precio y cero link <strong>dentro</strong> de la app.</li>
+        <li>El cobro vive en un sitio Astro, fuera de la app.</li>
+        <li>Llega por mail con token propio; la app sólo muestra el estado.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="note">
+    «Evadir» es la palabra cómoda: lo que hicimos fue <strong>no vender dentro de
+    la app</strong>. No hay botón que quitar ni comisión que discutir — y las
+    reglas se releen antes de cada release, porque cambian.
+  </p>
+</Slide>

@@ -1,0 +1,47 @@
+---
+import Slide from '../Slide.astro';
+import { kickerNumber } from '../../data/slides';
+import HaversineFigure from '../HaversineFigure.astro';
+---
+
+<Slide id="haversine" matter="El primer intento: Haversine">
+  <div class="stack">
+    <p class="kicker">Decisión técnica · {kickerNumber('haversine')} · descartada</p>
+    <h2 class="pull">Primero lo calculamos a mano.</h2>
+    <p class="lede">
+      La pregunta “¿qué profesionales pueden atender a este cliente?” se
+      respondía con trigonometría: dos coordenadas, un radio de esfera y el
+      semiverseno.
+    </p>
+  </div>
+
+  <div class="split cols">
+    <HaversineFigure />
+
+    <div class="stack">
+      <div class="card">
+        <p class="card__kicker">Por qué lo descartamos</p>
+        <ul class="list">
+          <li>No usa índice: hay que <strong>traer los perfiles</strong> y descartar en memoria.</li>
+          <li>La misma regla escrita en API y en app se desincroniza.</li>
+          <li>Ordenar y paginar exige calcular todas las distancias antes.</li>
+          <li>Esfera ideal: se rompe en el antimeridiano y en los polos.</li>
+        </ul>
+      </div>
+
+      <div class="card card--sunk">
+        <p class="card__kicker">Qué nos dio PostGIS</p>
+        <ul class="list">
+          <li>Filtro en la base con índice <strong>GiST</strong>: no recorre la tabla.</li>
+          <li><span class="mono-code">geography</span> mide en metros: el radio en km se compara directo.</li>
+          <li><span class="mono-code">ST_Distance</span> ordena y el resto del WHERE sigue igual.</li>
+          <li>Una sola implementación, versionada en las migraciones.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <p class="note">
+    Haversine no era el problema: era <strong>dónde</strong> se ejecutaba.
+  </p>
+</Slide>

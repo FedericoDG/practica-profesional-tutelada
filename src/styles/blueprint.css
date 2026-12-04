@@ -1,0 +1,1219 @@
+/* ============================================================
+   MOFI · Sistema visual "plano técnico" (tema claro)
+   Todo vive en tokens: si cambias un valor aca, cambia en todas
+   las diapositivas. No hay colores hardcodeados en los componentes.
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* Papel y tinta */
+  --paper: #f4f2ea;
+  --paper-sheet: #fbfaf4;
+  --paper-sunk: #ece9dd;
+  --ink: #0e2135;
+  --ink-mid: #33506f;
+  --ink-soft: #5b7793;
+
+  /* Lineas de plano */
+  --rule: #1c476e;
+  --rule-soft: rgba(28, 71, 110, 0.3);
+  --rule-faint: rgba(28, 71, 110, 0.14);
+  --grid-minor: rgba(28, 71, 110, 0.075);
+  --grid-major: rgba(28, 71, 110, 0.16);
+
+  /* Lapiz de obra */
+  --mark: #a2390f;
+  --mark-line: #c2552a;
+  --cyan: #0b6c82;
+  --ok: #0c6b4f;
+
+  /* Tipografia */
+  --sans: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui,
+    "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace,
+    "SFMono-Regular", Menlo, monospace;
+
+  /* Escala de presentación: pensada para compartir pantalla (Zoom/Meet).
+     Todo está en rem, así que el tamaño real lo fija el font-size de <html>. */
+  --fs-display: 4.6rem;
+  --fs-h1: 2.35rem;
+  --fs-h2: 1.5rem;
+  --fs-h3: 1.16rem;
+  --fs-body: 0.96rem;
+  --fs-small: 0.88rem;
+  --fs-mono: 0.74rem;
+
+  /* Ritmo */
+  --pad-slide: 0.42rem;
+  --pad-sheet: 0.85rem;
+  --gap: 0.62rem;
+  --gap-lg: 0.9rem;
+
+  --chrome-h: 54px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* La lámina escala como una diapositiva proyectada: manda la dimensión más
+     chica entre ancho y alto, así nunca hay que hacer scroll. */
+  font-size: clamp(16px, min(1.5vw, 2.32vh), 30px);
+  overflow: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px);
+  background-size:
+    12px 12px,
+    12px 12px,
+    60px 60px,
+    60px 60px;
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(194, 85, 42, 0.22);
+}
+
+:focus-visible {
+  outline: 2px solid var(--mark-line);
+  outline-offset: 3px;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+blockquote {
+  margin: 0;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* ---------------- Deck ---------------- */
+
+.deck {
+  /* Modo vistas: una lámina por pantalla. La ventana recorta; la pista es la
+     que se desplaza con --at, que fija el JS. */
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.deck__track {
+  display: block;
+  transform: translateY(calc(var(--at, 0) * -100svh));
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.slide {
+  position: relative;
+  /* Una lámina = una pantalla: altura fija al viewport, sin derrame a la siguiente. */
+  height: 100vh;
+  height: 100svh;
+  max-height: 100vh;
+  max-height: 100svh;
+  overflow: clip;
+  /* Deja aire para la barra de navegación fija. */
+  padding: var(--pad-slide) var(--pad-slide) calc(var(--pad-slide) + 30px);
+  display: grid;
+}
+
+.sheet {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--gap);
+  height: 100%;
+  min-height: 0;
+  padding: var(--pad-sheet);
+  padding-bottom: calc(var(--pad-sheet) + 4px);
+  border: 1.5px solid var(--rule);
+  background-color: var(--paper-sheet);
+  background-image:
+    linear-gradient(to right, rgba(28, 71, 110, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 71, 110, 0.05) 1px, transparent 1px);
+  background-size: 16px 16px;
+  overflow: hidden;
+}
+
+/* Segundo filete interior: margen de dibujo. */
+.sheet::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--rule-faint);
+  pointer-events: none;
+}
+
+/* Marcas de registro en dos esquinas. */
+.sheet::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 13px;
+  height: 13px;
+  border-top: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  pointer-events: none;
+}
+
+.sheet__head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.333rem 0.583rem;
+  padding-bottom: 0.250rem;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.sheet__n {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--paper-sheet);
+  padding: 0.125rem 0.292rem;
+}
+
+.sheet__matter {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+}
+
+.sheet__spacer {
+  flex: 1 1 auto;
+}
+
+.sheet__body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Ninguna pieza del cuerpo se comprime por debajo de su contenido:
+   si algo no entra, se ve, en lugar de superponerse en silencio. */
+.sheet__body > * {
+  flex: 0 0 auto;
+}
+
+/* Los hijos directos pueden encogerse: el cuerpo nunca empuja la lámina. */
+.sheet__body > * {
+  min-width: 0;
+  min-height: 0;
+}
+
+.sheet__foot {
+  position: relative;
+  z-index: 1;
+}
+
+/* Sello de tipo de diapositiva */
+.badge {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.125rem 0.333rem;
+  border: 1px solid var(--rule-soft);
+  color: var(--ink-mid);
+  white-space: nowrap;
+}
+
+.badge--tecnica {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.badge--producto {
+  border-color: var(--mark-line);
+  color: var(--mark);
+}
+
+.badge--idea {
+  border-color: var(--mark);
+  background: var(--mark);
+  color: #fff6ef;
+}
+
+.badge--cierre {
+  border-color: var(--ink-soft);
+  border-style: dashed;
+}
+
+/* ---------------- Cajetin (title block) ---------------- */
+
+.tb {
+  display: grid;
+  grid-template-columns: 1.5fr 1.4fr 1fr 0.9fr;
+  border: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  line-height: 1.35;
+  background: var(--paper-sheet);
+}
+
+.tb__cell {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 0.167rem 0.292rem;
+  border-right: 1px solid var(--rule-soft);
+}
+
+.tb__cell:last-child {
+  border-right: 0;
+}
+
+.tb__k {
+  color: var(--ink-soft);
+  font-size: 0.92em;
+}
+
+.tb__v {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.tb__v--strong {
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+/* ---------------- Tipografia ---------------- */
+
+.kicker {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mark);
+}
+
+.kicker--ink {
+  color: var(--ink-soft);
+}
+
+.h1 {
+  font-family: var(--sans);
+  font-size: var(--fs-h1);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.h2 {
+  font-family: var(--sans);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.h3 {
+  font-family: var(--sans);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.lede {
+  font-size: 1.06rem;
+  line-height: 1.45;
+  color: var(--ink-mid);
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+.body {
+  font-size: var(--fs-small);
+  line-height: 1.42;
+  color: var(--ink-mid);
+  text-wrap: pretty;
+}
+
+.body--wide {
+  max-width: 78ch;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Identificadores y expresiones de codigo: se leen tal cual estan escritos,
+   sin mayusculas ni tracking de rotulo. */
+.mono-code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.pull {
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.pull em {
+  font-style: normal;
+  color: var(--mark);
+}
+
+strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.rule-top {
+  border-top: 1px solid var(--rule-soft);
+  padding-top: 0.417rem;
+}
+
+/* ---------------- Grillas ---------------- */
+
+.cols {
+  display: grid;
+  gap: var(--gap);
+  align-items: start;
+}
+
+.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.split {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start;
+}
+
+.split-r {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+}
+
+.stack--tight {
+  gap: 0.333rem;
+}
+
+/* ---------------- Tarjetas / fichas ---------------- */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.208rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--rule-soft);
+  background: var(--paper-sheet);
+  min-width: 0;
+}
+
+.card--hatch::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 22px;
+  height: 22px;
+  border-left: 1px solid var(--rule-soft);
+  border-bottom: 1px solid var(--rule-soft);
+  background: repeating-linear-gradient(
+    135deg,
+    var(--rule-soft) 0 1px,
+    transparent 1px 5px
+  );
+}
+
+.card--sunk {
+  background: var(--paper-sunk);
+}
+
+.card__kicker {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mark);
+}
+
+.card__title {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.card__text {
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--ink-mid);
+}
+
+.card__meta {
+  margin-top: auto;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ---------------- Numeros ---------------- */
+
+.stats {
+  display: grid;
+  gap: 1px;
+  background: var(--rule-soft);
+  border: 1px solid var(--rule-soft);
+}
+
+.stats--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.stats--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stat {
+  display: grid;
+  gap: 2px;
+  padding: 0.375rem 0.458rem;
+  background: var(--paper-sheet);
+}
+
+.stat__n {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat__n small {
+  font-size: 0.42em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  margin-left: 0.25em;
+}
+
+.stat__k {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+/* ---------------- Tabla de especificaciones ---------------- */
+
+.tablewrap {
+  overflow-x: auto;
+  border: 1px solid var(--rule-soft);
+}
+
+.spec {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  min-width: 520px;
+}
+
+.spec th,
+.spec td {
+  padding: 0.167rem 0.333rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule-faint);
+}
+
+.spec thead th {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--rule);
+}
+
+.spec tbody td:first-child {
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.spec tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.spec td.is-mark {
+  color: var(--mark);
+}
+
+.spec .mono-cell {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+/* ---------------- Circuito / pasos ---------------- */
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border: 1px solid var(--rule-soft);
+  background: var(--rule-faint);
+  gap: 1px;
+}
+
+.flow--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.208rem;
+  padding: clamp(0.333rem, 0.9vw, 0.500rem);
+  background: var(--paper-sheet);
+}
+
+.step__n {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.16em;
+  color: var(--mark);
+}
+
+.step__title {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+}
+
+.step__text {
+  font-size: var(--fs-small);
+  color: var(--ink-mid);
+  line-height: 1.45;
+}
+
+/* ---------------- Notas, cotas, leyendas ---------------- */
+
+.note {
+  border-left: 2px solid var(--mark-line);
+  padding: 0.125rem 0 0.125rem 0.500rem;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--ink-mid);
+  max-width: 80ch;
+}
+
+.note strong {
+  color: var(--ink);
+}
+
+.note--ink {
+  border-left-color: var(--rule);
+}
+
+.dim {
+  display: flex;
+  align-items: center;
+  gap: 0.417rem;
+}
+
+.dim__line {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: var(--rule-soft);
+}
+
+.dim__line::before,
+.dim__line::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  width: 1px;
+  height: 7px;
+  background: var(--rule);
+}
+
+.dim__line::before {
+  left: 0;
+}
+
+.dim__line::after {
+  right: 0;
+}
+
+.dim__label {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.250rem 0.583rem;
+  align-items: center;
+}
+
+.legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.292rem;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.legend__swatch {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--rule);
+  flex: 0 0 auto;
+}
+
+.legend__swatch--ink {
+  background: var(--ink);
+}
+
+.legend__swatch--mark {
+  background: var(--mark);
+}
+
+.legend__swatch--hatch {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--rule) 0 1px,
+    transparent 1px 4px
+  );
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.250rem;
+}
+
+.chip {
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.08em;
+  padding: 2px 0.292rem;
+  border: 1px solid var(--rule-soft);
+  color: var(--ink-mid);
+  white-space: nowrap;
+}
+
+.chip--ink {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.chip--mark {
+  border-color: var(--mark-line);
+  color: var(--mark);
+}
+
+.code {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  line-height: 1.6;
+  padding: 0.333rem 0.417rem;
+  border: 1px solid var(--rule-faint);
+  background: var(--paper-sunk);
+  color: var(--ink);
+  overflow-x: auto;
+  white-space: pre;
+  tab-size: 2;
+}
+
+.code b {
+  color: var(--mark);
+  font-weight: 500;
+}
+
+.code i {
+  color: var(--ink-soft);
+  font-style: normal;
+}
+
+/* Lista con guiones de plano */
+.list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.250rem;
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  color: var(--ink-mid);
+}
+
+.list li {
+  position: relative;
+  padding-left: 0.667rem;
+}
+
+.list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 8px;
+  height: 1px;
+  background: var(--mark-line);
+}
+
+.list li strong {
+  color: var(--ink);
+}
+
+/* ---------------- Portada ---------------- */
+
+.cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: var(--gap-lg);
+  align-items: center;
+}
+
+.cover__word {
+  font-size: var(--fs-display);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  margin-left: -0.04em;
+}
+
+.cover__word span {
+  display: block;
+  font-size: 0.24em;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mark);
+  margin-top: 0.6em;
+}
+
+.cover__claim {
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: var(--ink-mid);
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+
+.figure {
+  position: relative;
+  border: 1px solid var(--rule-soft);
+  background: var(--paper-sheet);
+  padding: 0.35rem;
+  min-width: 0;
+  min-height: 0;
+}
+
+.figure__cap {
+  display: block;
+  margin: 0;
+  padding: 0.3rem 0.1rem 0;
+  border-top: 1px solid var(--rule-faint);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* El esquema de arquitectura (900x470) dominaba la lámina 7: se acota en
+     alto y el dibujo se centra solo por preserveAspectRatio. */
+  max-height: 33vh;
+  color: var(--rule);
+}
+
+/* Compacta estilos por lámina sin tocar los componentes. */
+.slide .sheet .figure.ad {
+  padding: 0.250rem 0.333rem 0.750rem;
+}
+
+/* ---------------- Chrome de presentacion ---------------- */
+
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: rgba(28, 71, 110, 0.12);
+  z-index: 40;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--mark);
+  transform: scaleX(0.04);
+  transform-origin: 0 50%;
+  transition: transform 0.25s ease;
+}
+
+.sidenav {
+  position: fixed;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 0.208rem;
+  z-index: 30;
+}
+
+.sidenav a {
+  display: block;
+  width: 16px;
+  height: 3px;
+  background: var(--rule-soft);
+  transition:
+    width 0.15s ease,
+    background 0.15s ease;
+}
+
+.sidenav a[aria-current="true"] {
+  width: 24px;
+  background: var(--mark);
+}
+
+.sidenav a:hover,
+.sidenav a:focus-visible {
+  background: var(--ink);
+}
+
+.chrome {
+  position: fixed;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 0.417rem;
+  padding: 0.167rem 0.333rem;
+  border: 1px solid var(--rule-soft);
+  background: var(--paper-sheet);
+  box-shadow: 0 1px 0 rgba(14, 33, 53, 0.06);
+}
+
+.chrome button {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1;
+  width: 26px;
+  height: 24px;
+  border: 1px solid var(--rule-soft);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 0;
+}
+
+.chrome button:hover {
+  background: var(--paper-sunk);
+}
+
+.chrome__count {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 50;
+  padding: 0.333rem 0.500rem;
+  background: var(--ink);
+  color: var(--paper-sheet);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.skip:focus {
+  left: 8px;
+  top: 8px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------------- Adaptacion ---------------- */
+
+@media (max-width: 1080px) {
+  .cover {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stats--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .cols-3,
+  .cols-4,
+  .split,
+  .split-r {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flow,
+  .flow--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tb {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tb__cell:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .tb__cell {
+    border-bottom: 1px solid var(--rule-soft);
+  }
+
+  .tb__cell:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .sidenav {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) {
+  /* En un telefono la lamina puede ser mas alta que la pantalla: scrollea adentro. */
+  .slide {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (max-width: 620px) {
+  .cols-2,
+  .cols-3,
+  .cols-4,
+  .split,
+  .split-r,
+  .stats--3,
+  .stats--4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flow,
+  .flow--4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .slide {
+    height: auto;
+    max-height: none;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: visible;
+    padding: 0.250rem 0.250rem 1.500rem;
+  }
+
+  .sheet {
+    height: auto;
+  }
+
+  .figure svg {
+    max-height: none;
+  }
+
+  .sheet {
+    gap: var(--gap);
+  }
+
+  .chrome {
+    bottom: 4px;
+    gap: 0.250rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck__track {
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------------- Viewports bajos: modo compacto (p. ej. 1366x768) ---------------- */
+
+
+/* ---------------- Impresion: una lamina por pagina (PDF) ---------------- */
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 7mm;
+  }
+
+  html {
+    /* En papel la lámina se achica: la escala de pantalla no entra en un A4. */
+    font-size: 11px;
+    overflow: visible;
+  }
+
+  .deck {
+    height: auto;
+    overflow: visible;
+  }
+
+  .deck__track {
+    transform: none;
+    transition: none;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .chrome,
+  .sidenav,
+  .progress,
+  .skip {
+    display: none !important;
+  }
+
+  .slide {
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .slide:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .sheet {
+    min-height: 0;
+    break-inside: avoid;
+    background: #fff;
+  }
+
+  .card,
+  .stat,
+  .step,
+  .figure {
+    break-inside: avoid;
+  }
+}

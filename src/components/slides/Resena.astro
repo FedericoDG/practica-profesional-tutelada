@@ -1,0 +1,73 @@
+---
+import Slide from '../Slide.astro';
+import { kickerNumber } from '../../data/slides';
+---
+
+<Slide id="resena" matter="La reseña firme">
+  <div class="stack">
+    <p class="kicker">Idea del equipo · {kickerNumber('resena')}</p>
+    <h2 class="pull">Una reseña que no se puede reescribir.</h2>
+
+  </div>
+
+  <div class="cols cols-4">
+    <div class="stat">
+      <span class="stat__n">1<small>escritura</small></span>
+      <span class="stat__k">Sin edición ni reemplazo</span>
+    </div>
+    <div class="stat">
+      <span class="stat__n">3<small>días</small></span>
+      <span class="stat__k">Ventana para calificar</span>
+    </div>
+    <div class="stat">
+      <span class="stat__n">7<small>días</small></span>
+      <span class="stat__k">Hasta que el cron borra el chat</span>
+    </div>
+    <div class="stat">
+      <span class="stat__n">100<small>%</small></span>
+      <span class="stat__k">Visitas realizadas, no perfiles</span>
+    </div>
+  </div>
+
+  <div class="split cols">
+    <div class="stack">
+      <p class="kicker kicker--ink">Cómo funciona</p>
+      <ul class="list">
+        <li>La visita pasa a <strong>realizada</strong> y se abre la ventana de reseña: tres días.</li>
+        <li>Puntaje 1–5 y comentario opcional: el puntaje <strong>siempre</strong> cuenta, el comentario puede ocultarse.</li>
+        <li>El perfil guarda acumulados (<span class="mono-code">ratingSuma</span>, <span class="mono-code">ratingContador</span>) para no recalcular en cada búsqueda.</li>
+        <li>Un recordatorio a las 24–48 h invita a calificar, salvo visita cancelada.</li>
+      </ul>
+      <p class="note">
+        <strong>La decisión más discutida:</strong> moderar ocultando el
+        <em>texto</em> y no el <em>puntaje</em>. Un insulto no queda publicado; una
+        mala experiencia no desaparece del promedio.
+      </p>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <p class="card__kicker">Descartado 01</p>
+        <h3 class="card__title">Reseña libre</h3>
+        <p class="card__text">
+          Cualquiera califica sin haber contratado: permite reseñas compradas.
+        </p>
+      </div>
+      <div class="card">
+        <p class="card__kicker">Descartado 02</p>
+        <h3 class="card__title">Borrar la reseña ofensiva</h3>
+        <p class="card__text">
+          Destruye el dato: el promedio “mejora” con moderación, no con trabajo.
+        </p>
+      </div>
+      <div class="card card--sunk">
+        <p class="card__kicker">Respuesta del profesional</p>
+        <h3 class="card__title">Todavía no existe</h3>
+        <p class="card__text">
+          Derecho a réplica es la próxima pieza natural. Quedó afuera de esta
+          versión y está anotada como deuda de producto.
+        </p>
+      </div>
+    </div>
+  </div>
+</Slide>

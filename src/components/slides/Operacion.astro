@@ -1,0 +1,81 @@
+---
+import Slide from '../Slide.astro';
+import { kickerNumber } from '../../data/slides';
+---
+
+<Slide id="operacion" matter="Operación y panel">
+  <div class="stack">
+    <p class="kicker">Decisión de producto · {kickerNumber('operacion')}</p>
+    <h2 class="pull">Una app sin operación se muere en silencio.</h2>
+    <p class="lede">
+      No hay equipo de guardia. La operación se resolvió con once tareas
+      programadas, un panel que muestra lo que hay que mirar y reglas que impiden
+      que un perfil inactivo siga apareciendo en las búsquedas.
+    </p>
+  </div>
+
+  <div class="cols cols-3">
+    <article class="card">
+      <p class="card__kicker">Panel</p>
+      <h3 class="card__title">14 pestañas, una URL</h3>
+      <p class="card__text">
+        Profesionales, clientes, categorías, reportes, comercios, MercadoPago,
+        notificaciones, mantenimiento y operación. La pestaña vive en la URL, así
+        que se puede mandar un enlace a un caso concreto.
+      </p>
+      <p class="card__meta">Sólo ADMINISTRADOR · cookie httpOnly</p>
+    </article>
+
+    <article class="card">
+      <p class="card__kicker">Avisos</p>
+      <h3 class="card__title">Push programados por hora local</h3>
+      <p class="card__text">
+        Una alerta se define por fecha o por días de la semana y una hora en
+        Argentina. Un cron revisa cada minuto y registra el último disparo para no
+        avisar dos veces.
+      </p>
+      <p class="card__meta">Idempotencia: ultimoDisparoPara</p>
+    </article>
+
+    <article class="card">
+      <p class="card__kicker">Franja nocturna</p>
+      <h3 class="card__title">Guardia 20:00–08:00</h3>
+      <p class="card__text">
+        Fuera de horario, la búsqueda sólo muestra perfiles que aceptaron atender
+        urgencias. La franja se configura en base, no en el código.
+      </p>
+      <p class="card__meta">Descartado: urgencias como categoría aparte</p>
+    </article>
+  </div>
+
+  <div class="split cols">
+    <div class="stack stack--tight">
+      <p class="kicker kicker--ink">Las once tareas programadas</p>
+      <div class="chips">
+        <span class="chip">Tokens vencidos</span>
+        <span class="chip">Perfiles inactivos</span>
+        <span class="chip">Visitas sin cerrar</span>
+        <span class="chip">Chats cerrados</span>
+        <span class="chip">Recordatorio de reseña</span>
+        <span class="chip">Alertas push</span>
+        <span class="chip">Fin de prueba</span>
+        <span class="chip">Suscripciones</span>
+        <span class="chip">Ratings</span>
+        <span class="chip">Categorías</span>
+        <span class="chip">Limpieza</span>
+      </div>
+      <p class="body">
+        Cada tarea es idempotente: si corrió dos veces, el segundo intento no
+        duplica ni vuelve a notificar.
+      </p>
+    </div>
+
+    <div class="stack stack--tight">
+      <p class="kicker kicker--ink">Mantenimiento de la app</p>
+      <ul class="list">
+        <li>Los APK se publican con fecha; el panel avisa cuándo retirar cada versión.</li>
+        <li>La zona horaria se fija antes de construir cualquier fecha.</li>
+      </ul>
+    </div>
+  </div>
+</Slide>

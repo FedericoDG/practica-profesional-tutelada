@@ -1,0 +1,201 @@
+---
+/**
+ * Tres pantallas de la app dibujadas como esquema técnico (wireframe a línea).
+ * Es el gráfico de la portada: lo que MOFI es, en pantallas.
+ */
+---
+
+<figure class="figure ap">
+  <svg
+    viewBox="0 0 420 300"
+    role="img"
+    aria-label="Esquema de tres pantallas de la app MOFI: búsqueda por categorías, chat con el profesional y agenda de visitas, con medidas de referencia."
+  >
+    <defs>
+      <marker
+        id="ap-arw"
+        viewBox="0 0 8 8"
+        refX="7"
+        refY="4"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto-start-reverse"
+      >
+        <path d="M0 0 L8 4 L0 8 z" class="ap-head" />
+      </marker>
+    </defs>
+
+    <!-- Pantalla 01 · búsqueda -->
+    <g class="ap-phone">
+      <rect x="18" y="34" width="104" height="190" rx="10" />
+      <rect x="23" y="39" width="94" height="180" rx="6" class="ap-screen" />
+      <rect x="52" y="42" width="36" height="4" rx="2" class="ap-fill" />
+    </g>
+    <g class="ap-ui">
+      <rect x="29" y="54" width="82" height="11" rx="5.5" />
+      <path d="M35 59.5 h20" class="ap-hint" />
+      <rect x="29" y="74" width="38" height="30" rx="3" />
+      <rect x="73" y="74" width="38" height="30" rx="3" />
+      <rect x="29" y="110" width="38" height="30" rx="3" />
+      <rect x="73" y="110" width="38" height="30" rx="3" />
+      <rect x="29" y="146" width="38" height="30" rx="3" />
+      <rect x="73" y="146" width="38" height="30" rx="3" />
+    </g>
+    <g class="ap-icon">
+      <circle cx="48" cy="85" r="4" />
+      <circle cx="92" cy="85" r="4" />
+      <circle cx="48" cy="121" r="4" />
+      <circle cx="92" cy="121" r="4" />
+      <circle cx="48" cy="157" r="4" />
+      <circle cx="92" cy="157" r="4" />
+    </g>
+    <g class="ap-ui ap-nav">
+      <rect x="29" y="192" width="82" height="14" rx="4" />
+      <circle cx="41" cy="199" r="2.4" class="ap-fill" />
+      <circle cx="59" cy="199" r="2.4" />
+      <circle cx="77" cy="199" r="2.4" />
+      <circle cx="99" cy="199" r="2.4" />
+    </g>
+
+    <!-- Pantalla 02 · chat -->
+    <g class="ap-phone">
+      <rect x="158" y="34" width="104" height="190" rx="10" />
+      <rect x="163" y="39" width="94" height="180" rx="6" class="ap-screen" />
+      <rect x="192" y="42" width="36" height="4" rx="2" class="ap-fill" />
+    </g>
+    <g class="ap-ui">
+      <path d="M169 58 h34" />
+      <circle cx="247" cy="58" r="5" />
+      <rect x="169" y="72" width="52" height="14" rx="5" />
+      <rect x="201" y="92" width="52" height="14" rx="5" />
+      <rect x="169" y="112" width="40" height="14" rx="5" />
+      <rect x="209" y="132" width="44" height="20" rx="5" />
+      <rect x="169" y="186" width="66" height="12" rx="6" />
+      <circle cx="247" cy="192" r="6" />
+    </g>
+
+    <!-- Pantalla 03 · agenda -->
+    <g class="ap-phone">
+      <rect x="298" y="34" width="104" height="190" rx="10" />
+      <rect x="303" y="39" width="94" height="180" rx="6" class="ap-screen" />
+      <rect x="332" y="42" width="36" height="4" rx="2" class="ap-fill" />
+    </g>
+    <g class="ap-ui">
+      <path d="M309 58 h40" />
+      <rect x="309" y="70" width="82" height="42" rx="4" />
+      <rect x="315" y="76" width="24" height="7" rx="3.5" class="ap-fill" />
+      <path d="M315 92 h56 M315 100 h38" class="ap-hint" />
+      <circle cx="315" cy="126" r="3" />
+      <path d="M323 126 h66" />
+      <circle cx="315" cy="146" r="3" />
+      <path d="M323 146 h50" />
+      <circle cx="315" cy="166" r="3" />
+      <path d="M323 166 h58" />
+      <rect x="309" y="188" width="82" height="14" rx="3" />
+    </g>
+
+    <!-- Rótulos y medidas -->
+    <g class="ap-label">
+      <text x="70" y="244" text-anchor="middle">01 · BUSCAR</text>
+      <text x="210" y="244" text-anchor="middle">02 · CONVERSAR</text>
+      <text x="350" y="244" text-anchor="middle">03 · AGENDAR</text>
+    </g>
+
+    <g class="ap-dim">
+      <path d="M18 262 H122" />
+      <path d="M18 257 V267 M122 257 V267" />
+      <path d="M298 262 H402" />
+      <path d="M298 257 V267 M402 257 V267" />
+    </g>
+    <g class="ap-flow">
+      <path d="M124 129 H152" marker-end="url(#ap-arw)" />
+      <path d="M264 129 H292" marker-end="url(#ap-arw)" />
+    </g>
+    <text x="138" y="120" class="ap-flowlabel">flujo</text>
+  </svg>
+  <figcaption class="figure__cap">
+    Pantallas · buscar, conversar, agendar
+  </figcaption>
+</figure>
+
+<style>
+  .ap {
+    padding: 0.45rem 0.5rem 1.05rem;
+  }
+
+  .ap-phone rect {
+    fill: none;
+    stroke: var(--rule);
+    stroke-width: 1.3;
+  }
+
+  .ap-phone .ap-screen {
+    stroke: var(--rule-faint);
+    stroke-width: 0.8;
+  }
+
+  .ap-ui rect,
+  .ap-ui path,
+  .ap-ui circle {
+    fill: none;
+    stroke: var(--rule);
+    stroke-width: 0.8;
+  }
+
+  .ap-fill {
+    fill: var(--rule-soft);
+    stroke: none;
+  }
+
+  .ap-hint {
+    stroke: var(--rule-soft);
+    stroke-width: 0.7;
+  }
+
+  .ap-icon circle {
+    fill: none;
+    stroke: var(--rule-soft);
+    stroke-width: 0.8;
+  }
+
+  .ap-nav circle {
+    stroke: var(--rule-soft);
+  }
+
+  .ap-label text {
+    font-family: var(--mono);
+    font-size: 6.6px;
+    letter-spacing: 0.8px;
+    fill: var(--ink-mid);
+  }
+
+  .ap-dim path {
+    fill: none;
+    stroke: var(--rule-soft);
+    stroke-width: 0.6;
+  }
+
+  .ap-dimtext text {
+    font-family: var(--mono);
+    font-size: 5.6px;
+    letter-spacing: 0.4px;
+    fill: var(--ink-soft);
+  }
+
+  .ap-flow path {
+    fill: none;
+    stroke: var(--rule);
+    stroke-width: 0.9;
+  }
+
+  .ap-head {
+    fill: var(--rule);
+  }
+
+  .ap-flowlabel {
+    font-family: var(--mono);
+    font-size: 5.4px;
+    letter-spacing: 0.8px;
+    fill: var(--mark);
+  }
+</style>

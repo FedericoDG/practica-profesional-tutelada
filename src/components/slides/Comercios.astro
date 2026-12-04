@@ -1,0 +1,64 @@
+---
+import Slide from '../Slide.astro';
+import { kickerNumber } from '../../data/slides';
+---
+
+<Slide id="comercios" matter="Comercios en el mapa">
+  <div class="stack">
+    <p class="kicker">Idea del equipo · {kickerNumber('comercios')} · comercios</p>
+    <h2 class="pull">El mapa también vende publicidad local.</h2>
+    <p class="lede">
+      Un comercio no compite con el profesional: lo abastece. Se carga a mano
+      desde el panel, aparece sólo si está pago y se cobra mes a mes, sin
+      pasarela de por medio.
+    </p>
+  </div>
+
+  <div class="cols cols-2">
+    <article class="card">
+      <p class="card__kicker">Qué ves en el mapa</p>
+      <ul class="list">
+        <li>Sólo si está activo y pago: <span class="mono-code">pagadoHasta ≥ ahora</span>.</li>
+        <li>Radio de 10 km con <span class="mono-code">ST_DWithin</span>, ordenado por distancia.</li>
+        <li>Filtro por rubro: peluquería, ferretería, sanitarios.</li>
+      </ul>
+      <p class="card__meta">Si vence, desaparece: no queda archivado en el mapa</p>
+    </article>
+
+    <article class="card">
+      <p class="card__kicker">Qué muestra la ficha</p>
+      <ul class="list">
+        <li>Rubros, dirección y “abierto ahora” calculado con sus horarios.</li>
+        <li>Galería de hasta 10 fotos; en la ficha se ven 6.</li>
+        <li>Accesos directos: WhatsApp, llamada, web, Instagram, Facebook.</li>
+      </ul>
+      <p class="card__meta">Mini-mapa con la distancia y “cómo llegar”</p>
+    </article>
+
+    <article class="card card--sunk">
+      <p class="card__kicker">Cómo se carga</p>
+      <ul class="list">
+        <li>Panel con comercios, rubros, ingresos y cobranza.</li>
+        <li>Formulario con pin en el mapa; la imagen pasa por moderación.</li>
+        <li>Archivar es ocultar: no se borran los pagos ni las fotos.</li>
+      </ul>
+      <p class="card__meta">13 componentes en el panel · 24 endpoints</p>
+    </article>
+
+    <article class="card card--sunk">
+      <p class="card__kicker">Cómo se cobra</p>
+      <ul class="list">
+        <li>El administrador registra el pago: monto, meses (1 a 24), método y nota.</li>
+        <li><span class="mono-code">pagadoHasta</span> se estira al período nuevo y nunca retrocede.</li>
+        <li>El estado se deriva del pago: vigente, vencido o sin pago.</li>
+      </ul>
+      <p class="card__meta">Cobro manual, sin pasarela ni cron</p>
+    </article>
+  </div>
+
+  <p class="note">
+    Con eso el panel calcula MRR de comercios, churn a 30 días, renovación (con 7
+    días de gracia) y quién vence en 7, 15 y 30 días. “Sumá tu comercio” llega por
+    WhatsApp o mail: la ficha la carga un administrador.
+  </p>
+</Slide>

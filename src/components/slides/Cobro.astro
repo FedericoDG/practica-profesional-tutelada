@@ -1,0 +1,78 @@
+---
+import Slide from '../Slide.astro';
+import { kickerNumber } from '../../data/slides';
+---
+
+<Slide id="cobro" matter="Cobrar fuera de la app">
+  <div class="stack">
+    <p class="kicker">Idea del equipo · {kickerNumber('cobro')}</p>
+    <h2 class="pull">El botón de pago más importante es el que no está.</h2>
+    <p class="lede">
+      Si la app no puede vender, la venta ocurre afuera: un sitio propio, un mail
+      que avisa, y una app que sólo informa el estado.
+    </p>
+  </div>
+
+  <div class="split cols">
+    <div class="stack">
+      <p class="kicker kicker--ink">El camino del cobro</p>
+      <div class="flow flow--4">
+        <div class="step">
+          <span class="step__n">01</span>
+          <span class="step__title">Aviso</span>
+          <p class="step__text">Un mail avisa el vencimiento o el perfil no visible.</p>
+        </div>
+        <div class="step">
+          <span class="step__n">02</span>
+          <span class="step__title">Web</span>
+          <p class="step__text">Abre su página de suscripción con token propio.</p>
+        </div>
+        <div class="step">
+          <span class="step__n">03</span>
+          <span class="step__title">MercadoPago</span>
+          <p class="step__text">Se crea el PreApproval con el monto del servidor.</p>
+        </div>
+        <div class="step">
+          <span class="step__n">04</span>
+          <span class="step__title">Retorno</span>
+          <p class="step__text">El webhook confirma y la app refleja el estado.</p>
+        </div>
+      </div>
+
+      <ul class="list">
+        <li><strong>Webhook público con secreto</strong> y re-consulta a la API de MercadoPago: el cuerpo del webhook no se cree nunca.</li>
+        <li><strong>El monto se calcula en el servidor</strong>.</li>
+        <li><strong>La URL de retorno depende del origen</strong> para evitar redirecciones abiertas a dominios ajenos.</li>
+        <li><strong>Interruptor de producción</strong>: se puede desactivar la validación real de pagos en entornos de prueba.</li>
+      </ul>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <p class="card__kicker">La vuelta a la app</p>
+        <h3 class="card__title">Deep link, no webview eterna</h3>
+        <p class="card__text">
+          El retorno reenvía a la app por esquema propio y App Links.
+        </p>
+        <p class="card__meta">Documentado en flutter-mp-back-url.md</p>
+      </div>
+
+      <div class="card card--sunk">
+        <p class="card__kicker">Lo que perdimos</p>
+        <h3 class="card__title">Conversión</h3>
+        <p class="card__text">
+          Un checkout interno convierte más. Salir al navegador y volver es
+          fricción: el precio de una monetización permitida.
+        </p>
+      </div>
+
+      <div class="card">
+        <p class="card__kicker">Lo que ganamos</p>
+        <h3 class="card__title">Nada de comisión de tienda</h3>
+        <p class="card__text">
+          El 100 % llega al cliente y la app pasa revisión sin botón de pago.
+        </p>
+      </div>
+    </div>
+  </div>
+</Slide>

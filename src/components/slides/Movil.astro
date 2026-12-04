@@ -1,0 +1,77 @@
+---
+import Slide from '../Slide.astro';
+---
+
+<Slide id="movil" matter="La capa móvil">
+  <div class="stack">
+    <p class="kicker">Decisión técnica · 08</p>
+    <h2 class="pull">Cuatro capas, cero ceremonia.</h2>
+
+  </div>
+
+  <div class="flow flow--4">
+    <div class="step">
+      <span class="step__n">Capa 01</span>
+      <span class="step__title">Pantalla</span>
+      <p class="step__text">Widgets sin lógica. Sólo estado del Cubit y eventos del usuario.</p>
+    </div>
+    <div class="step">
+      <span class="step__n">Capa 02</span>
+      <span class="step__title">Cubit</span>
+      <p class="step__text">El estado de la feature: cargando, datos, error, vacío. 15 cubits en la app.</p>
+    </div>
+    <div class="step">
+      <span class="step__n">Capa 03</span>
+      <span class="step__title">Service</span>
+      <p class="step__text">HTTP o SDK. Modelos con <span class="mono-code">fromJson</span> escrito a mano.</p>
+    </div>
+    <div class="step">
+      <span class="step__n">Capa 04</span>
+      <span class="step__title">API / SDK</span>
+      <p class="step__text">Dio con interceptores, Firebase, socket y almacenamiento seguro.</p>
+    </div>
+  </div>
+
+  <div class="cols cols-3">
+    <div class="card">
+      <p class="card__kicker">Sesión</p>
+      <h3 class="card__title">Un solo refresh a la vez</h3>
+      <p class="card__text">
+        Si tres llamadas reciben 401, sólo una renueva el token; las otras esperan
+        y reintentan una vez. Sin “single-flight”, tres refresh simultáneos se
+        revocan entre sí.
+      </p>
+    </div>
+    <div class="card">
+      <p class="card__kicker">Navegación</p>
+      <h3 class="card__title">Seis ramas con guardas</h3>
+      <p class="card__text">
+        <span class="mono-code">go_router</span> con shell persistente: inicio, comercios,
+        agenda, chat, perfil y panel del profesional. Las guardas redirigen a
+        completar perfil, a cuenta bloqueada o a suscripción vencida.
+      </p>
+    </div>
+    <div class="card">
+      <p class="card__kicker">Errores</p>
+      <h3 class="card__title">Mensaje humano, código técnico</h3>
+      <p class="card__text">
+        Excepciones tipadas (<span class="mono-code">CuentaBloqueada</span>,
+        <span class="mono-code">SinConexion</span>, <span class="mono-code">TooManyRequests</span>)
+        y un traductor que nunca muestra una URL interna al usuario.
+      </p>
+    </div>
+  </div>
+
+  <div class="split cols">
+    <p class="note">
+      <strong>Lo que descartamos:</strong> freezed + build_runner (generación de
+      código), get_it (localizador de dependencias) y Riverpod. Cada una agregaba
+      una capa de indirección que el equipo no iba a leer en seis meses.
+    </p>
+    <p class="note note--ink">
+      El costo se ve en los modelos: <span class="mono-code">fromJson</span> a mano, 42
+      archivos de test para sostener el contrato. Preferimos tests sobre el
+      contrato antes que código generado que nadie revisa.
+    </p>
+  </div>
+</Slide>

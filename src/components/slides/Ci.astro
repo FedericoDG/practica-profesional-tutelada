@@ -1,0 +1,88 @@
+---
+import Slide from '../Slide.astro';
+import { kickerNumber } from '../../data/slides';
+---
+
+<Slide id="ci" matter="CI y despliegue automático">
+  <div class="stack">
+    <p class="kicker">Decisión técnica · {kickerNumber('ci')} · entrega</p>
+    <h2 class="pull">Del push al servidor, sin tocar el servidor.</h2>
+    <p class="lede">
+      Integración continua: cada cambio que entra a la rama principal se construye
+      solo, en una máquina limpia. Si no compila, se ve ahí y no en producción.
+    </p>
+  </div>
+
+  <div class="flow">
+    <div class="step">
+      <span class="step__n">Paso 01</span>
+      <span class="step__title">Push a main</span>
+      <p class="step__text">Un merge a la rama principal dispara el workflow.</p>
+    </div>
+    <div class="step">
+      <span class="step__n">Paso 02</span>
+      <span class="step__title">Runner</span>
+      <p class="step__text">
+        <span class="mono-code">ubuntu-latest</span> toma el trabajo: no depende de
+        ninguna máquina nuestra.
+      </p>
+    </div>
+    <div class="step">
+      <span class="step__n">Paso 03</span>
+      <span class="step__title">SSH con llave</span>
+      <p class="step__text">
+        Entra al VPS con una clave guardada en secretos y corta al primer error.
+      </p>
+    </div>
+    <div class="step">
+      <span class="step__n">Paso 04</span>
+      <span class="step__title">Build en serie</span>
+      <p class="step__text">
+        Cuatro imágenes, una a la vez: en paralelo no entra en 1,9 GB.
+      </p>
+    </div>
+    <div class="step">
+      <span class="step__n">Paso 05</span>
+      <span class="step__title">Arriba</span>
+      <p class="step__text">
+        Migraciones al arrancar, contenedores nuevos y Nginx reiniciado.
+      </p>
+    </div>
+  </div>
+
+  <div class="cols cols-2">
+    <div class="card">
+      <p class="card__kicker">Qué nos ahorra</p>
+      <ul class="list">
+        <li>Nadie entra por SSH a desplegar a mano.</li>
+        <li>Se acabó el “funciona en mi máquina”: construye el mismo servidor.</li>
+        <li>Cada deploy queda atado a su commit, con su log.</li>
+      </ul>
+    </div>
+
+    <div class="card card--sunk">
+      <p class="card__kicker">Qué no hace todavía</p>
+      <ul class="list">
+        <li>No corre tests: el backend no tiene suite que correr.</li>
+        <li>La app móvil se compila y firma a mano; no tiene CI.</li>
+        <li>El semáforo es el build, no el comportamiento.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stack stack--tight">
+    <p class="kicker kicker--ink">Las cicatrices del pipeline</p>
+    <div class="chips">
+      <span class="chip chip--ink">command_timeout: 30m</span>
+      <span class="chip chip--ink">script_stop: true</span>
+      <span class="chip chip--ink">git pull --ff-only</span>
+      <span class="chip">COMPOSE_PARALLEL_LIMIT=1</span>
+      <span class="chip">secrets.SSH_PRIVATE_KEY</span>
+    </div>
+    <p class="note">
+      Un workflow, siete pasos de shell. Lo que más costó no fue escribirlo: fue
+      hacerlo sobrevivir a un servidor de 1,9 GB y que <strong>falle antes</strong>,
+      no a mitad del despliegue.
+    </p>
+  </div>
+</Slide>

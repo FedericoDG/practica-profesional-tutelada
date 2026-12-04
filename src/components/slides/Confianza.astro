@@ -1,0 +1,83 @@
+---
+import Slide from '../Slide.astro';
+import { kickerNumber } from '../../data/slides';
+---
+
+<Slide id="confianza" matter="Confianza y moderación">
+  <div class="stack">
+    <p class="kicker">Decisión de producto · {kickerNumber('confianza')}</p>
+    <h2 class="pull">Moderar cuesta. Elegimos límites baratos.</h2>
+    <p class="lede">
+      No teníamos presupuesto para un equipo de confianza ni para clasificar
+      contenido con IA. La estrategia fue otra: límites de uso, evidencia
+      conservada y una persona con criterio mirando el panel.
+    </p>
+  </div>
+
+  <div class="cols cols-3">
+    <article class="card">
+      <p class="card__kicker">Umbral de entrada</p>
+      <h3 class="card__title">Tres puertas antes de trabajar</h3>
+      <ul class="list">
+        <li>DNI aprobado por un administrador.</li>
+        <li>Declaración jurada aceptada.</li>
+        <li>Suscripción autorizada.</li>
+      </ul>
+      <p class="card__meta">Visibilidad = las tres a la vez</p>
+    </article>
+
+    <article class="card">
+      <p class="card__kicker">Reportes</p>
+      <h3 class="card__title">Motivos, no texto libre</h3>
+      <p class="card__text">
+        Conversación o perfil, con motivos fijos. Duplicado da conflicto; más de
+        cinco al día, rechazo.
+      </p>
+      <p class="card__meta">409 duplicado · 429 tope diario</p>
+    </article>
+
+    <article class="card">
+      <p class="card__kicker">Evidencia</p>
+      <h3 class="card__title">Reportar congela el borrado</h3>
+      <p class="card__text">
+        El cron de limpieza no toca un chat con reporte abierto: si no, la prueba
+        desaparecía a los siete días.
+      </p>
+    </article>
+
+    <article class="card">
+      <p class="card__kicker">Sanción</p>
+      <h3 class="card__title">Bloqueo con código propio</h3>
+      <p class="card__text">
+        Código de error propio y pantalla dedicada: la sesión no se cae, la app
+        explica y ofrece el contacto.
+      </p>
+      <p class="card__meta">CUENTA_BLOQUEADA</p>
+    </article>
+
+    <article class="card">
+      <p class="card__kicker">Salida</p>
+      <h3 class="card__title">Baja sin dejar fantasmas</h3>
+      <p class="card__text">
+        Desde la app o desde la web. Marca la lápida, anonimiza lo personal y
+        conserva pagos, visitas y reseñas.
+      </p>
+      <p class="card__meta">Requisito de las tiendas</p>
+    </article>
+
+    <article class="card">
+      <p class="card__kicker">Revisión de tiendas</p>
+      <h3 class="card__title">Cuentas demo</h3>
+      <p class="card__text">
+        Las tiendas entran sin registrarse: cliente y profesional demo, por script
+        idempotente.
+      </p>
+      <p class="card__meta">Script demo:crear · demo:probar</p>
+    </article>
+  </div>
+
+  <p class="note note--ink">
+    <strong>No</strong> hicimos moderación automática: una persona en el panel es
+    más precisa.
+  </p>
+</Slide>

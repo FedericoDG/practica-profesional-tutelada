@@ -1,0 +1,65 @@
+---
+import Slide from '../Slide.astro';
+import ChatFlow from '../ChatFlow.astro';
+import { kickerNumber } from '../../data/slides';
+---
+
+<Slide id="chat" matter="El chat · de la búsqueda a la visita">
+  <div class="stack">
+    <p class="kicker">Decisión de producto · {kickerNumber('chat')}</p>
+    <h2 class="pull">El chat es donde nace la visita.</h2>
+    <p class="lede">
+      El cliente toca “Chatear” en la ficha del profesional y se abre un hilo
+      único por par. Ahí no sólo se conversa: se propone la visita, se acepta y
+      aparece la agenda.
+    </p>
+  </div>
+
+  <div class="split cols">
+    <div class="stack">
+      <ChatFlow />
+
+      <div class="stack stack--tight">
+        <p class="kicker kicker--ink">Qué soporta un mensaje</p>
+        <div class="chips">
+          <span class="chip chip--ink">Texto</span>
+          <span class="chip chip--ink">Imagen con thumbhash</span>
+          <span class="chip chip--ink">Propuesta de visita</span>
+          <span class="chip">Mensajes de sistema</span>
+          <span class="chip">Respuesta citada</span>
+          <span class="chip">Enviado · entregado · leído</span>
+          <span class="chip">Editado · eliminado</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <p class="card__kicker">Cómo se abre</p>
+        <ul class="list">
+          <li>Desde la ficha: un botón y la ubicación.</li>
+          <li>Un hilo por par: el segundo toque retoma el mismo chat.</li>
+          <li>Perfil inactivo o sin declaración: 409, no hay consulta nueva.</li>
+        </ul>
+      </div>
+
+      <div class="card card--sunk">
+        <p class="card__kicker">El estado manda</p>
+        <ul class="list">
+          <li><strong>Pendiente:</strong> el cliente acepta o rechaza; el composer se bloquea.</li>
+          <li><strong>Confirmada:</strong> nace el código y la reseña abre 3 días después.</li>
+          <li>Si los dos tocan a la vez, la segunda recibe 409.</li>
+        </ul>
+      </div>
+
+      <div class="stack stack--tight">
+        <p class="kicker kicker--ink">Quién puede hacer qué</p>
+        <ul class="list">
+          <li><strong>Cliente:</strong> abre, acepta o rechaza, reseña.</li>
+          <li><strong>Profesional:</strong> propone, retira y verifica el código.</li>
+          <li><strong>Los dos:</strong> cancelan una visita confirmada.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</Slide>

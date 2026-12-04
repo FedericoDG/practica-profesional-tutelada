@@ -1,0 +1,73 @@
+---
+import Slide from '../Slide.astro';
+---
+
+<Slide id="deuda" matter="Lo que falta">
+  <div class="stack">
+    <p class="kicker">Cierre · 01</p>
+    <h2 class="pull">La app se entrega con su lista de pendientes.</h2>
+    <p class="lede">
+      Un proyecto real termina con su registro de cambios. Si no aparece acá, no
+      está medido; si no está medido, no sabemos si funciona.
+    </p>
+  </div>
+
+  <div class="tablewrap">
+    <table class="spec">
+      <thead>
+        <tr>
+          <th scope="col">Pendiente</th>
+          <th scope="col">Riesgo que implica</th>
+          <th scope="col">Próximo paso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Sin tests en el backend</td>
+          <td>Un cambio puede romper el pago o la reseña sin que nadie lo note.</td>
+          <td class="is-mark">Probar primero el circuito completo.</td>
+        </tr>
+        <tr>
+          <td>CORS abierto, sin cabeceras</td>
+          <td>Superficie para un panel que debería ser inaccesible desde fuera.</td>
+          <td class="is-mark">Origen permitido + cabeceras + límite global.</td>
+        </tr>
+        <tr>
+          <td>Límite de tasa parcial</td>
+          <td>Login y endpoints públicos: los más expuestos.</td>
+          <td class="is-mark">Límite por IP en autenticación y en reportes.</td>
+        </tr>
+        <tr>
+          <td>Sin caché offline general</td>
+          <td>Sin señal, la app muestra vacíos.</td>
+          <td class="is-mark">Caché de la última búsqueda y de la agenda.</td>
+        </tr>
+        <tr>
+          <td>Documentación vieja</td>
+          <td>La doc de diseño móvil describe un tema que la app ya no usa.</td>
+          <td class="is-mark">Regenerar el sistema desde los tokens reales.</td>
+        </tr>
+        <tr>
+          <td>Dependencia sin uso</td>
+          <td>Un driver de MySQL quedó en el backend aunque la base es PostgreSQL.</td>
+          <td class="is-mark">Eliminarla: menos superficie de auditoría.</td>
+        </tr>
+        <tr>
+          <td>Reinicio manual de Nginx</td>
+          <td>Si el pipeline cambia, el sitio queda en 502.</td>
+          <td class="is-mark">Descubrimiento de servicios o recarga automática.</td>
+        </tr>
+        <tr>
+          <td>Réplica a la reseña</td>
+          <td>Una reseña injusta no tiene salida en el producto.</td>
+          <td class="is-mark">Diseñar antes de implementar.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="note">
+    <strong>Lo que no es deuda:</strong> favoritos, cotizaciones o agenda por hora.
+    Eso es alcance, no deuda.
+  </p>
+</Slide>

@@ -1,0 +1,78 @@
+---
+import Slide from '../Slide.astro';
+import { kickerNumber } from '../../data/slides';
+---
+
+<Slide id="firebase" matter="Firebase · identidad sin fricción">
+  <div class="stack">
+    <p class="kicker">Decisión técnica · {kickerNumber('firebase')} · firebase</p>
+    <h2 class="pull">El registro que no se siente.</h2>
+    <p class="lede">
+      Un cliente que necesita un plomero no quiere crear una cuenta: quiere
+      resolver el problema. Entra con Google, en dos toques, y ya está adentro.
+    </p>
+  </div>
+
+  <div class="stats stats--3">
+    <div class="stat">
+      <span class="stat__n">0<small>formularios</small></span>
+      <span class="stat__k">Sin nombre, sin mail, sin contraseña</span>
+    </div>
+    <div class="stat">
+      <span class="stat__n">2<small>toques</small></span>
+      <span class="stat__k">Elegir cuenta y confirmar</span>
+    </div>
+    <div class="stat">
+      <span class="stat__n">0<small>mails</small></span>
+      <span class="stat__k">Google ya verificó el correo</span>
+    </div>
+  </div>
+
+  <div class="flow flow--4">
+    <div class="step">
+      <span class="step__n">01</span>
+      <span class="step__title">Toca Google</span>
+      <p class="step__text">Un solo botón en la pantalla de entrada.</p>
+    </div>
+    <div class="step">
+      <span class="step__n">02</span>
+      <span class="step__title">Firebase firma</span>
+      <p class="step__text">Devuelve un ID token de esa cuenta.</p>
+    </div>
+    <div class="step">
+      <span class="step__n">03</span>
+      <span class="step__title">El backend verifica</span>
+      <p class="step__text"><span class="mono-code">verifyIdToken</span> y alta del proveedor.</p>
+    </div>
+    <div class="step">
+      <span class="step__n">04</span>
+      <span class="step__title">Sesión propia</span>
+      <p class="step__text">JWT + refresh nuestros. Firebase queda atrás.</p>
+    </div>
+  </div>
+
+  <div class="cols cols-2">
+    <div class="card">
+      <p class="card__kicker">Por qué mueve la aguja</p>
+      <ul class="list">
+        <li>Cada campo del registro es un cliente menos: acá no hay ninguno.</li>
+        <li>La cuenta ya existe: no hay “¿ya te habías registrado?”.</li>
+        <li>El mismo botón sirve en la app y en el sitio de proveedores.</li>
+      </ul>
+    </div>
+
+    <div class="card card--sunk">
+      <p class="card__kicker">Push, incluido</p>
+      <ul class="list">
+        <li>Un token FCM por usuario, no por teléfono.</li>
+        <li>Si el token dejó de existir, se borra: no se acumula basura.</li>
+        <li>Si ya estás en el chat, el push de ese chat no se muestra.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="note">
+    <strong>La sesión es nuestra, no de Firebase</strong>: si mañana cambiamos de
+    proveedor, las cuentas siguen. Y ni el login ni el push se cobran por uso.
+  </p>
+</Slide>

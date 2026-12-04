@@ -1,0 +1,96 @@
+---
+import Slide from '../Slide.astro';
+import MobileScreens from '../MobileScreens.astro';
+import { project } from '../../data/slides';
+---
+
+<Slide id="portada" matter="Panorama · MOFI">
+  <div class="cover">
+    <div class="stack">
+      <h1 class="cover__word">
+        MOFI
+        <span>{project.longName}</span>
+      </h1>
+      <p class="cover__claim">{project.claim}</p>
+      <p class="body body--wide">
+        El cliente publica el problema; el profesional del oficio lo resuelve.
+      </p>
+
+      <p class="note">
+        <strong>App real para un cliente real</strong>: no es una maqueta de
+        cátedra.
+      </p>
+    </div>
+
+    <div class="stack">
+      <MobileScreens />
+
+      <dl class="ficha">
+        <div>
+          <dt>Cliente</dt>
+          <dd>MOFI · cliente real</dd>
+        </div>
+        <div>
+          <dt>Cátedra</dt>
+          <dd>{project.chair}</dd>
+        </div>
+        <div>
+          <dt>Carrera</dt>
+          <dd>{project.career}</dd>
+        </div>
+        <div>
+          <dt>Universidad</dt>
+          <dd>{project.university}</dd>
+        </div>
+        <div>
+          <dt>Autores</dt>
+          <dd>{project.authors}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span class="legend__item"><span class="legend__swatch legend__swatch--ink"></span>Panorama</span>
+    <span class="legend__item"><span class="legend__swatch"></span>Decisión técnica</span>
+    <span class="legend__item"><span class="legend__swatch legend__swatch--hatch"></span>Decisión de producto</span>
+    <span class="legend__item"><span class="legend__swatch legend__swatch--mark"></span>Idea del equipo</span>
+  </div>
+</Slide>
+
+<style>
+  .ficha {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    border: 1px solid var(--rule-soft);
+    border-top: 0;
+    font-size: var(--fs-small);
+  }
+
+  .ficha > div {
+    display: grid;
+    grid-template-columns: 6.4rem minmax(0, 1fr);
+    gap: 8px;
+    padding: 2px 9px;
+    border-bottom: 1px solid var(--rule-faint);
+  }
+
+  .ficha > div:last-child {
+    border-bottom: 0;
+  }
+
+  .ficha dt {
+    font-family: var(--mono);
+    font-size: var(--fs-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    align-self: center;
+  }
+
+  .ficha dd {
+    margin: 0;
+    color: var(--ink);
+  }
+</style>

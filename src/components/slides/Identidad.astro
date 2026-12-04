@@ -1,0 +1,81 @@
+---
+import Slide from '../Slide.astro';
+import { kickerNumber } from '../../data/slides';
+---
+
+<Slide id="identidad" matter="Identidad y verificación">
+  <div class="stack">
+    <p class="kicker">Decisión técnica · {kickerNumber('identidad')}</p>
+    <h2 class="pull">Primero saber quién es. Después dejarlo trabajar.</h2>
+    <p class="lede">
+      La confianza no se declara en un texto de bienvenida: se implementa. Cada
+      profesional tiene identidad verificada, y ninguna de esas verificaciones
+      depende de que el usuario diga la verdad.
+    </p>
+  </div>
+
+  <div class="cols cols-3">
+    <article class="card">
+      <p class="card__kicker">Sesión</p>
+      <h3 class="card__title">Token corto + refresh rotativo</h3>
+      <p class="card__text">
+        Access de 30 minutos; refresh rotado y revocable, en almacenamiento
+        seguro.
+      </p>
+      <p class="card__meta">Descartado: sesión eterna por comodidad</p>
+    </article>
+
+    <article class="card">
+      <p class="card__kicker">Contraseñas</p>
+      <h3 class="card__title">bcrypt, nunca texto</h3>
+      <p class="card__text">
+        Costo 10. Google entra por Firebase; el backend emite sus propios
+        tokens.
+      </p>
+      <p class="card__meta">Descartado: hashes propios “con sal”</p>
+    </article>
+
+    <article class="card">
+      <p class="card__kicker">Teléfono</p>
+      <h3 class="card__title">Código de verificación</h3>
+      <p class="card__text">
+        El número se confirma con un código antes de operar.
+      </p>
+      <p class="card__meta">Una fila por código, con vencimiento</p>
+    </article>
+
+    <article class="card card--hatch">
+      <p class="card__kicker">Identidad del oficio</p>
+      <h3 class="card__title">DNI con revisión humana</h3>
+      <p class="card__text">
+        Frente y dorso van a <span class="mono-code">EN_PROCESO</span> y los aprueba un
+        administrador.
+      </p>
+      <p class="card__meta">Decisión: la última palabra es de una persona</p>
+    </article>
+
+    <article class="card card--hatch">
+      <p class="card__kicker">Compromiso</p>
+      <h3 class="card__title">Declaración jurada</h3>
+      <p class="card__text">
+        Sin aceptarla, el profesional no puede escribir en el chat. El bloqueo es
+        del servidor.
+      </p>
+      <p class="card__meta">Gate de producto, no mensaje de error</p>
+    </article>
+
+    <article class="card card--hatch">
+      <p class="card__kicker">Abuso</p>
+      <h3 class="card__title">Un DNI, una prueba</h3>
+      <p class="card__text">
+        El DNI se guarda hasheado con HMAC: detecta el doble período de prueba.
+      </p>
+      <p class="card__meta">Descartado: comparar documentos en texto</p>
+    </article>
+  </div>
+
+  <p class="note">
+    <strong>No</strong> automatizamos la validación: exige un marco legal que el
+    proyecto no tiene.
+  </p>
+</Slide>

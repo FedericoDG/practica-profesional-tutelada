@@ -1,0 +1,82 @@
+---
+import Slide from '../Slide.astro';
+import { kickerNumber } from '../../data/slides';
+---
+
+<Slide id="servicios" matter="Los servicios que no escribimos">
+  <div class="stack">
+    <p class="kicker">Decisión técnica · {kickerNumber('servicios')} · integraciones</p>
+    <h2 class="pull">Cinco servicios, ninguno nuestro.</h2>
+    <p class="lede">
+      Regla: alquilar lo commodity, escribir lo que es el negocio. Cada servicio
+      entra por una sola puerta y con un interruptor para apagarlo.
+    </p>
+  </div>
+
+  <div class="cols cols-3">
+    <article class="card">
+      <p class="card__kicker">Google Maps</p>
+      <h3 class="card__title">Dónde está cada uno</h3>
+      <p class="card__text">
+        Cercanía, comercios y ubicación del profesional. Key restringida por
+        paquete y huella; estilo propio claro y oscuro.
+      </p>
+      <p class="card__meta">10.000 llamadas gratis por SKU</p>
+    </article>
+
+    <article class="card">
+      <p class="card__kicker">Google Cloud Vision</p>
+      <h3 class="card__title">Fotos que no pasan</h3>
+      <p class="card__text">
+        SafeSearch sobre cada imagen. Si no responde, la subida se rechaza:
+        mejor no publicar que publicar a ciegas.
+      </p>
+      <p class="card__meta">POSSIBLE+ · 1.000 unidades gratis</p>
+    </article>
+
+    <article class="card">
+      <p class="card__kicker">Brevo</p>
+      <h3 class="card__title">Los mails de la suscripción</h3>
+      <p class="card__text">
+        Alta, vencimiento y perfil no visible. Resend sin dominio propio sólo
+        manda al dueño; Brevo permite casilla suelta.
+      </p>
+      <p class="card__meta">300 mails al día</p>
+    </article>
+
+    <article class="card">
+      <p class="card__kicker">RufiAR · SMS</p>
+      <h3 class="card__title">El código al teléfono</h3>
+      <p class="card__text">
+        Hoy simulado: código fijo y log. El contrato está: espera de 60 s, 10 por
+        día, 5 intentos, vence a los 5 minutos.
+      </p>
+      <p class="card__meta">Pendiente: credencial del proveedor</p>
+    </article>
+
+    <article class="card">
+      <p class="card__kicker">Cloudflare R2</p>
+      <h3 class="card__title">Las imágenes</h3>
+      <p class="card__text">
+        Avatares, galerías y fotos de chat. Cliente compatible con S3 y URL
+        pública; borrado idempotente al reemplazar.
+      </p>
+      <p class="card__meta">10 GB gratis · sin costo de egreso</p>
+    </article>
+
+    <article class="card card--sunk">
+      <p class="card__kicker">La regla común</p>
+      <h3 class="card__title">Una puerta, un interruptor</h3>
+      <p class="card__text">
+        Cada integración vive en su servicio y falla sola: sin credencial, degrada
+        o bloquea esa acción, nunca se cae.
+      </p>
+      <p class="card__meta">Sin SDK donde alcanza un fetch</p>
+    </article>
+  </div>
+
+  <p class="note">
+    Escribimos cuatro cosas: el circuito, la verificación, la suscripción y la
+    moderación. Todo lo demás se alquila.
+  </p>
+</Slide>

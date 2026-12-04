@@ -1,0 +1,19 @@
+{
+  "name": "mofi-planos",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sitio de presentacion estatico (Astro) de MOFI - Mercado de Oficios, con estetica de planos de construccion.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/space-grotesk": "^5.3.0",
+    "astro": "^7.4.14"
+  }
+}

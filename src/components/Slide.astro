@@ -1,0 +1,48 @@
+---
+import { slideMeta, slideNumber, totalSlides, type SlideKind } from '../data/slides';
+import TitleBlock from './TitleBlock.astro';
+
+interface Props {
+  /** Id declarado en src/data/slides.ts */
+  id: string;
+  /** Rótulo corto del encabezado. Por defecto usa el título de la diapositiva. */
+  matter?: string;
+}
+
+const { id, matter } = Astro.props;
+const meta = slideMeta(id);
+const n = slideNumber(id);
+
+const labels: Record<SlideKind, string> = {
+  panorama: 'Panorama',
+  tecnica: 'Decisión técnica',
+  producto: 'Decisión de producto',
+  idea: 'Idea del equipo',
+  cierre: 'Cierre',
+};
+---
+
+<section
+  class="slide"
+  id={id}
+  data-slide
+  aria-roledescription="diapositiva"
+  aria-label={`Diapositiva ${n} de ${totalSlides}: ${meta.title}`}
+>
+  <div class="sheet">
+    <header class="sheet__head">
+      <span class="sheet__n">{String(n).padStart(2, '0')} / {totalSlides}</span>
+      <span class="sheet__matter">{matter ?? meta.title}</span>
+      <span class="sheet__spacer"></span>
+      <span class={`badge badge--${meta.kind}`}>{labels[meta.kind]}</span>
+    </header>
+
+    <div class="sheet__body">
+      <slot />
+    </div>
+
+    <footer class="sheet__foot">
+      <TitleBlock n={n} total={totalSlides} title={meta.title} />
+    </footer>
+  </div>
+</section>

@@ -1,0 +1,258 @@
+---
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/blueprint.css';
+
+import { slides, totalSlides } from '../data/slides';
+
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MOFI · Presentación — Práctica Profesional Tutelada (ULP)</title>
+    <meta
+      name="description"
+      content="Presentación de MOFI, Mercado de Oficios: decisiones técnicas y de producto de una app real para conseguir profesionales que resuelvan problemas del hogar. Práctica Profesional Tutelada, Tecnicatura Universitaria en Desarrollo de Software, Universidad de La Punta."
+    />
+    <meta name="theme-color" content="#f4f2ea" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#/1">Ir a la primera diapositiva</a>
+
+    <div class="progress" aria-hidden="true"><span data-bar></span></div>
+
+    <main class="deck" data-deck>
+      <div class="deck__track">
+        <slot />
+      </div>
+    </main>
+
+    <nav class="sidenav" aria-label="Ir a una diapositiva">
+      {
+        slides.map((slide, i) => (
+          <a
+            href={`#/${i + 1}`}
+            data-goto={i + 1}
+            aria-current={i === 0 ? 'true' : 'false'}
+            aria-label={`Diapositiva ${i + 1}: ${slide.title}`}
+            title={`${pad(i + 1)} · ${slide.title}`}
+          />
+        ))
+      }
+    </nav>
+
+    <div class="chrome" role="group" aria-label="Navegación de diapositivas">
+      <button type="button" data-prev aria-label="Diapositiva anterior">←</button>
+      <p class="chrome__count" data-counter aria-live="polite" aria-atomic="true">
+        DIAPOSITIVA 01 / {pad(totalSlides)}
+      </p>
+      <button type="button" data-next aria-label="Diapositiva siguiente">→</button>
+    </div>
+
+    <script>
+      const deck = document.querySelector('[data-deck]');
+      const slidesEls = Array.from(document.querySelectorAll('[data-slide]'));
+      const counter = document.querySelector('[data-counter]');
+      const bar = document.querySelector('[data-bar]');
+      const dots = Array.from(document.querySelectorAll('[data-goto]'));
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      let current = 0;
+
+      const pad = (n) => String(n).padStart(2, '0');
+
+      function paint() {
+        if (counter) {
+          counter.textContent = `DIAPOSITIVA ${pad(current + 1)} / ${pad(slidesEls.length)}`;
+        }
+        if (bar) {
+          bar.style.transform = `scaleX(${(current + 1) / slidesEls.length})`;
+        }
+        dots.forEach((dot, i) => {
+          dot.setAttribute('aria-current', i === current ? 'true' : 'false');
+        });
+        if (deck) deck.style.setProperty('--at', String(current));
+        slidesEls.forEach((el, i) => {
+          const active = i === current;
+          el.setAttribute('aria-hidden', active ? 'false' : 'true');
+          if (active) el.removeAttribute('inert');
+          else el.setAttribute('inert', '');
+        });
+      }
+
+      function go(index, options) {
+        const next = Math.max(0, Math.min(slidesEls.length - 1, index));
+        if (next === current && options && options.force !== true) return;
+        current = next;
+        if (!options || options.hash !== false) {
+          history.replaceState(null, '', `#/${next + 1}`);
+        }
+        paint();
+      }
+
+      document.querySelector('[data-next]')?.addEventListener('click', () => go(current + 1));
+      document.querySelector('[data-prev]')?.addEventListener('click', () => go(current - 1));
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', (event) => {
+          event.preventDefault();
+          go(Number(dot.dataset.goto) - 1);
+        });
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+        const el = event.target;
+        if (
+          el instanceof HTMLElement &&
+          (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
+        ) {
+          return;
+        }
+
+        switch (event.key) {
+          case 'ArrowRight':
+          case 'ArrowDown':
+          case 'PageDown':
+          case ' ':
+            event.preventDefault();
+            go(current + 1);
+            break;
+          case 'ArrowLeft':
+          case 'ArrowUp':
+          case 'PageUp':
+            event.preventDefault();
+            go(current - 1);
+            break;
+          case 'Home':
+            event.preventDefault();
+            go(0);
+            break;
+          case 'End':
+            event.preventDefault();
+            go(slidesEls.length - 1);
+            break;
+          default:
+            break;
+        }
+      });
+
+      // Rueda: un gesto, una lamina. Con tope de tiempo para que un trackpad
+      // nervioso no salte tres de golpe.
+      let wheelLock = 0;
+      window.addEventListener(
+        'wheel',
+        (event) => {
+          if (event.ctrlKey || event.metaKey) return; // zoom del navegador
+          const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+          if (Math.abs(delta) < 8) return;
+          event.preventDefault();
+          const now = Date.now();
+          if (now < wheelLock) return;
+          wheelLock = now + 420;
+          go(current + (delta > 0 ? 1 : -1));
+        },
+        { passive: false },
+      );
+
+      // Tactil: deslizar para pasar. Solo cuando la lamina no tiene scroll propio.
+      let touchStartY = null;
+      const slideScrollsByItself = () => {
+        const el = slidesEls[current];
+        return el ? el.scrollHeight - el.clientHeight > 8 : false;
+      };
+
+      window.addEventListener(
+        'touchstart',
+        (event) => {
+          touchStartY = event.touches[0]?.clientY ?? null;
+        },
+        { passive: true },
+      );
+
+      window.addEventListener(
+        'touchend',
+        (event) => {
+          if (touchStartY === null) return;
+          const delta = touchStartY - (event.changedTouches[0]?.clientY ?? touchStartY);
+          touchStartY = null;
+          if (slideScrollsByItself()) return;
+          if (Math.abs(delta) > 50) go(current + (delta > 0 ? 1 : -1));
+        },
+        { passive: true },
+      );
+
+      // Enlace profundo: #/N entra directo, sin animación desde la portada.
+      const fromHash = Number(window.location.hash.replace('#/', ''));
+      current = 0;
+      paint();
+      if (Number.isInteger(fromHash) && fromHash >= 1) {
+        const track = document.querySelector('.deck__track');
+        if (track) track.style.transition = 'none';
+        go(fromHash - 1, { hash: false, force: true });
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            if (track) track.style.transition = '';
+          });
+        });
+      }
+
+      window.addEventListener('hashchange', () => {
+        const to = Number(window.location.hash.replace('#/', ''));
+        if (Number.isInteger(to) && to >= 1) go(to - 1, { hash: false });
+      });
+
+      // Reducir movimiento: sin transición de láminas.
+      const trackEl = document.querySelector('.deck__track');
+      if (reduceMotion.matches && trackEl) trackEl.style.transition = 'none';
+
+      // Ajuste de escala medido: la formula vw/vh acierta en las proporciones
+      // típicas, pero en ventanas intermedias el texto envuelve de más y la
+      // lámina se desborda. Acá se baja la raíz en pasos hasta que entra.
+      const rootEl = document.documentElement;
+      let fitTimer = 0;
+
+      function desborda() {
+        return slidesEls.some((el) => {
+          const body = el.querySelector('.sheet__body');
+          if (!body) return false;
+          return body.scrollHeight - body.clientHeight > 2;
+        });
+      }
+
+      function ajustarEscala() {
+        if (window.matchMedia('(max-width: 700px)').matches) {
+          rootEl.style.fontSize = '';
+          return;
+        }
+        rootEl.style.fontSize = '';
+        let size = parseFloat(getComputedStyle(rootEl).fontSize);
+        const piso = size * 0.7;
+        let pasos = 0;
+        while (desborda() && size > piso && pasos < 40) {
+          size -= 0.3;
+          rootEl.style.fontSize = size + 'px';
+          pasos += 1;
+        }
+      }
+
+      window.addEventListener('resize', () => {
+        window.clearTimeout(fitTimer);
+        fitTimer = window.setTimeout(ajustarEscala, 140);
+      });
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(ajustarEscala);
+      }
+      requestAnimationFrame(ajustarEscala);
+
+      // Gancho mínimo para las herramientas de verificación (capturas y medición).
+      window.__deck = { go: (n) => go(n, { hash: false, force: true }), fit: ajustarEscala };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,105 @@
+---
+import Slide from '../Slide.astro';
+---
+
+<Slide id="propuesta" matter="Qué construimos">
+  <div class="split cols">
+    <div class="stack">
+      <p class="kicker">Qué es MOFI</p>
+      <h2 class="pull">Una app, dos roles.</h2>
+      <p class="lede">
+        La misma app para los dos: el cliente busca y elige; el profesional se
+        verifica y responde. Quien trabaja del oficio paga por estar visible donde
+        hay demanda.
+      </p>
+
+      <div class="cols cols-2">
+        <article class="card">
+          <p class="card__kicker">Rol 01</p>
+          <h3 class="card__title">Cliente</h3>
+          <ul class="list">
+            <li>Busca por <strong>categoría</strong> y por <strong>cercanía</strong>.</li>
+            <li>Abre un chat 1:1 con el profesional.</li>
+            <li>Acepta una visita y entrega un código en el lugar.</li>
+            <li>Califica la visita, una sola vez.</li>
+          </ul>
+          <p class="card__meta">No paga: el trabajo se acuerda en el chat</p>
+        </article>
+
+        <article class="card">
+          <p class="card__kicker">Rol 02</p>
+          <h3 class="card__title">Profesional</h3>
+          <ul class="list">
+            <li>Se verifica con <strong>DNI</strong> y declaración jurada.</li>
+            <li>Define categorías, galería y radio de acción.</li>
+            <li>Mantiene una suscripción para aparecer en búsquedas.</li>
+            <li>Propone la visita y la cierra con el código del cliente.</li>
+          </ul>
+          <p class="card__meta">Paga por visibilidad, no por contacto</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card card--sunk">
+        <p class="card__kicker">Circuito mínimo</p>
+        <ol class="circuito">
+          <li><span>01</span> Buscar</li>
+          <li><span>02</span> Conversar</li>
+          <li><span>03</span> Visitar</li>
+          <li><span>04</span> Verificar</li>
+          <li><span>05</span> Reseñar</li>
+        </ol>
+        <p class="card__text">
+          Todo lo demás —mapa, panel, alertas, cobro— existe para que estos cinco
+          pasos no se rompan.
+        </p>
+      </div>
+
+      <div class="card">
+        <p class="card__kicker">Lo que MOFI no es</p>
+        <ul class="list">
+          <li><strong>No</strong> es e-commerce: no cobra el trabajo del oficio.</li>
+          <li><strong>No</strong> es una agencia: no asigna ni garantiza el trabajo.</li>
+          <li><strong>No</strong> es un buscador de precios: nadie publica tarifas.</li>
+        </ul>
+      </div>
+
+      <p class="note">
+        Decisión temprana: el dinero del trabajo <strong>nunca</strong> pasa por la
+        app. Sin pagos entre partes, no hay que custodiar dinero ajeno, ni
+        resolver disputas, ni asumir responsabilidad por una obra mal hecha.
+      </p>
+    </div>
+  </div>
+</Slide>
+
+<style>
+  .circuito {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule-faint);
+  }
+
+  .circuito li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--rule-faint);
+    font-size: var(--fs-h3);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .circuito span {
+    font-family: var(--mono);
+    font-size: var(--fs-mono);
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    color: var(--mark);
+  }
+</style>

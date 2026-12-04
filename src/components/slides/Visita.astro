@@ -1,0 +1,81 @@
+---
+import Slide from '../Slide.astro';
+import { kickerNumber } from '../../data/slides';
+---
+
+<Slide id="visita" matter="La visita con código">
+  <div class="stack">
+    <p class="kicker">Idea del equipo · {kickerNumber('visita')}</p>
+    <h2 class="pull">La prueba de que el oficio ocurrió es un código, no una promesa.</h2>
+    <p class="lede">
+      El problema más caro de un mercado de servicios es el <em>no-show</em>:
+      alguien pierde medio día y no hay manera de probar quién faltó. Lo
+      resolvimos con un código que sólo puede existir si las dos personas se
+      encontraron.
+    </p>
+  </div>
+
+  <div class="split cols">
+    <div class="stack">
+      <div class="flow flow--4">
+        <div class="step">
+          <span class="step__n">01</span>
+          <span class="step__title">Propuesta</span>
+          <p class="step__text">El profesional propone fecha y hora desde el chat.</p>
+        </div>
+        <div class="step">
+          <span class="step__n">02</span>
+          <span class="step__title">Acuerdo</span>
+          <p class="step__text">El cliente acepta. Se emite un código para esa visita.</p>
+        </div>
+        <div class="step">
+          <span class="step__n">03</span>
+          <span class="step__title">Encuentro</span>
+          <p class="step__text">El cliente lee el código en la puerta.</p>
+        </div>
+        <div class="step">
+          <span class="step__n">04</span>
+          <span class="step__title">Cierre</span>
+          <p class="step__text">El profesional lo carga y la visita se cierra.</p>
+        </div>
+      </div>
+
+      <p class="kicker kicker--ink">Estados de una visita</p>
+      <div class="chips">
+        <span class="chip">Pendiente</span>
+        <span class="chip">Confirmada</span>
+        <span class="chip chip--ink">Realizada</span>
+        <span class="chip">Rechazada</span>
+        <span class="chip">Cancelada</span>
+        <span class="chip">No realizada</span>
+      </div>
+      <p class="body"><strong>Realizada</strong> abre la reseña; el resto queda para moderación.</p>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <p class="card__kicker">Descartado 01</p>
+        <h3 class="card__title">“Confirmar con un botón”</h3>
+        <p class="card__text">
+          El profesional toca “realizada” y listo: se puede tocar sin haber ido.
+        </p>
+      </div>
+      <div class="card">
+        <p class="card__kicker">Descartado 02</p>
+        <h3 class="card__title">Geocercas por GPS</h3>
+        <p class="card__text">
+          El GPS miente bajo techo, consume batería y castiga a quien vive con mala
+          señal.
+        </p>
+      </div>
+      <div class="card card--sunk">
+        <p class="card__kicker">Costo que asumimos</p>
+        <h3 class="card__title">Fricción en la puerta</h3>
+        <p class="card__text">
+          Alguien tiene que dictar seis dígitos. Elegimos esa fricción mínima antes
+          que aceptar una confirmación sin evidencia.
+        </p>
+      </div>
+    </div>
+  </div>
+</Slide>

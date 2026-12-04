@@ -1,0 +1,79 @@
+---
+import Slide from '../Slide.astro';
+import { kickerNumber } from '../../data/slides';
+---
+
+<Slide id="flujo" matter="El circuito del oficio">
+  <div class="stack">
+    <p class="kicker">Decisión de producto · {kickerNumber('flujo')}</p>
+    <h2 class="pull">El producto es el circuito, no la pantalla.</h2>
+    <p class="lede">
+      Definimos cinco pasos y una regla por paso. Todo lo que no empujaba el
+      circuito quedó afuera, incluso cuando era fácil de programar.
+    </p>
+  </div>
+
+  <div class="flow">
+    <div class="step">
+      <span class="step__n">Paso 01</span>
+      <span class="step__title">Buscar</span>
+      <p class="step__text">
+        Por categoría y cercanía. Sólo aparecen perfiles verificados, disponibles
+        y con suscripción al día.
+      </p>
+    </div>
+    <div class="step">
+      <span class="step__n">Paso 02</span>
+      <span class="step__title">Conversar</span>
+      <p class="step__text">
+        El chat lo abre el cliente. Un solo hilo por par: la conversación no se
+        puede bifurcar.
+      </p>
+    </div>
+    <div class="step">
+      <span class="step__n">Paso 03</span>
+      <span class="step__title">Visitar</span>
+      <p class="step__text">
+        El profesional propone día y hora; el cliente acepta o rechaza. Queda en
+        la agenda de los dos.
+      </p>
+    </div>
+    <div class="step">
+      <span class="step__n">Paso 04</span>
+      <span class="step__title">Verificar</span>
+      <p class="step__text">
+        El cliente entrega un código en el lugar y el profesional lo carga. Recién
+        ahí la visita es un hecho.
+      </p>
+    </div>
+    <div class="step">
+      <span class="step__n">Paso 05</span>
+      <span class="step__title">Reseñar</span>
+      <p class="step__text">
+        Sólo sobre una visita realizada y dentro de los tres días. Se escribe una
+        vez.
+      </p>
+    </div>
+  </div>
+
+  <div class="split cols">
+    <div class="stack stack--tight">
+      <p class="kicker kicker--ink">Reglas del circuito</p>
+      <ul class="list">
+        <li>Sólo el cliente abre el chat: evita que un perfil persiga usuarios.</li>
+        <li>Sin declaración jurada aceptada, el profesional no puede responder.</li>
+        <li>Sólo una visita realizada habilita la reseña.</li>
+        <li>Todo el circuito se puede mirar desde el panel de administración.</li>
+      </ul>
+    </div>
+    <div class="stack stack--tight">
+      <p class="kicker kicker--ink">Lo que decidimos no hacer</p>
+      <ul class="list">
+        <li><strong>Sin cotizaciones formales</strong>: el precio se habla, como en el oficio.</li>
+        <li><strong>Sin agenda por hora</strong>: la visita es un acuerdo entre dos, no un turno médico.</li>
+        <li><strong>Sin pago del trabajo</strong>: sin custodia de dinero, sin disputas.</li>
+        <li><strong>Sin favoritos</strong>: no lo pedía nadie del circuito (queda como deuda de producto).</li>
+      </ul>
+    </div>
+  </div>
+</Slide>

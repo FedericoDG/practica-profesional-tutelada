@@ -1,0 +1,83 @@
+---
+import Slide from '../Slide.astro';
+import { kickerNumber } from '../../data/slides';
+---
+
+<Slide id="capas" matter="Capas de la API">
+  <div class="stack">
+    <p class="kicker">Decisión técnica · {kickerNumber('capas')}</p>
+    <h2 class="pull">Un request, una sola puerta de entrada.</h2>
+    <p class="lede">
+      El recorrido siempre es el mismo y en ese orden: la ruta declara el
+      endpoint, las guardas y la validación corren antes del controller, y el
+      service no sabe que existe HTTP.
+    </p>
+  </div>
+
+  <div class="flow">
+    <div class="step">
+      <span class="step__n">Entra 01</span>
+      <span class="step__title">Ruta</span>
+      <p class="step__text">
+        Declara el endpoint y la cadena de middlewares que lo protegen.
+      </p>
+    </div>
+    <div class="step">
+      <span class="step__n">Entra 02</span>
+      <span class="step__title">Guardas</span>
+      <p class="step__text">
+        <span class="mono-code">authenticate</span> y <span class="mono-code">authorize</span>:
+        quién sos y qué rol tenés. Si falla, no sigue.
+      </p>
+    </div>
+    <div class="step">
+      <span class="step__n">Entra 03</span>
+      <span class="step__title">Validación</span>
+      <p class="step__text">
+        El DTO de Zod reemplaza <span class="mono-code">req.body</span> por el objeto
+        tipado. Si no valida, 400.
+      </p>
+    </div>
+    <div class="step">
+      <span class="step__n">Entra 04</span>
+      <span class="step__title">Controller</span>
+      <p class="step__text">
+        Traduce a HTTP: status, cuerpo y errores conocidos. Tres líneas.
+      </p>
+    </div>
+    <div class="step">
+      <span class="step__n">Entra 05</span>
+      <span class="step__title">Service</span>
+      <p class="step__text">
+        Lógica y Prisma. No conoce <span class="mono-code">req</span> ni
+        <span class="mono-code">res</span>: se prueba sin levantar HTTP.
+      </p>
+    </div>
+  </div>
+
+  <div class="split cols">
+    <pre class="code"><i>// features/usuario/usuario.routes.ts</i>
+router.patch(
+  '/me/perfil',
+  <b>authenticate</b>,
+  <b>validate</b>(ActualizarPerfilSchema),
+  ctrl.actualizarPerfil,
+);
+
+<i>// y en la imagen: authenticate → upload → moderarImagen</i>
+<i>// el orden es el de la cadena, no el del archivo</i></pre>
+
+    <div class="stack">
+      <ul class="list">
+        <li><strong>use-cases/</strong> para los flujos largos que cruzan varios servicios.</li>
+        <li><strong>AppError + errorHandler</strong>: un solo formato de error; el móvil traduce el código, no el texto.</li>
+        <li><strong>Prisma singleton</strong> por <span class="mono-code">globalThis</span> para no agotar el pool al recargar.</li>
+      </ul>
+
+      <p class="note">
+        El service es el único que no sabe que existe HTTP: por eso el backend se
+        puede probar sin levantar un servidor.
+      </p>
+    </div>
+  </div>
+</Slide>

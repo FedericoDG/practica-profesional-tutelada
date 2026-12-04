@@ -1,0 +1,42 @@
+---
+import Slide from '../Slide.astro';
+import { kickerNumber } from '../../data/slides';
+import ArchDiagram from '../ArchDiagram.astro';
+---
+
+<Slide id="arquitectura" matter="Arquitectura del sistema">
+  <div class="stack">
+    <p class="kicker">Decisión técnica · {kickerNumber('arquitectura')}</p>
+    <h2 class="pull">Todo entra por un solo borde.</h2>
+  </div>
+
+  <ArchDiagram />
+
+  <div class="cols cols-4">
+    <div class="card">
+      <p class="card__kicker">Regla 01</p>
+      <p class="card__text">
+        El móvil <strong>nunca</strong> habla con la base: sólo conoce la API.
+      </p>
+    </div>
+    <div class="card">
+      <p class="card__kicker">Regla 02</p>
+      <p class="card__text">
+        Nginx termina TLS y es el único puerto abierto.
+      </p>
+    </div>
+    <div class="card">
+      <p class="card__kicker">Regla 03</p>
+      <p class="card__text">
+        El panel no es público: cookie <span class="mono-code">httpOnly</span> y proxy
+        propio.
+      </p>
+    </div>
+    <div class="card">
+      <p class="card__kicker">Regla 04</p>
+      <p class="card__text">
+        Los webhooks se <strong>re-verifican</strong> contra la API del proveedor.
+      </p>
+    </div>
+  </div>
+</Slide>

@@ -1,0 +1,63 @@
+---
+import Slide from '../Slide.astro';
+import { kickerNumber } from '../../data/slides';
+---
+
+<Slide id="infra" matter="Infraestructura y entrega">
+  <div class="stack">
+    <p class="kicker">Decisión técnica · {kickerNumber('infra')}</p>
+    <h2 class="pull">La infraestructura manda más de lo que parece.</h2>
+    <p class="lede">
+      Un solo servidor de 1,9 GB de memoria y una base administrada. Ese
+      presupuesto decidió la arquitectura del despliegue: contenedores chicos,
+      construcciones en serie y ceremonias mínimas.
+    </p>
+  </div>
+
+  <div class="split cols">
+    <div class="stack">
+      <p class="kicker kicker--ink">Cómo se entrega</p>
+      <pre class="code"><i># docker-compose.yml (servicios)</i>
+frontend  · Next 16      : 3000
+backend   · Express 5    : 4000
+landing   · Astro        : estático
+nginx     · TLS + proxy  : 80 / 443
+certbot   · renovación   : webroot
+
+<i># backend/Dockerfile</i>
+prisma migrate deploy && node dist/index.js</pre>
+      <ul class="list">
+        <li><strong>Base administrada</strong> (Neon con PostGIS): sin servidor de base propio, sin respaldos manuales.</li>
+        <li><strong>Migraciones al arrancar</strong>: el contenedor no queda “listo” con esquema viejo.</li>
+        <li><strong>Deploy por SSH</strong> desde GitHub Actions al hacer push a la rama principal.</li>
+        <li><strong>TZ fijada</strong> en <span class="mono-code">America/Argentina/Buenos_Aires</span> antes de cualquier fecha.</li>
+      </ul>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <p class="card__kicker">Restricción real</p>
+        <h3 class="card__title">Construir en serie</h3>
+        <p class="card__text">
+          Con 1,9 GB, dos builds de Node en paralelo matan el servidor. El pipeline
+          limita la concurrencia a uno: el deploy tarda más y no tumba producción.
+        </p>
+        <p class="card__meta">COMPOSE_PARALLEL_LIMIT=1</p>
+      </div>
+
+      <div class="card card--sunk">
+        <p class="card__kicker">Cicatriz documentada</p>
+        <h3 class="card__title">Reiniciar Nginx después del deploy</h3>
+        <p class="card__text">
+          Al recrearse los contenedores cambian sus IPs internas y Nginx queda
+          apuntando a la vieja: 502 hasta el reinicio. Está en el pipeline, está
+          documentado y sigue siendo feo.
+        </p>
+      </div>
+
+      <p class="note">
+        <strong>Descartado:</strong> Kubernetes, colas administradas y autoescalado.
+      </p>
+    </div>
+  </div>
+</Slide>

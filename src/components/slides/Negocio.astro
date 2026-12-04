@@ -1,0 +1,88 @@
+---
+import Slide from '../Slide.astro';
+import { kickerNumber } from '../../data/slides';
+---
+
+<Slide id="negocio" matter="Suscripción base + extras">
+  <div class="stack">
+    <p class="kicker">Idea del equipo · {kickerNumber('negocio')}</p>
+    <h2 class="pull">El profesional paga por estar visible, no por cada cliente.</h2>
+    <p class="lede">
+      Un precio por contacto castiga al que trabaja y premia al que paga por
+      aparecer. Elegimos suscripción mensual: un plan base con dos categorías
+      incluidas y un extra por cada categoría adicional.
+    </p>
+  </div>
+
+  <div class="split cols">
+    <div class="stack">
+      <div class="tablewrap">
+        <table class="spec">
+          <thead>
+            <tr>
+              <th scope="col">Concepto</th>
+              <th scope="col">Regla</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Plan base</td>
+              <td>Monto mensual con <strong>2 categorías incluidas</strong>. Valores de ejemplo del entorno: 5.000 ARS base.</td>
+            </tr>
+            <tr>
+              <td>Categoría extra</td>
+              <td>1.500 ARS por categoría adicional, hasta el techo configurado.</td>
+            </tr>
+            <tr>
+              <td>Total</td>
+              <td><span class="mono-cell">monto = montoBase + extras × montoExtra</span>, recalculado en el servidor.</td>
+            </tr>
+            <tr>
+              <td>Prueba</td>
+              <td>30 días gestionados localmente; al vencer, la visibilidad se apaga sola.</td>
+            </tr>
+            <tr>
+              <td>Cambio de categorías</td>
+              <td>Sumar categorías exige re-suscribirse: la autorización vieja no cubre el nuevo monto.</td>
+            </tr>
+            <tr>
+              <td>Precio</td>
+              <td>Vive en la base, no en el código. Cambiar de plan no es un deploy.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        El techo frena al plan que cubre toda la ciudad sin atender nada.
+      </p>
+    </div>
+
+    <div class="stack">
+      <div class="card card--hatch">
+        <p class="card__kicker">Por qué así</p>
+        <h3 class="card__title">Contra el freeloading</h3>
+        <p class="card__text">
+          Si sumar categorías fuera gratis, el plan base sería el único plan.
+        </p>
+      </div>
+
+      <div class="card">
+        <p class="card__kicker">Lo que medimos</p>
+        <h3 class="card__title">KPIs como contrato</h3>
+        <p class="card__text">
+          MRR, ARPU y proyección salen de contadores, no de contar filas a mano.
+        </p>
+        <p class="card__meta">Se miden y se explican</p>
+      </div>
+
+      <div class="card card--sunk">
+        <p class="card__kicker">Comunicación</p>
+        <h3 class="card__title">Tres mails, tres momentos</h3>
+        <p class="card__text">
+          Bienvenida, vencimiento y perfil no visible. Avisos operativos, no
+          campañas.
+        </p>
+      </div>
+    </div>
+  </div>
+</Slide>
