@@ -7,9 +7,9 @@
 
 <figure class="figure cf">
   <svg
-    viewBox="0 0 660 300"
+    viewBox="0 0 660 250"
     role="img"
-    aria-label="Esquema de tres pantallas: la ficha del profesional con el botón Chatear, la conversación con la propuesta de visita, y la visita confirmada con el código."
+    aria-label="Esquema de tres pantallas: la ficha del profesional con el botón Chatear, la conversación con la propuesta de visita, y la visita confirmada con el código en puerta."
   >
     <defs>
       <marker
@@ -17,73 +17,119 @@
         viewBox="0 0 8 8"
         refX="7"
         refY="4"
-        markerWidth="5"
-        markerHeight="5"
+        markerWidth="6"
+        markerHeight="6"
         orient="auto-start-reverse"
       >
         <path d="M0 0 L8 4 L0 8 z" class="cf-head" />
       </marker>
     </defs>
 
-    <!-- 01 · ficha del profesional -->
+    <!-- 01 · FICHA -->
     <g class="cf-phone">
-      <rect x="18" y="34" width="102" height="186" rx="10" />
-      <rect x="23" y="39" width="92" height="176" rx="6" class="cf-screen" />
-      <circle cx="69" cy="66" r="13" />
-      <path d="M44 92 h50 M50 102 h38" class="cf-hint" />
-      <path d="M38 116 h26 M70 116 h26" class="cf-chip-line" />
-      <rect x="31" y="130" width="32" height="11" rx="5.5" class="cf-chip" />
-      <rect x="67" y="130" width="32" height="11" rx="5.5" class="cf-chip" />
-      <path d="M38 152 h50 M44 161 h38" class="cf-hint" />
-      <rect x="31" y="186" width="76" height="17" rx="4" class="cf-cta" />
-      <path d="M52 194.5 h34" class="cf-cta-label" />
+      <rect x="14" y="12" width="162" height="204" rx="12" />
+      <rect x="20" y="18" width="150" height="192" rx="8" class="cf-screen" />
+      <rect x="74" y="22" width="42" height="4" rx="2" class="cf-notch" />
+    </g>
+    <g class="cf-ui">
+      <!-- Avatar y nombre -->
+      <circle cx="44" cy="48" r="13" class="cf-avatar" />
+      <circle cx="44" cy="44" r="4" class="cf-avatar-head" />
+      <path d="M37 55 C38 50 50 50 51 55" class="cf-avatar-head" />
+
+      <text x="64" y="44" class="cf-name">Martín R.</text>
+      <text x="64" y="56" class="cf-sub">Plomero · ★ 4.9</text>
+      <rect x="64" y="61" width="44" height="13" rx="6.5" class="cf-ok-pill" />
+      <text x="86" y="70" text-anchor="middle" class="cf-ok-txt">DNI OK</text>
+
+      <!-- Zona -->
+      <rect x="28" y="84" width="134" height="22" rx="4" class="cf-card" />
+      <text x="36" y="98" class="cf-mono-sm">2,3 km · San Luis</text>
+
+      <!-- Chips -->
+      <rect x="28" y="114" width="64" height="18" rx="9" class="cf-chip" />
+      <text x="60" y="126" text-anchor="middle" class="cf-chip-txt">Plomería</text>
+      <rect x="98" y="114" width="46" height="18" rx="9" class="cf-chip" />
+      <text x="121" y="126" text-anchor="middle" class="cf-chip-txt">Gas</text>
+
+      <!-- Botón Chatear -->
+      <rect x="28" y="170" width="134" height="28" rx="5" class="cf-cta" />
+      <text x="95" y="187.5" text-anchor="middle" class="cf-cta-txt">Chatear</text>
     </g>
 
-    <!-- 02 · conversación -->
-    <g class="cf-phone" transform="translate(110 0)">
-      <rect x="169" y="34" width="102" height="186" rx="10" />
-      <rect x="174" y="39" width="92" height="176" rx="6" class="cf-screen" />
-      <path d="M182 54 h30" />
-      <rect x="182" y="64" width="48" height="12" rx="5" />
-      <rect x="212" y="82" width="46" height="12" rx="5" />
-      <rect x="182" y="100" width="40" height="12" rx="5" />
-      <rect x="184" y="120" width="72" height="40" rx="4" class="cf-system" />
-      <path d="M190 130 h40 M190 139 h54 M190 148 h34" class="cf-hint" />
-      <rect x="196" y="154" width="22" height="4" rx="2" class="cf-fill" />
-      <rect x="224" y="154" width="22" height="4" rx="2" class="cf-fill" />
-      <rect x="182" y="172" width="60" height="11" rx="5.5" class="cf-hint-box" />
+    <!-- 02 · CHAT -->
+    <g class="cf-phone">
+      <rect x="249" y="12" width="162" height="204" rx="12" />
+      <rect x="255" y="18" width="150" height="192" rx="8" class="cf-screen" />
+      <rect x="309" y="22" width="42" height="4" rx="2" class="cf-notch" />
+    </g>
+    <g class="cf-ui">
+      <!-- Header -->
+      <rect x="263" y="32" width="134" height="20" rx="3" class="cf-headbar" />
+      <circle cx="274" cy="42" r="5" class="cf-avatar" />
+      <text x="284" y="45" class="cf-name-sm">Martín R.</text>
+
+      <!-- Burbujas -->
+      <rect x="263" y="59" width="96" height="19" rx="5" class="cf-bubble-in" />
+      <text x="270" y="71.5" class="cf-msg-txt">Tengo pérdida</text>
+
+      <rect x="297" y="83" width="100" height="19" rx="5" class="cf-bubble-out" />
+      <text x="304" y="95.5" class="cf-msg-txt">Paso hoy o jue</text>
+
+      <!-- Propuesta de visita -->
+      <rect x="263" y="109" width="134" height="58" rx="4" class="cf-prop" />
+      <text x="330" y="123" text-anchor="middle" class="cf-prop-kicker">PROPUESTA DE VISITA</text>
+      <text x="330" y="135" text-anchor="middle" class="cf-prop-date">Jue 15:00</text>
+      <rect x="270" y="142" width="57" height="18" rx="3" class="cf-btn-ok" />
+      <text x="298.5" y="153.5" text-anchor="middle" class="cf-ok-txt">Aceptar</text>
+      <rect x="333" y="142" width="57" height="18" rx="3" class="cf-btn-no" />
+      <text x="361.5" y="153.5" text-anchor="middle" class="cf-no-txt">Rechazar</text>
+
+      <!-- Composer bloqueado -->
+      <rect x="263" y="177" width="134" height="21" rx="4" class="cf-locked" />
+      <text x="330" y="190" text-anchor="middle" class="cf-locked-txt">esperando respuesta…</text>
     </g>
 
-    <!-- 03 · visita confirmada -->
-    <g class="cf-phone" transform="translate(216 0)">
-      <rect x="320" y="34" width="102" height="186" rx="10" />
-      <rect x="325" y="39" width="92" height="176" rx="6" class="cf-screen" />
-      <path d="M333 54 h34" />
-      <rect x="333" y="64" width="76" height="52" rx="4" />
-      <rect x="339" y="70" width="30" height="7" rx="3.5" class="cf-fill" />
-      <path d="M339 84 h56 M339 93 h38 M339 102 h48" class="cf-hint" />
-      <rect x="337" y="126" width="68" height="26" rx="3" class="cf-code" />
-      <path d="M348 139 h46" class="cf-code-line" />
-      <path d="M339 164 h60 M339 173 h44" class="cf-hint" />
-      <rect x="333" y="188" width="76" height="15" rx="3" class="cf-hint-box" />
+    <!-- 03 · VISITA -->
+    <g class="cf-phone">
+      <rect x="484" y="12" width="162" height="204" rx="12" />
+      <rect x="490" y="18" width="150" height="192" rx="8" class="cf-screen" />
+      <rect x="544" y="22" width="42" height="4" rx="2" class="cf-notch" />
+    </g>
+    <g class="cf-ui">
+      <!-- Header -->
+      <text x="499" y="45" class="cf-name-sm">Visita</text>
+      <rect x="556" y="33" width="76" height="16" rx="8" class="cf-ok-pill" />
+      <text x="594" y="43.5" text-anchor="middle" class="cf-ok-txt">CONFIRMADA</text>
+
+      <!-- Resumen -->
+      <rect x="498" y="57" width="134" height="42" rx="4" class="cf-card" />
+      <text x="506" y="73" class="cf-name-sm">Martín R. · Jue 15:00</text>
+      <text x="506" y="88" class="cf-sub-sm">sólo visible al cliente</text>
+
+      <!-- Caja código -->
+      <rect x="498" y="110" width="134" height="58" rx="4" class="cf-code" />
+      <text x="565" y="126" text-anchor="middle" class="cf-code-kicker">CÓDIGO EN PUERTA</text>
+      <text x="565" y="152" text-anchor="middle" class="cf-code-val">A7K 92P</text>
+
+      <!-- Pie reseña -->
+      <rect x="498" y="178" width="134" height="21" rx="4" class="cf-review" />
+      <text x="565" y="191" text-anchor="middle" class="cf-review-txt">al verificar → reseña</text>
     </g>
 
-    <!-- rótulos y flujo -->
-    <g class="cf-label">
-      <text x="69" y="240" text-anchor="middle">01 · FICHA</text>
-      <text x="330" y="240" text-anchor="middle">02 · CHAT</text>
-      <text x="587" y="240" text-anchor="middle">03 · VISITA</text>
-    </g>
-
+    <!-- Flujo entre pantallas -->
     <g class="cf-flow">
-      <path d="M126 126 H273" marker-end="url(#cf-arw)" />
-      <path d="M388 126 H530" marker-end="url(#cf-arw)" />
+      <path d="M180 114 H244" marker-end="url(#cf-arw)" />
+      <path d="M415 114 H479" marker-end="url(#cf-arw)" />
     </g>
-    <text x="186" y="117" class="cf-flowlabel">chatear</text>
-    <text x="446" y="117" class="cf-flowlabel">propone</text>
+    <text x="212" y="104" text-anchor="middle" class="cf-flowlabel">chatear</text>
+    <text x="447" y="104" text-anchor="middle" class="cf-flowlabel">acepta</text>
 
-    <g class="cf-anno">
-      <text x="552" y="118" class="cf-annotext">código</text>
+    <!-- Rótulos inferiores -->
+    <g class="cf-label">
+      <text x="95" y="237" text-anchor="middle"><tspan class="cf-label-n">01</tspan> · FICHA</text>
+      <text x="330" y="237" text-anchor="middle"><tspan class="cf-label-n">02</tspan> · CHAT</text>
+      <text x="565" y="237" text-anchor="middle"><tspan class="cf-label-n">03</tspan> · VISITA</text>
     </g>
   </svg>
   <figcaption class="figure__cap">
@@ -93,93 +139,234 @@
 
 <style>
   .cf {
-    padding: 0.45rem 0.5rem 1.05rem;
+    padding: 0.35rem 0.45rem 0.4rem;
   }
 
   .cf svg {
-    max-height: 30vh;
+    max-height: 31vh;
   }
 
   .cf-phone rect {
-    fill: none;
+    fill: var(--paper-sheet);
     stroke: var(--rule);
-    stroke-width: 1.3;
+    stroke-width: 1.5;
   }
 
   .cf-phone .cf-screen {
+    fill: var(--paper-sheet);
     stroke: var(--rule-faint);
-    stroke-width: 0.8;
+    stroke-width: 0.9;
   }
 
-  .cf-phone path,
-  .cf-phone circle {
-    fill: none;
-    stroke: var(--rule);
-    stroke-width: 0.85;
-  }
-
-  .cf-hint {
-    stroke: var(--rule-soft);
-    stroke-width: 0.7;
-  }
-
-  .cf-chip,
-  .cf-hint-box {
-    fill: none;
-    stroke: var(--rule-soft);
-    stroke-width: 0.8;
-  }
-
-  .cf-chip-line {
-    stroke: var(--rule-soft);
-    stroke-width: 0.7;
-  }
-
-  .cf-cta {
-    fill: none;
-    stroke: var(--rule);
-    stroke-width: 1.4;
-  }
-
-  .cf-cta-label {
-    stroke: var(--rule);
-    stroke-width: 1.6;
-  }
-
-  .cf-system {
-    fill: none;
-    stroke: var(--mark-line);
-    stroke-width: 1.1;
-  }
-
-  .cf-fill {
+  .cf-phone .cf-notch {
     fill: var(--rule-soft);
     stroke: none;
   }
 
-  .cf-code {
+  .cf-avatar {
+    fill: var(--paper-sunk);
+    stroke: var(--rule);
+    stroke-width: 1;
+  }
+
+  .cf-avatar-head {
     fill: none;
-    stroke: var(--ink);
+    stroke: var(--rule);
+    stroke-width: 1;
+    stroke-linecap: round;
+  }
+
+  .cf-name {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  .cf-name-sm {
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 600;
+    fill: var(--ink);
+  }
+
+  .cf-sub {
+    font-family: var(--mono);
+    font-size: 7.4px;
+    fill: var(--ink-mid);
+  }
+
+  .cf-sub-sm {
+    font-family: var(--mono);
+    font-size: 7.2px;
+    fill: var(--ink-soft);
+  }
+
+  .cf-ok-pill {
+    fill: color-mix(in srgb, var(--ok) 14%, var(--paper-sheet));
+    stroke: var(--ok);
+    stroke-width: 0.9;
+  }
+
+  .cf-ok-txt {
+    font-family: var(--mono);
+    font-size: 7px;
+    font-weight: 700;
+    fill: var(--ok);
+  }
+
+  .cf-card {
+    fill: var(--paper-sunk);
+    stroke: var(--rule-soft);
+    stroke-width: 0.9;
+  }
+
+  .cf-mono-sm {
+    font-family: var(--mono);
+    font-size: 7.8px;
+    fill: var(--ink-mid);
+  }
+
+  .cf-chip {
+    fill: var(--paper-sheet);
+    stroke: var(--rule-soft);
+    stroke-width: 0.9;
+  }
+
+  .cf-chip-txt {
+    font-family: var(--mono);
+    font-size: 7.4px;
+    fill: var(--ink-mid);
+  }
+
+  .cf-cta {
+    fill: color-mix(in srgb, var(--mark) 10%, var(--paper-sheet));
+    stroke: var(--mark-line);
+    stroke-width: 1.4;
+  }
+
+  .cf-cta-txt {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 700;
+    fill: var(--mark);
+  }
+
+  .cf-headbar {
+    fill: var(--paper-sunk);
+    stroke: var(--rule-faint);
+    stroke-width: 0.8;
+  }
+
+  .cf-bubble-in {
+    fill: var(--paper-sunk);
+    stroke: var(--rule-soft);
+    stroke-width: 0.8;
+  }
+
+  .cf-bubble-out {
+    fill: color-mix(in srgb, var(--rule) 9%, var(--paper-sheet));
+    stroke: var(--rule);
+    stroke-width: 0.8;
+  }
+
+  .cf-msg-txt {
+    font-family: var(--mono);
+    font-size: 7.4px;
+    fill: var(--ink-mid);
+  }
+
+  .cf-prop {
+    fill: color-mix(in srgb, var(--mark) 8%, var(--paper-sheet));
+    stroke: var(--mark-line);
     stroke-width: 1.2;
   }
 
-  .cf-code-line {
-    stroke: var(--ink);
-    stroke-width: 1.6;
-    stroke-dasharray: 4 2;
+  .cf-prop-kicker {
+    font-family: var(--mono);
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    fill: var(--mark);
   }
 
-  .cf-label text {
+  .cf-prop-date {
+    font-family: var(--sans);
+    font-size: 8.5px;
+    font-weight: 600;
+    fill: var(--ink);
+  }
+
+  .cf-btn-ok {
+    fill: color-mix(in srgb, var(--ok) 14%, var(--paper-sheet));
+    stroke: var(--ok);
+    stroke-width: 0.9;
+  }
+
+  .cf-btn-no {
+    fill: var(--paper-sheet);
+    stroke: var(--rule-soft);
+    stroke-width: 0.8;
+  }
+
+  .cf-no-txt {
     font-family: var(--mono);
-    font-size: 6.6px;
-    letter-spacing: 0.8px;
-    fill: var(--ink-mid);
+    font-size: 7px;
+    fill: var(--ink-soft);
+  }
+
+  .cf-locked {
+    fill: var(--paper-sunk);
+    stroke: var(--rule-soft);
+    stroke-width: 0.8;
+    stroke-dasharray: 3 2;
+  }
+
+  .cf-locked-txt {
+    font-family: var(--mono);
+    font-size: 7px;
+    fill: var(--ink-soft);
+  }
+
+  .cf-code {
+    fill: var(--paper-sunk);
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+
+  .cf-code-kicker {
+    font-family: var(--mono);
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    fill: var(--mark);
+  }
+
+  .cf-code-val {
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    fill: var(--ink);
+  }
+
+  .cf-review {
+    fill: color-mix(in srgb, var(--cyan) 8%, var(--paper-sheet));
+    stroke: var(--cyan);
+    stroke-width: 0.9;
+  }
+
+  .cf-review-txt {
+    font-family: var(--mono);
+    font-size: 7.4px;
+    font-weight: 600;
+    fill: var(--cyan);
   }
 
   .cf-flow path {
     fill: none;
     stroke: var(--rule);
-    stroke-width: 0.9;
+    stroke-width: 1.3;
   }
 
   .cf-head {
@@ -188,15 +375,21 @@
 
   .cf-flowlabel {
     font-family: var(--mono);
-    font-size: 5.4px;
-    letter-spacing: 0.7px;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
     fill: var(--mark);
   }
 
-  .cf-annotext {
+  .cf-label text {
     font-family: var(--mono);
-    font-size: 5.4px;
-    letter-spacing: 0.6px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    fill: var(--ink);
+  }
+
+  .cf-label-n {
     fill: var(--mark);
   }
 </style>
