@@ -1,5 +1,6 @@
 ---
 import Slide from '../Slide.astro';
+import DataModel from '../DataModel.astro';
 import { kickerNumber } from '../../data/slides';
 ---
 
@@ -7,72 +8,27 @@ import { kickerNumber } from '../../data/slides';
   <div class="stack">
     <p class="kicker">Decisión técnica · {kickerNumber('datos')}</p>
     <h2 class="pull">La distancia se resuelve en la base, no en el teléfono.</h2>
-    <p class="lede">
-      La pregunta central de la app es “quién puede venir a casa”. La respuesta no
-      es un listado de toda la ciudad filtrado por el cliente: es una consulta
-      geoespacial con el radio de acción que cada profesional definió.
-    </p>
   </div>
 
-  <div class="split-r cols">
-    <div class="stack">
-      <p class="kicker kicker--ink">La consulta</p>
-      <pre class="code">SELECT …
+  <DataModel />
+
+  <div class="split cols">
+    <pre class="code">SELECT …
 FROM "PerfilProveedor"
 WHERE activo = true
   AND disponible = true
   AND <b>ST_DWithin</b>(ubicacion, punto, "radioAccionKm" * 1000)
 ORDER BY <b>ST_Distance</b>(ubicacion, punto), rating</pre>
+
+    <div class="stack stack--tight">
       <p class="note">
-        <strong>El radio es del profesional.</strong> No hay un bounding box de la
-        ciudad ni un “cerca de mí” aproximado por código postal: el que trabaja
-        decide hasta dónde viaja, y la base respeta ese límite.
+        <strong>El radio es del profesional</strong>: decide hasta dónde viaja y la
+        base respeta ese límite.
+      </p>
+      <p class="note note--ink">
+        <strong>PostGIS tiene que existir antes de la primera migración</strong>:
+        es la lección del primer entorno nuevo.
       </p>
     </div>
-
-    <div class="stack">
-      <div class="tablewrap">
-        <table class="spec">
-          <thead>
-            <tr>
-              <th scope="col">Tabla</th>
-              <th scope="col">Decisión de modelado</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Usuario</td>
-              <td>Una identidad, varios roles (<span class="mono-cell">CLIENTE · PROVEEDOR · ADMINISTRADOR</span>) y contadores de actividad.</td>
-            </tr>
-            <tr>
-              <td>PerfilProveedor</td>
-              <td>Oficio, DNI con estado, ubicación + radio, rating acumulado, prueba y disponibilidad.</td>
-            </tr>
-            <tr>
-              <td>Categoría</td>
-              <td>Relación N:M con el perfil: un oficio se ejerce en varias categorías.</td>
-            </tr>
-            <tr>
-              <td>Chat</td>
-              <td>Único por par cliente–profesional: no se puede abrir dos veces la misma conversación.</td>
-            </tr>
-            <tr>
-              <td>Visita</td>
-              <td>Entidad propia, no un estado del mensaje: tiene código, estados y reseña.</td>
-            </tr>
-            <tr>
-              <td>ReseñaVisita</td>
-              <td>Atada a la visita, no al perfil: sin visita no hay puntaje.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="mono">32 modelos · 14 enums · ~60 migraciones versionadas</p>
-    </div>
   </div>
-
-  <p class="note note--ink">
-    Lección de despliegue: <strong>PostGIS tiene que existir antes de la primera
-    migración</strong>.
-  </p>
 </Slide>

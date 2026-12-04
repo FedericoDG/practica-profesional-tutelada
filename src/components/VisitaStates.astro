@@ -1,0 +1,183 @@
+---
+/**
+ * Máquina de estados de la visita: quién puede moverla y hacia dónde.
+ * El estilo del trazo dice quién dispara la transición.
+ */
+---
+
+<figure class="figure vs">
+  <svg
+    viewBox="0 0 660 330"
+    role="img"
+    aria-label="Máquina de estados de la visita: pendiente pasa a confirmada cuando el cliente acepta, y a rechazada cuando rechaza. De confirmada sale a realizada con el código, a cancelada por cualquiera de las dos partes, y a no realizada por el cron de 24 horas. La propuesta pendiente también puede cancelarse si el profesional la retira."
+  >
+    <defs>
+      <marker id="vs-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0 0 L8 4 L0 8 z" class="vs-head" />
+      </marker>
+      <marker id="vs-b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0 0 L8 4 L0 8 z" class="vs-head-soft" />
+      </marker>
+      <marker id="vs-c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0 0 L8 4 L0 8 z" class="vs-head-mark" />
+      </marker>
+    </defs>
+
+    <!-- Estados -->
+    <g class="vs-state">
+      <rect x="20" y="46" width="126" height="48" rx="3" />
+      <rect x="266" y="46" width="126" height="48" rx="3" />
+      <rect x="512" y="46" width="126" height="48" rx="3" class="vs-final" />
+      <rect x="20" y="216" width="126" height="44" rx="3" class="vs-soft" />
+      <rect x="266" y="216" width="126" height="44" rx="3" class="vs-soft" />
+      <rect x="512" y="216" width="126" height="44" rx="3" class="vs-soft" />
+    </g>
+
+    <g class="vs-name">
+      <text x="83" y="66" text-anchor="middle">PENDIENTE</text>
+      <text x="329" y="66" text-anchor="middle">CONFIRMADA</text>
+      <text x="575" y="66" text-anchor="middle">REALIZADA</text>
+      <text x="83" y="236" text-anchor="middle">RECHAZADA</text>
+      <text x="329" y="236" text-anchor="middle">CANCELADA</text>
+      <text x="575" y="236" text-anchor="middle">NO REALIZADA</text>
+    </g>
+
+    <g class="vs-sub">
+      <text x="83" y="82" text-anchor="middle">el pro propuso</text>
+      <text x="329" y="82" text-anchor="middle">hay código</text>
+      <text x="575" y="82" text-anchor="middle">el código se cargó</text>
+      <text x="83" y="250" text-anchor="middle">el cliente dijo no</text>
+      <text x="329" y="250" text-anchor="middle">se cayó el acuerdo</text>
+      <text x="575" y="250" text-anchor="middle">pasaron 24 h sin cerrar</text>
+    </g>
+
+    <!-- Transiciones -->
+    <g class="vs-edge">
+      <path d="M146 70 H266" marker-end="url(#vs-a)" />
+      <path d="M392 70 H512" marker-end="url(#vs-b)" />
+      <path d="M83 94 V216" marker-end="url(#vs-a)" />
+      <path d="M146 90 C 200 150, 240 190, 266 226" marker-end="url(#vs-b)" class="vs-dash" />
+      <path d="M329 94 V216" marker-end="url(#vs-a)" class="vs-dashdot" />
+      <path d="M410 150 C 470 150, 500 190, 512 226" marker-end="url(#vs-c)" class="vs-dot" />
+    </g>
+
+    <g class="vs-label">
+      <text x="206" y="60" text-anchor="middle">acepta</text>
+      <text x="452" y="60" text-anchor="middle">verifica</text>
+      <text x="94" y="160">rechaza</text>
+      <text x="196" y="130">retira</text>
+      <text x="340" y="160">cancela</text>
+      <text x="470" y="204">vence</text>
+    </g>
+
+    <!-- Leyenda -->
+    <g class="vs-legend">
+      <path d="M20 300 H54" marker-end="url(#vs-a)" />
+      <text x="62" y="303">cliente</text>
+      <path d="M140 300 H174" marker-end="url(#vs-b)" class="vs-dash" />
+      <text x="182" y="303">profesional</text>
+      <path d="M300 300 H334" marker-end="url(#vs-a)" class="vs-dashdot" />
+      <text x="342" y="303">los dos</text>
+      <path d="M430 300 H464" marker-end="url(#vs-c)" class="vs-dot" />
+      <text x="472" y="303">cron</text>
+      <text x="536" y="303" class="vs-note">409 si cambió</text>
+    </g>
+  </svg>
+  <figcaption class="figure__cap">
+    Seis estados · una fila por visita · el estado viejo nunca gana
+  </figcaption>
+</figure>
+
+<style>
+  .vs {
+    padding: 0.35rem 0.4rem 0.9rem;
+  }
+
+  .vs svg {
+    max-height: 38vh;
+  }
+
+  .vs-state rect {
+    fill: none;
+    stroke: var(--rule);
+    stroke-width: 1.1;
+  }
+
+  .vs-state .vs-final {
+    stroke-width: 1.8;
+  }
+
+  .vs-state .vs-soft {
+    stroke: var(--rule-soft);
+    stroke-dasharray: 3 3;
+  }
+
+  .vs-name text {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    fill: var(--ink);
+  }
+
+  .vs-sub text {
+    font-family: var(--mono);
+    font-size: 6.4px;
+    letter-spacing: 0.03em;
+    fill: var(--ink-soft);
+  }
+
+  .vs-edge path {
+    fill: none;
+    stroke: var(--ink-mid);
+    stroke-width: 1;
+  }
+
+  .vs-dash {
+    stroke-dasharray: 4 3;
+  }
+
+  .vs-dashdot {
+    stroke-dasharray: 5 3 1.5 3;
+  }
+
+  .vs-dot {
+    stroke-dasharray: 1.5 3;
+  }
+
+  .vs-head {
+    fill: var(--ink-mid);
+  }
+
+  .vs-head-soft {
+    fill: var(--rule);
+  }
+
+  .vs-head-mark {
+    fill: var(--mark);
+  }
+
+  .vs-label text {
+    font-family: var(--mono);
+    font-size: 6.8px;
+    letter-spacing: 0.04em;
+    fill: var(--mark);
+  }
+
+  .vs-legend path {
+    fill: none;
+    stroke: var(--ink-mid);
+    stroke-width: 1;
+  }
+
+  .vs-legend text {
+    font-family: var(--mono);
+    font-size: 6.6px;
+    letter-spacing: 0.05em;
+    fill: var(--ink-soft);
+  }
+
+  .vs-legend .vs-note {
+    fill: var(--mark);
+  }
+</style>

@@ -1,0 +1,159 @@
+---
+/**
+ * El circuito del oficio como línea de tiempo: quién actúa en cada paso
+ * y qué queda registrado al terminarlo.
+ */
+---
+
+<figure class="figure cl">
+  <svg
+    viewBox="0 0 1100 230"
+    role="img"
+    aria-label="Línea de tiempo del circuito del oficio: buscar (actúa el cliente, queda el perfil visible), conversar (los dos, queda un hilo por par), visitar (el profesional propone, queda una visita pendiente), verificar (el código, queda la visita realizada) y reseñar (el cliente, queda un puntaje que no se edita)."
+  >
+    <defs>
+      <marker id="cl-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0 0 L8 4 L0 8 z" class="cl-head" />
+      </marker>
+    </defs>
+
+    <!-- Eje -->
+    <g class="cl-axis">
+      <path d="M50 120 H1080" marker-end="url(#cl-a)" />
+    </g>
+
+    <!-- Nodos -->
+    <g class="cl-node">
+      <circle cx="90" cy="120" r="12" />
+      <circle cx="320" cy="120" r="12" />
+      <circle cx="550" cy="120" r="12" />
+      <circle cx="780" cy="120" r="12" />
+      <circle cx="1010" cy="120" r="12" />
+    </g>
+
+    <g class="cl-num">
+      <text x="90" y="123" text-anchor="middle">01</text>
+      <text x="320" y="123" text-anchor="middle">02</text>
+      <text x="550" y="123" text-anchor="middle">03</text>
+      <text x="780" y="123" text-anchor="middle">04</text>
+      <text x="1010" y="123" text-anchor="middle">05</text>
+    </g>
+
+    <!-- Paso y actor -->
+    <g class="cl-step">
+      <text x="90" y="66" text-anchor="middle">Buscar</text>
+      <text x="320" y="66" text-anchor="middle">Conversar</text>
+      <text x="550" y="66" text-anchor="middle">Visitar</text>
+      <text x="780" y="66" text-anchor="middle">Verificar</text>
+      <text x="1010" y="66" text-anchor="middle">Reseñar</text>
+    </g>
+    <g class="cl-actor">
+      <text x="90" y="82" text-anchor="middle">cliente</text>
+      <text x="320" y="82" text-anchor="middle">los dos</text>
+      <text x="550" y="82" text-anchor="middle">profesional</text>
+      <text x="780" y="82" text-anchor="middle">profesional</text>
+      <text x="1010" y="82" text-anchor="middle">cliente</text>
+    </g>
+
+    <!-- Lo que queda -->
+    <g class="cl-stamp">
+      <text x="90" y="156" text-anchor="middle">perfil visible</text>
+      <text x="320" y="156" text-anchor="middle">un hilo por par</text>
+      <text x="550" y="156" text-anchor="middle">visita pendiente</text>
+      <text x="780" y="156" text-anchor="middle">visita realizada</text>
+      <text x="1010" y="156" text-anchor="middle">un puntaje</text>
+    </g>
+    <g class="cl-detail">
+      <text x="90" y="171" text-anchor="middle">verificado, pago y cerca</text>
+      <text x="320" y="171" text-anchor="middle">mensajes con estado</text>
+      <text x="550" y="171" text-anchor="middle">con fecha y código</text>
+      <text x="780" y="171" text-anchor="middle">y el chat se cierra</text>
+      <text x="1010" y="171" text-anchor="middle">que no se puede editar</text>
+    </g>
+
+    <!-- Cotas de lectura -->
+    <g class="cl-tick">
+      <path d="M90 104 V112 M320 104 V112 M550 104 V112 M780 104 V112 M1010 104 V112" />
+    </g>
+    <text x="90" y="205" class="cl-foot">cada paso deja algo que el siguiente necesita</text>
+  </svg>
+  <figcaption class="figure__cap">
+    Cinco pasos · dos roles · lo que queda registrado en cada uno
+  </figcaption>
+</figure>
+
+<style>
+  .cl {
+    padding: 0.3rem 0.4rem 0.85rem;
+  }
+
+  .cl svg {
+    /* Esquema a todo el ancho: manda el ancho, no el alto. */
+    max-height: 40vh;
+  }
+
+  .cl-axis path {
+    fill: none;
+    stroke: var(--rule);
+    stroke-width: 1.2;
+  }
+
+  .cl-head {
+    fill: var(--rule);
+  }
+
+  .cl-node circle {
+    fill: var(--paper-sheet);
+    stroke: var(--rule);
+    stroke-width: 1.4;
+  }
+
+  .cl-num text {
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.04em;
+    fill: var(--ink);
+  }
+
+  .cl-step text {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    fill: var(--ink);
+  }
+
+  .cl-actor text {
+    font-family: var(--mono);
+    font-size: 6.8px;
+    letter-spacing: 0.08em;
+    fill: var(--mark);
+  }
+
+  .cl-stamp text {
+    font-family: var(--mono);
+    font-size: 7.6px;
+    letter-spacing: 0.04em;
+    fill: var(--ink-mid);
+  }
+
+  .cl-detail text {
+    font-family: var(--mono);
+    font-size: 6.2px;
+    letter-spacing: 0.02em;
+    fill: var(--ink-soft);
+  }
+
+  .cl-tick path {
+    fill: none;
+    stroke: var(--rule-soft);
+    stroke-width: 0.7;
+  }
+
+  .cl-foot {
+    font-family: var(--mono);
+    font-size: 6.6px;
+    letter-spacing: 0.06em;
+    fill: var(--mark);
+  }
+</style>

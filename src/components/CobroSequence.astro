@@ -1,0 +1,161 @@
+---
+/**
+ * Secuencia del cobro fuera de la app: quién le habla a quién y en qué orden.
+ */
+---
+
+<figure class="figure cs">
+  <svg
+    viewBox="0 0 660 300"
+    role="img"
+    aria-label="Secuencia del cobro: el profesional abre el link del mail en el sitio Astro, el sitio le pide al backend iniciar la suscripción, el backend crea la suscripción en MercadoPago, el profesional paga en MercadoPago, MercadoPago avisa por webhook, el backend re-verifica el pago contra MercadoPago y la app recibe el estado."
+  >
+    <defs>
+      <marker id="cs-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0 0 L8 4 L0 8 z" class="cs-head" />
+      </marker>
+      <marker id="cs-b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0 0 L8 4 L0 8 z" class="cs-head-mark" />
+      </marker>
+      <marker id="cs-c" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0 0 L8 4 L0 8 z" class="cs-head-soft" />
+      </marker>
+    </defs>
+
+    <!-- Actores -->
+    <g class="cs-actor">
+      <rect x="8" y="20" width="96" height="26" rx="3" />
+      <rect x="148" y="20" width="96" height="26" rx="3" />
+      <rect x="288" y="20" width="96" height="26" rx="3" />
+      <rect x="424" y="20" width="96" height="26" rx="3" />
+      <rect x="556" y="20" width="96" height="26" rx="3" />
+    </g>
+    <g class="cs-actorlabel">
+      <text x="56" y="37" text-anchor="middle">Profesional</text>
+      <text x="196" y="37" text-anchor="middle">Sitio Astro</text>
+      <text x="336" y="37" text-anchor="middle">MercadoPago</text>
+      <text x="472" y="37" text-anchor="middle">Backend</text>
+      <text x="604" y="37" text-anchor="middle">App</text>
+    </g>
+
+    <g class="cs-life">
+      <path d="M56 46 V272" />
+      <path d="M196 46 V272" />
+      <path d="M336 46 V272" />
+      <path d="M472 46 V272" />
+      <path d="M604 46 V272" />
+    </g>
+
+    <!-- Mensajes -->
+    <g class="cs-msg">
+      <path d="M56 74 H190" marker-end="url(#cs-a)" />
+      <path d="M196 104 H466" marker-end="url(#cs-a)" />
+      <path d="M472 132 H342" marker-end="url(#cs-a)" />
+      <path d="M336 160 H62" marker-end="url(#cs-a)" />
+      <path d="M336 188 H466" marker-end="url(#cs-a)" />
+      <path d="M472 216 H342" marker-end="url(#cs-b)" class="cs-back" />
+      <path d="M472 244 H604" marker-end="url(#cs-c)" class="cs-push" />
+    </g>
+
+    <g class="cs-label">
+      <text x="123" y="68" text-anchor="middle">abre el link del mail</text>
+      <text x="331" y="98" text-anchor="middle">inicia la suscripción</text>
+      <text x="407" y="126" text-anchor="middle">crea el PreApproval</text>
+      <text x="199" y="154" text-anchor="middle">paga en el checkout</text>
+      <text x="401" y="182" text-anchor="middle">webhook con secreto</text>
+      <text x="407" y="210" text-anchor="middle">re-verifica el pago</text>
+      <text x="538" y="238" text-anchor="middle">estado por socket</text>
+    </g>
+
+    <!-- Notas -->
+    <g class="cs-note">
+      <path d="M20 262 H640" class="cs-rule" />
+      <text x="20" y="278">la app no cobra: sólo muestra el estado</text>
+      <text x="640" y="278" text-anchor="end" class="cs-mark">el cuerpo del webhook no se cree</text>
+    </g>
+  </svg>
+  <figcaption class="figure__cap">
+    Profesional · sitio · MercadoPago · backend · app
+  </figcaption>
+</figure>
+
+<style>
+  .cs {
+    padding: 0.3rem 0.4rem 0.8rem;
+  }
+
+  .cs svg {
+    max-height: 38vh;
+  }
+
+  .cs-actor rect {
+    fill: none;
+    stroke: var(--rule);
+    stroke-width: 1.1;
+  }
+
+  .cs-actorlabel text {
+    font-family: var(--sans);
+    font-size: 8.4px;
+    font-weight: 600;
+    fill: var(--ink);
+  }
+
+  .cs-life path {
+    fill: none;
+    stroke: var(--rule-soft);
+    stroke-width: 0.8;
+    stroke-dasharray: 3 4;
+  }
+
+  .cs-msg path {
+    fill: none;
+    stroke: var(--ink-mid);
+    stroke-width: 1;
+  }
+
+  .cs-msg .cs-back {
+    stroke: var(--mark);
+  }
+
+  .cs-msg .cs-push {
+    stroke: var(--rule);
+    stroke-dasharray: 2 3;
+  }
+
+  .cs-head {
+    fill: var(--ink-mid);
+  }
+
+  .cs-head-mark {
+    fill: var(--mark);
+  }
+
+  .cs-head-soft {
+    fill: var(--rule);
+  }
+
+  .cs-label text {
+    font-family: var(--mono);
+    font-size: 6.8px;
+    letter-spacing: 0.02em;
+    fill: var(--ink-mid);
+  }
+
+  .cs-rule {
+    fill: none;
+    stroke: var(--rule-faint);
+    stroke-width: 0.8;
+  }
+
+  .cs-note text {
+    font-family: var(--mono);
+    font-size: 6.6px;
+    letter-spacing: 0.04em;
+    fill: var(--ink-soft);
+  }
+
+  .cs-note .cs-mark {
+    fill: var(--mark);
+  }
+</style>

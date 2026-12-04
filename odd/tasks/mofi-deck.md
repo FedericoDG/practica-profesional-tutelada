@@ -328,3 +328,18 @@ Causa 2 — un bug real de la escala: `min(1.5vw, 2.32vh)` acierta en 1600×1000
 Arreglo: **escala medida, no estimada.** `ajustarEscala()` mide `scrollHeight` contra `clientHeight` de cada `.sheet__body` y baja la raíz de a 0,3 px hasta que todo entra (piso: 70 % de la base), al cargar, al terminar las fuentes y en cada resize (debounce 140 ms). En teléfonos no aplica, porque ahí la lámina scrollea adentro.
 
 Verificado sin desborde en 1280×720, 1366×768, 1400×900, 1440×900, 1512×982, 1536×864, 1600×1000 y 1920×1080, tanto en `dist` como en el dev server.
+
+L24 (pedido del usuario, verbatim):
+
+> Commit. Luego del commit sabes que me gustaria? Mas "diagramas" que ilustren algunas diapositivas. Que se te ocurre? No te digo en todas pero si en varias más
+
+Commit inicial: `0d19be7` (45 archivos, 8.976 líneas).
+
+Cuatro diagramas nuevos, elegidos por el usuario sobre una terna propuesta:
+
+1. **`VisitaStates.astro` (13 · La visita con código).** Máquina de estados con los seis estados y las transiciones reales. El estilo del trazo dice quién dispara: sólido cliente, guiones profesional, raya-punto los dos, punteado el cron. Leyenda al pie y la nota "409 si cambió". Reemplaza al flujo de cuatro pasos y a los chips de estados.
+2. **`CircuitLanes.astro` (11 · El circuito del oficio).** Línea de tiempo a todo el ancho: los cinco pasos, quién actúa en cada uno y **qué queda registrado** (perfil visible, un hilo por par, visita pendiente, visita realizada, un puntaje). Reemplaza a las cinco cajas de texto.
+3. **`DataModel.astro` (8 · Modelo de datos).** Mini ER de ocho tablas en dos filas con cardinalidades (1:1, 1:N, N:M), a todo el ancho. Primera versión quedaba ilegible en media columna (texto de 8 px); se rediseñó con viewBox 660×190 y tipos de 11/7,4 px.
+4. **`CobroSequence.astro` (19 · Cobrar fuera de la app).** Diagrama de secuencia con cinco actores (profesional, sitio, MercadoPago, backend, app): siete mensajes, el webhook en rojo y la re-verificación marcada, más las dos notas al pie.
+
+Nota de método: las figuras de ancho completo necesitan que mande el ancho y no el alto (`.cl svg{max-height:40vh}` con viewBox ancho); las de media columna funcionan con tope de alto (38vh). El primer intento del circuito quedó con texto de 7 px por haber puesto un tope de 24vh.
