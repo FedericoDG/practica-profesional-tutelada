@@ -83,7 +83,7 @@ const drawerGroups = [
         }
       </nav>
       <footer class="drawer__foot">
-        <span><kbd>I</kbd> índice · <kbd>F</kbd> pantalla completa · <kbd>Esc</kbd> cerrar</span>
+        <span><kbd>I</kbd> índice · <kbd>O</kbd> mapa · <kbd>F</kbd> pantalla · <kbd>H</kbd> ayuda</span>
       </footer>
     </aside>
 
@@ -165,10 +165,112 @@ const drawerGroups = [
       </div>
     </div>
 
+    <!-- Herramientas discretas de defensa en vivo (L, T, H/?, O) -->
+    <div class="laser" data-laser aria-hidden="true"></div>
+
+    <button
+      type="button"
+      class="timer-pill"
+      data-timer
+      aria-hidden="true"
+      title="Clic: pausar/reanudar · Doble clic o Shift+T: reiniciar"
+    >
+      <span class="timer-pill__dot" aria-hidden="true"></span>
+      <span data-timer-val>00:00</span>
+    </button>
+
+    <div
+      class="help-modal"
+      data-help
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="help-title"
+      aria-hidden="true"
+      inert
+    >
+      <div class="help-card" data-help-card>
+        <header class="help-card__head">
+          <span id="help-title">Atajos de presentación</span>
+          <button type="button" class="help-card__close" data-help-close aria-label="Cerrar atajos">
+            ×
+          </button>
+        </header>
+        <dl class="help-list">
+          <div><dt><kbd>←</kbd> <kbd>→</kbd> / <kbd>Espacio</kbd></dt><dd>Avanzar o retroceder lámina</dd></div>
+          <div><dt><kbd>I</kbd></dt><dd>Abrir / cerrar índice lateral</dd></div>
+          <div><dt><kbd>O</kbd></dt><dd>Vista panorámica en grilla (24 láminas)</dd></div>
+          <div><dt><kbd>F</kbd></dt><dd>Alternar pantalla completa</dd></div>
+          <div><dt><kbd>L</kbd></dt><dd>Activar / desactivar puntero láser</dd></div>
+          <div><dt><kbd>T</kbd> / <kbd>Shift+T</kbd></dt><dd>Iniciar o pausar cronómetro · reiniciar</dd></div>
+          <div><dt>Clic diagrama</dt><dd>Ampliar gráfico (<kbd>+</kbd> <kbd>-</kbd> <kbd>0</kbd> / arrastrar)</dd></div>
+          <div><dt><kbd>H</kbd> / <kbd>?</kbd> · <kbd>Esc</kbd></dt><dd>Mostrar esta guía · cerrar ventana abierta</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div
+      class="overview"
+      data-overview
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="overview-title"
+      aria-hidden="true"
+      inert
+    >
+      <div class="overview__stage" data-overview-stage>
+        <header class="overview__head">
+          <div class="overview__title-group">
+            <span id="overview-title" class="overview__kicker">Mapa general de la presentación</span>
+            <span class="overview__meta">{pad(totalSlides)} láminas · MOFI</span>
+          </div>
+          <div class="overview__actions">
+            <span class="overview__hint"><kbd>Esc</kbd> cerrar</span>
+            <button
+              type="button"
+              class="overview__close"
+              data-overview-close
+              aria-label="Cerrar vista panorámica"
+            >
+              ×
+            </button>
+          </div>
+        </header>
+        <div class="overview__body">
+          {
+            drawerGroups.map((group) => (
+              <section class="ov-section">
+                <h2 class="ov-section__title">{group.label}</h2>
+                <div class="ov-grid">
+                  {group.items.map((slide, idx) => {
+                    const n = group.start + idx + 1;
+                    return (
+                      <a
+                        href={`#/${n}`}
+                        class="ov-card"
+                        data-ov-goto={n}
+                        aria-current={n === 1 ? 'true' : 'false'}
+                      >
+                        <div class="ov-card__top">
+                          <span class="ov-card__num">{pad(n)}</span>
+                          <span class={`drawer__swatch drawer__swatch--${slide.kind}`} aria-hidden="true"></span>
+                        </div>
+                        <span class="ov-card__title">{slide.title}</span>
+                      </a>
+                    );
+                  })}
+                </div>
+              </section>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
     <script>
       import gsap from 'gsap';
       import { createDeckMotion } from '../scripts/deck-motion';
       import { initDiagramLightbox } from '../scripts/diagram-lightbox';
+      import { initPresenterTools } from '../scripts/presenter-tools';
 
       const deck = document.querySelector<HTMLElement>('[data-deck]');
       const slidesEls = Array.from(document.querySelectorAll<HTMLElement>('[data-slide]'));
@@ -183,6 +285,14 @@ const drawerGroups = [
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const motion = createDeckMotion(slidesEls, bar, reduceMotion);
       const lightbox = initDiagramLightbox(reduceMotion);
+      const presenter = initPresenterTools({
+        reduceMotion,
+        onJump: (target) => go(target),
+        onBeforeOpenModal: () => {
+          if (lightbox.isOpen()) lightbox.close();
+          if (drawerOpen) closeDrawer();
+        },
+      });
 
       async function toggleFullscreen() {
         try {
@@ -210,6 +320,7 @@ const drawerGroups = [
       function openDrawer() {
         if (!drawer || !drawerBackdrop || drawerOpen) return;
         if (lightbox.isOpen()) lightbox.close();
+        if (presenter.isModalOpen()) presenter.closeModals();
         drawerOpen = true;
         if (drawerTl) {
           drawerTl.kill();
@@ -319,6 +430,7 @@ const drawerGroups = [
         dots.forEach((dot, i) => {
           dot.setAttribute('aria-current', i === current ? 'true' : 'false');
         });
+        presenter.syncActiveSlide(current);
         if (deck) deck.style.setProperty('--at', String(current));
         slidesEls.forEach((el, i) => {
           const active = i === current;
@@ -370,7 +482,12 @@ const drawerGroups = [
           lightbox.close();
           return;
         }
-        if (lightbox.isOpen()) return;
+        if (event.key === 'Escape' && presenter.isModalOpen()) {
+          event.preventDefault();
+          presenter.closeModals();
+          return;
+        }
+        if (lightbox.isOpen() || presenter.isModalOpen()) return;
         if (event.key === 'Escape' && drawerOpen) {
           event.preventDefault();
           closeDrawer();
@@ -420,7 +537,7 @@ const drawerGroups = [
       window.addEventListener(
         'wheel',
         (event) => {
-          if (lightbox.isOpen() || drawerOpen) return;
+          if (lightbox.isOpen() || presenter.isModalOpen() || drawerOpen) return;
           if (event.ctrlKey || event.metaKey) return; // zoom del navegador
           const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
           if (Math.abs(delta) < 8) return;
@@ -453,7 +570,7 @@ const drawerGroups = [
       window.addEventListener(
         'touchend',
         (event) => {
-          if (lightbox.isOpen() || drawerOpen) {
+          if (lightbox.isOpen() || presenter.isModalOpen() || drawerOpen) {
             touchStartX = null;
             touchStartY = null;
             return;

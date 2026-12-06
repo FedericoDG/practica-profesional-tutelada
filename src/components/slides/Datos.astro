@@ -14,12 +14,25 @@ import { kickerNumber } from '../../data/slides';
   <DataModel />
 
   <div class="datos-bottom cols">
-    <pre class="code"><code>SELECT …
+    <div class="datos-sql">
+      <pre class="code"><code>SELECT …
 FROM "Profesional"
 WHERE activo = true
   AND disponible = true
   AND <b>ST_DWithin</b>(ubicacion, punto, "radioAccionKm" * 1000)
 ORDER BY <b>ST_Distance</b>(ubicacion, punto), rating</code></pre>
+
+      <dl class="datos-fns">
+        <div>
+          <dt>ST_DWithin</dt>
+          <dd>Filtra con índice espacial GiST si el cliente cae dentro del radio (en metros).</dd>
+        </div>
+        <div>
+          <dt>ST_Distance</dt>
+          <dd>Calcula la distancia geodésica exacta solo sobre los filtrados para ordenar.</dd>
+        </div>
+      </dl>
+    </div>
 
     <ComplexityFigure />
   </div>
@@ -31,15 +44,51 @@ ORDER BY <b>ST_Distance</b>(ubicacion, punto), rating</code></pre>
     align-items: stretch;
   }
 
-  .datos-bottom .code {
+  .datos-sql {
     display: flex;
-    align-items: center;
-    font-size: 0.63rem;
-    line-height: 1.55;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
   }
 
-  .datos-bottom .code code {
+  .datos-sql .code {
+    padding: 0.45rem 0.6rem;
+    font-size: 0.62rem;
+    line-height: 1.48;
+  }
+
+  .datos-sql .code code {
     font-family: inherit;
+  }
+
+  .datos-fns {
+    margin: 0;
+    display: grid;
+    gap: 0.28rem;
+    padding: 0.36rem 0.55rem;
+    border: 1px solid var(--rule-soft);
+    background: var(--paper-sheet);
+    font-size: 0.72rem;
+    line-height: 1.32;
+  }
+
+  .datos-fns > div {
+    display: grid;
+    grid-template-columns: 6.2rem minmax(0, 1fr);
+    gap: 0.45rem;
+    align-items: baseline;
+  }
+
+  .datos-fns dt {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--mark);
+  }
+
+  .datos-fns dd {
+    margin: 0;
+    color: var(--ink-mid);
   }
 
   @media (max-width: 900px) {

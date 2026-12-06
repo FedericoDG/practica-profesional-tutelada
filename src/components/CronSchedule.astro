@@ -1,0 +1,197 @@
+---
+/**
+ * Cadencia operativa de las 11 tareas programadas (crons) del backend:
+ * agrupadas por frecuencia de ejecución y destacando la idempotencia.
+ */
+---
+
+<figure
+  class="figure cr"
+  data-zoomable
+  tabindex="0"
+  role="button"
+  aria-label="Ampliar esquema: Cadencia de las once tareas programadas"
+>
+  <span class="zoom-hint" aria-hidden="true">⤢ Ampliar</span>
+  <svg
+    viewBox="0 0 1120 176"
+    role="img"
+    aria-label="Once tareas programadas agrupadas en tres frecuencias: Cada minuto (Alertas push en hora local con guardia nocturna 20:00 a 08:00); Horario y diario (Visitas sin cerrar, Recordatorio de reseña, Fin de prueba, Suscripciones, Ratings); y Mantenimiento (Tokens vencidos, Chats cerrados, Perfiles inactivos, Categorías, Limpieza). Abajo una regla indica que todas son idempotentes."
+  >
+    <!-- Columna 1: CADA MINUTO -->
+    <g class="cr-col">
+      <rect x="8" y="8" width="320" height="122" rx="4" class="cr-box cr-box-mark" />
+      <rect x="8" y="8" width="320" height="24" rx="4" class="cr-head-mark" />
+      <rect x="8" y="24" width="320" height="8" class="cr-head-mark" />
+      <text x="20" y="24" class="cr-head-txt">CADA MINUTO · TIEMPO REAL</text>
+
+      <rect x="20" y="42" width="296" height="44" rx="3" class="cr-chip cr-chip-mark" />
+      <text x="32" y="60" class="cr-chip-title">01 · Alertas push programadas</text>
+      <text x="32" y="76" class="cr-chip-sub">Hora local AR · marca ultimoDisparoPara</text>
+
+      <rect x="20" y="94" width="296" height="26" rx="3" class="cr-badge" />
+      <text x="168" y="111" text-anchor="middle" class="cr-badge-txt">
+        Guardia nocturna 20:00–08:00 configurable en BD
+      </text>
+    </g>
+
+    <!-- Columna 2: HORARIO / DIARIO -->
+    <g class="cr-col">
+      <rect x="342" y="8" width="382" height="122" rx="4" class="cr-box cr-box-cyan" />
+      <rect x="342" y="8" width="382" height="24" rx="4" class="cr-head-cyan" />
+      <rect x="342" y="24" width="382" height="8" class="cr-head-cyan" />
+      <text x="354" y="24" class="cr-head-txt">HORARIO / DIARIO · CICLO DE NEGOCIO (5)</text>
+
+      <rect x="354" y="42" width="174" height="24" rx="3" class="cr-chip" />
+      <text x="364" y="58" class="cr-chip-lbl">02 · Visitas sin cerrar</text>
+
+      <rect x="538" y="42" width="174" height="24" rx="3" class="cr-chip" />
+      <text x="548" y="58" class="cr-chip-lbl">03 · Recordatorio reseña</text>
+
+      <rect x="354" y="71" width="174" height="24" rx="3" class="cr-chip" />
+      <text x="364" y="87" class="cr-chip-lbl">04 · Fin de prueba</text>
+
+      <rect x="538" y="71" width="174" height="24" rx="3" class="cr-chip" />
+      <text x="548" y="87" class="cr-chip-lbl">05 · Suscripciones</text>
+
+      <rect x="354" y="100" width="358" height="22" rx="3" class="cr-chip" />
+      <text x="364" y="115" class="cr-chip-lbl">06 · Recálculo de ratings y promedios</text>
+    </g>
+
+    <!-- Columna 3: MANTENIMIENTO -->
+    <g class="cr-col">
+      <rect x="738" y="8" width="374" height="122" rx="4" class="cr-box" />
+      <rect x="738" y="8" width="374" height="24" rx="4" class="cr-head-rule" />
+      <rect x="738" y="24" width="374" height="8" class="cr-head-rule" />
+      <text x="750" y="24" class="cr-head-txt">MANTENIMIENTO · HIGIENE DE DATOS (5)</text>
+
+      <rect x="750" y="42" width="170" height="24" rx="3" class="cr-chip" />
+      <text x="760" y="58" class="cr-chip-lbl">07 · Tokens vencidos</text>
+
+      <rect x="930" y="42" width="170" height="24" rx="3" class="cr-chip" />
+      <text x="940" y="58" class="cr-chip-lbl">08 · Chats cerrados</text>
+
+      <rect x="750" y="71" width="170" height="24" rx="3" class="cr-chip" />
+      <text x="760" y="87" class="cr-chip-lbl">09 · Perfiles inactivos</text>
+
+      <rect x="930" y="71" width="170" height="24" rx="3" class="cr-chip" />
+      <text x="940" y="87" class="cr-chip-lbl">10 · Categorías</text>
+
+      <rect x="750" y="100" width="350" height="22" rx="3" class="cr-chip" />
+      <text x="760" y="115" class="cr-chip-lbl">11 · Limpieza general y huérfanos</text>
+    </g>
+
+    <!-- Regla inferior de idempotencia -->
+    <g class="cr-rule">
+      <rect x="8" y="140" width="1104" height="28" rx="3" class="cr-idem-box" />
+      <text x="560" y="158" text-anchor="middle" class="cr-idem-txt">
+        ✓ GARANTÍA DE IDEMPOTENCIA · SI CUALQUIER TAREA CORRE DOS VECES, EL SEGUNDO INTENTO NO DUPLICA NI VUELVE A NOTIFICAR
+      </text>
+    </g>
+  </svg>
+  <figcaption class="figure__cap">
+    Once tareas programadas · agrupadas por frecuencia de ejecución
+  </figcaption>
+</figure>
+
+<style>
+  .cr {
+    padding: 0.3rem 0.45rem 0.32rem;
+  }
+
+  .cr svg {
+    max-height: 23.5vh;
+  }
+
+  .cr-box {
+    fill: var(--paper);
+    stroke: var(--rule);
+    stroke-width: 1.1;
+  }
+
+  .cr-box-mark {
+    stroke: var(--mark);
+  }
+
+  .cr-box-cyan {
+    stroke: var(--cyan);
+  }
+
+  .cr-head-mark {
+    fill: var(--mark);
+  }
+
+  .cr-head-cyan {
+    fill: var(--cyan);
+  }
+
+  .cr-head-rule {
+    fill: var(--ink);
+  }
+
+  .cr-head-txt {
+    font-family: var(--mono);
+    font-size: 9.8px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    fill: var(--paper-sheet);
+  }
+
+  .cr-chip {
+    fill: var(--paper-sheet);
+    stroke: var(--rule-soft);
+    stroke-width: 0.9;
+  }
+
+  .cr-chip-mark {
+    stroke: var(--mark-line);
+    stroke-width: 1.1;
+  }
+
+  .cr-chip-title {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  .cr-chip-sub {
+    font-family: var(--mono);
+    font-size: 9.2px;
+    fill: var(--ink-mid);
+  }
+
+  .cr-chip-lbl {
+    font-family: var(--mono);
+    font-size: 9.8px;
+    font-weight: 600;
+    fill: var(--ink);
+  }
+
+  .cr-badge {
+    fill: var(--paper-sunk);
+    stroke: var(--rule-faint);
+    stroke-width: 0.8;
+  }
+
+  .cr-badge-txt {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 600;
+    fill: var(--ink-mid);
+  }
+
+  .cr-idem-box {
+    fill: color-mix(in srgb, var(--ok) 11%, var(--paper-sheet));
+    stroke: var(--ok);
+    stroke-width: 1.1;
+  }
+
+  .cr-idem-txt {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    fill: var(--ok);
+  }
+</style>
