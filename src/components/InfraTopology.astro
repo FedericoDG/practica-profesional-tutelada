@@ -1,0 +1,285 @@
+---
+/**
+ * Topología de despliegue real en un VPS de 1,9 GB RAM con Docker Compose:
+ * único borde en Nginx + Certbot, red interna cerrada, Neon externo y builds en serie.
+ */
+---
+
+<figure
+  class="figure it"
+  data-zoomable
+  tabindex="0"
+  role="button"
+  aria-label="Ampliar diagrama: Topología Docker Compose y presupuesto de memoria"
+>
+  <span class="zoom-hint" aria-hidden="true">⤢ Ampliar</span>
+  <svg
+    viewBox="0 0 640 308"
+    role="img"
+    aria-label="Topología de infraestructura: Internet entra por HTTPS puertos 80 y 443 únicamente a Nginx y Certbot dentro del VPS de 1,9 GB; desde ahí se proxyfica hacia la red interna Docker cerrada (frontend Next 16 puerto 3000, backend Express 5 puerto 4000, landing Astro estático puerto 80); el backend se conecta por SSL hacia Neon PostgreSQL con PostGIS afuera del VPS. Abajo una barra compara builds en paralelo (OOM) contra build en serie (COMPOSE_PARALLEL_LIMIT=1)."
+  >
+    <defs>
+      <marker
+        id="it-arw"
+        viewBox="0 0 8 8"
+        refX="7"
+        refY="4"
+        markerWidth="5.5"
+        markerHeight="5.5"
+        orient="auto-start-reverse"
+      >
+        <path d="M0 0 L8 4 L0 8 z" class="it-head" />
+      </marker>
+    </defs>
+
+    <!-- Tráfico Internet -->
+    <g class="it-ext">
+      <rect x="12" y="84" width="84" height="58" rx="4" />
+      <text x="54" y="108" text-anchor="middle" class="it-title">Internet</text>
+      <text x="54" y="124" text-anchor="middle" class="it-sub">HTTPS · 80/443</text>
+    </g>
+
+    <!-- Marco VPS 1,9 GB -->
+    <g class="it-vps">
+      <rect x="120" y="14" width="382" height="202" rx="5" class="it-vps-box" />
+      <rect x="130" y="6" width="242" height="16" rx="2" class="it-vps-tag" />
+      <text x="251" y="17.5" text-anchor="middle" class="it-vps-txt">VPS · 1,9 GB RAM · DOCKER COMPOSE</text>
+
+      <!-- Borde público: Nginx + Certbot -->
+      <rect x="134" y="64" width="112" height="72" rx="4" class="it-nginx" />
+      <text x="190" y="85" text-anchor="middle" class="it-title it-white">Nginx</text>
+      <text x="190" y="100" text-anchor="middle" class="it-sub it-white-soft">TLS · Proxy</text>
+      <text x="190" y="114" text-anchor="middle" class="it-sub it-white-soft">Puertos 80 / 443</text>
+      <text x="190" y="128" text-anchor="middle" class="it-sub it-mark-soft">Único expuesto</text>
+
+      <rect x="134" y="148" width="112" height="50" rx="4" class="it-certbot" />
+      <text x="190" y="168" text-anchor="middle" class="it-title">Certbot</text>
+      <text x="190" y="184" text-anchor="middle" class="it-sub">Renueva cada 12h</text>
+
+      <!-- Red interna cerrada -->
+      <rect x="270" y="34" width="220" height="168" rx="4" class="it-net-box" />
+      <text x="380" y="49" text-anchor="middle" class="it-net-lbl">RED INTERNA CERRADA (SIN PUERTOS)</text>
+
+      <rect x="284" y="60" width="192" height="40" rx="3" class="it-svc" />
+      <text x="294" y="77" class="it-title">frontend · Next 16</text>
+      <text x="294" y="91" class="it-sub">:3000 · Panel admin</text>
+
+      <rect x="284" y="108" width="192" height="40" rx="3" class="it-svc it-svc-be" />
+      <text x="294" y="125" class="it-title">backend · Express 5</text>
+      <text x="294" y="139" class="it-sub">:4000 · API + Socket.IO</text>
+
+      <rect x="284" y="156" width="192" height="36" rx="3" class="it-svc" />
+      <text x="294" y="172" class="it-title">landing · Astro</text>
+      <text x="294" y="184" class="it-sub">:80 · Web estática</text>
+    </g>
+
+    <!-- Neon externo -->
+    <g class="it-neon">
+      <rect x="524" y="96" width="104" height="64" rx="4" />
+      <text x="576" y="117" text-anchor="middle" class="it-title">Neon</text>
+      <text x="576" y="132" text-anchor="middle" class="it-sub">PostgreSQL</text>
+      <text x="576" y="146" text-anchor="middle" class="it-sub">+ PostGIS</text>
+    </g>
+
+    <!-- Flechas de tráfico -->
+    <g class="it-arrows">
+      <path d="M96 108 H131" marker-end="url(#it-arw)" />
+      <path d="M190 148 V138" marker-end="url(#it-arw)" class="it-dashed" />
+      <path d="M246 86 H281" marker-end="url(#it-arw)" />
+      <path d="M246 108 L281 126" marker-end="url(#it-arw)" />
+      <path d="M246 124 L281 172" marker-end="url(#it-arw)" />
+      <path d="M476 128 H521" marker-end="url(#it-arw)" />
+      <text x="499" y="121" text-anchor="middle" class="it-ssl">SSL</text>
+    </g>
+
+    <!-- Comparativa RAM de build (abajo) -->
+    <g class="it-ram">
+      <rect x="12" y="230" width="616" height="68" rx="4" class="it-ram-box" />
+      <text x="24" y="246" class="it-net-lbl">USO DE RAM AL COMPILAR LAS 3 IMÁGENES NODE (TOPE DEL VPS: 1,9 GB)</text>
+
+      <text x="24" y="266" class="it-sub">Paralelo (default)</text>
+      <rect x="150" y="255" width="320" height="14" rx="2" class="it-ram-track" />
+      <rect x="150" y="255" width="320" height="14" rx="2" class="it-ram-oom" />
+      <line x1="408" y1="252" x2="408" y2="293" class="it-ram-cap" />
+      <text x="478" y="266" class="it-oom-txt">Excede 1,9 GB → OOM ✕</text>
+
+      <text x="24" y="287" class="it-sub">En serie (LIMIT=1)</text>
+      <rect x="150" y="276" width="320" height="14" rx="2" class="it-ram-track" />
+      <rect x="150" y="276" width="148" height="14" rx="2" class="it-ram-ok" />
+      <text x="478" y="287" class="it-ok-txt">Estable · deploy seguro ✓</text>
+    </g>
+  </svg>
+  <figcaption class="figure__cap">
+    Infraestructura · borde único en Nginx, red Docker cerrada y builds secuenciales
+  </figcaption>
+</figure>
+
+<style>
+  .it {
+    padding: 0.35rem 0.4rem 0.35rem;
+  }
+
+  .it svg {
+    max-height: 36vh;
+  }
+
+  .it-ext rect {
+    fill: var(--paper-sheet);
+    stroke: var(--rule);
+    stroke-width: 1.2;
+  }
+
+  .it-vps-box {
+    fill: var(--paper);
+    stroke: var(--rule-soft);
+    stroke-width: 1.2;
+    stroke-dasharray: 5 3;
+  }
+
+  .it-vps-tag {
+    fill: var(--paper-sheet);
+    stroke: var(--rule-soft);
+    stroke-width: 1;
+  }
+
+  .it-vps-txt {
+    font-family: var(--mono);
+    font-size: 8.8px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    fill: var(--ink);
+  }
+
+  .it-nginx {
+    fill: var(--ink);
+    stroke: var(--ink);
+  }
+
+  .it-certbot {
+    fill: var(--paper-sheet);
+    stroke: var(--rule-soft);
+    stroke-width: 1;
+  }
+
+  .it-net-box {
+    fill: var(--paper-sheet);
+    stroke: var(--cyan);
+    stroke-width: 1.1;
+    stroke-dasharray: 4 3;
+  }
+
+  .it-net-lbl {
+    font-family: var(--mono);
+    font-size: 8.2px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    fill: var(--cyan);
+  }
+
+  .it-svc {
+    fill: var(--paper);
+    stroke: var(--rule);
+    stroke-width: 1.1;
+  }
+
+  .it-svc-be {
+    fill: color-mix(in srgb, var(--mark) 7%, var(--paper-sheet));
+    stroke: var(--mark);
+    stroke-width: 1.3;
+  }
+
+  .it-neon rect {
+    fill: var(--paper-sunk);
+    stroke: var(--rule);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 3;
+  }
+
+  .it-title {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  .it-white {
+    fill: var(--paper-sheet);
+  }
+
+  .it-sub {
+    font-family: var(--mono);
+    font-size: 8.8px;
+    fill: var(--ink-mid);
+  }
+
+  .it-white-soft {
+    fill: var(--paper-sunk);
+    opacity: 0.9;
+  }
+
+  .it-mark-soft {
+    fill: var(--mark-line);
+    font-weight: 700;
+  }
+
+  .it-arrows path {
+    fill: none;
+    stroke: var(--rule);
+    stroke-width: 1.3;
+  }
+
+  .it-arrows .it-dashed {
+    stroke-dasharray: 3 3;
+  }
+
+  .it-head {
+    fill: var(--rule);
+  }
+
+  .it-ssl {
+    font-family: var(--mono);
+    font-size: 8px;
+    font-weight: 600;
+    fill: var(--ink-soft);
+  }
+
+  .it-ram-box {
+    fill: var(--paper-sheet);
+    stroke: var(--rule-soft);
+    stroke-width: 1;
+  }
+
+  .it-ram-track {
+    fill: var(--paper-sunk);
+    stroke: var(--rule-faint);
+    stroke-width: 0.8;
+  }
+
+  .it-ram-oom {
+    fill: var(--mark);
+  }
+
+  .it-ram-ok {
+    fill: var(--ok);
+  }
+
+  .it-ram-cap {
+    stroke: var(--ink);
+    stroke-width: 1.4;
+    stroke-dasharray: 3 2;
+  }
+
+  .it-oom-txt {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    fill: var(--mark);
+  }
+
+  .it-ok-txt {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    fill: var(--ok);
+  }
+</style>

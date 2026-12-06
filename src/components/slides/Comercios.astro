@@ -1,5 +1,6 @@
 ---
 import Slide from '../Slide.astro';
+import ComerciosMap from '../ComerciosMap.astro';
 import { kickerNumber } from '../../data/slides';
 ---
 
@@ -14,43 +15,28 @@ import { kickerNumber } from '../../data/slides';
     </p>
   </div>
 
-  <div class="cols cols-2">
-    <article class="card">
-      <p class="card__kicker">Qué ves en el mapa</p>
-      <ul class="list">
-        <li>Sólo si está activo y con pago al día.</li>
-        <li>Radio de 10 km por cercanía real, ordenado por distancia.</li>
-        <li>Filtro por rubro: peluquería, ferretería, sanitarios.</li>
-      </ul>
-    </article>
+  <div class="split cols">
+    <ComerciosMap />
 
-    <article class="card">
-      <p class="card__kicker">Qué muestra la ficha</p>
-      <ul class="list">
-        <li>Rubros, dirección y “abierto ahora” calculado con sus horarios.</li>
-        <li>Galería de hasta 10 fotos.</li>
-        <li>Accesos directos: WhatsApp, llamada, web, Instagram, Facebook.</li>
-      </ul>
-      <p class="card__meta">Mini-mapa con la distancia y “cómo llegar”</p>
-    </article>
+    <div class="stack">
+      <article class="card">
+        <p class="card__kicker">En el mapa y la ficha</p>
+        <ul class="list">
+          <li>Sólo visible si está activo y con pago al día, en un radio real de 10 km y ordenado por distancia.</li>
+          <li>Filtro por rubro (peluquería, ferretería, sanitarios), galería de hasta 10 fotos y estado “abierto ahora” según horarios.</li>
+          <li>Mini-mapa con “cómo llegar” y accesos directos: WhatsApp, llamada, web, Instagram y Facebook.</li>
+        </ul>
+      </article>
 
-    <article class="card card--sunk">
-      <p class="card__kicker">Cómo se carga</p>
-      <ul class="list">
-        <li>Panel con comercios, rubros, ingresos y cobranza.</li>
-        <li>Formulario con pin en el mapa; la imagen pasa por moderación.</li>
-        <li>Archivar es ocultar: no se borran los pagos ni las fotos.</li>
-      </ul>
-    </article>
-
-    <article class="card card--sunk">
-      <p class="card__kicker">Cómo se cobra</p>
-      <ul class="list">
-        <li>El administrador registra el pago: monto, meses (1 a 24), método y nota.</li>
-        <li><span class="mono-code">pagadoHasta</span> se estira al período nuevo y nunca retrocede.</li>
-        <li>El estado se deriva del pago: vigente, vencido o sin pago.</li>
-      </ul>
-    </article>
+      <article class="card card--sunk">
+        <p class="card__kicker">Carga y cobro manual</p>
+        <ul class="list">
+          <li>Desde el panel admin se carga con pin en el mapa y las imágenes pasan por moderación; archivar oculta sin borrar pagos.</li>
+          <li>El administrador registra monto, meses (1 a 24), método y nota; <span class="mono-code">pagadoHasta</span> se estira al período nuevo sin retroceder.</li>
+          <li>Estado derivado del pago: vigente, vencido o sin pago.</li>
+        </ul>
+      </article>
+    </div>
   </div>
 
   <p class="note">

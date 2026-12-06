@@ -1,5 +1,6 @@
 ---
 import Slide from '../Slide.astro';
+import InfraTopology from '../InfraTopology.astro';
 import { kickerNumber } from '../../data/slides';
 ---
 
@@ -16,15 +17,7 @@ import { kickerNumber } from '../../data/slides';
   <div class="split cols">
     <div class="stack">
       <p class="kicker kicker--ink">Cómo se entrega</p>
-      <pre class="code"><i># docker-compose.yml (servicios)</i>
-frontend  · Next 16      : 3000
-backend   · Express 5    : 4000
-landing   · Astro        : estático
-nginx     · TLS + proxy  : 80 / 443
-certbot   · renovación   : webroot
-
-<i># backend/Dockerfile</i>
-prisma migrate deploy && node dist/index.js</pre>
+      <InfraTopology />
       <ul class="list">
         <li><strong>Base administrada</strong> (Neon con PostGIS): sin servidor de base propio, sin respaldos manuales.</li>
         <li><strong>Red interna aislada:</strong> solo Nginx expone los puertos 80 y 443; el backend, el panel y el sitio web viven cerrados dentro de Docker.</li>

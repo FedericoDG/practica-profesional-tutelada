@@ -1,5 +1,6 @@
 ---
 import Slide from '../Slide.astro';
+import FirebaseSequence from '../FirebaseSequence.astro';
 import { kickerNumber } from '../../data/slides';
 ---
 
@@ -29,28 +30,7 @@ import { kickerNumber } from '../../data/slides';
     </div>
   </div>
 
-  <div class="flow flow--4">
-    <div class="step">
-      <span class="step__n">01</span>
-      <span class="step__title">Toca Google</span>
-      <p class="step__text">Un solo botón en la pantalla de entrada.</p>
-    </div>
-    <div class="step">
-      <span class="step__n">02</span>
-      <span class="step__title">Firebase firma</span>
-      <p class="step__text">Devuelve un ID token de esa cuenta.</p>
-    </div>
-    <div class="step">
-      <span class="step__n">03</span>
-      <span class="step__title">El backend verifica</span>
-      <p class="step__text"><span class="mono-code">verifyIdToken</span> y alta del proveedor.</p>
-    </div>
-    <div class="step">
-      <span class="step__n">04</span>
-      <span class="step__title">Sesión propia</span>
-      <p class="step__text">JWT + refresh nuestros. Firebase queda atrás.</p>
-    </div>
-  </div>
+  <FirebaseSequence />
 
   <div class="cols cols-2">
     <div class="card">

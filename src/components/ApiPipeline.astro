@@ -1,0 +1,313 @@
+---
+/**
+ * Ciclo de vida de un request HTTP real en el backend Express 5:
+ * de la ruta al Service con Prisma, mostrando los cortes tempranos (401/403 y 400).
+ */
+---
+
+<figure
+  class="figure pl"
+  data-zoomable
+  tabindex="0"
+  role="button"
+  aria-label="Ampliar diagrama: Ciclo de vida de un request HTTP en 5 capas"
+>
+  <span class="zoom-hint" aria-hidden="true">⤢ Ampliar</span>
+  <svg
+    viewBox="0 0 1120 198"
+    role="img"
+    aria-label="Flujo de un request PATCH /me/perfil en cinco capas: 01 Ruta, 02 Guardas (authenticate y authorize, que puede rechazar con 401 o 403), 03 Validación (Zod DTO, que puede rechazar con 400), 04 Controller (HTTP) y 05 Service más Prisma sin conocer req ni res, respondiendo 200 OK JSON."
+  >
+    <defs>
+      <marker
+        id="pl-arw"
+        viewBox="0 0 8 8"
+        refX="7"
+        refY="4"
+        markerWidth="5.5"
+        markerHeight="5.5"
+        orient="auto-start-reverse"
+      >
+        <path d="M0 0 L8 4 L0 8 z" class="pl-head" />
+      </marker>
+      <marker
+        id="pl-arw-m"
+        viewBox="0 0 8 8"
+        refX="7"
+        refY="4"
+        markerWidth="5.5"
+        markerHeight="5.5"
+        orient="auto-start-reverse"
+      >
+        <path d="M0 0 L8 4 L0 8 z" class="pl-head-m" />
+      </marker>
+      <marker
+        id="pl-arw-ok"
+        viewBox="0 0 8 8"
+        refX="7"
+        refY="4"
+        markerWidth="5.5"
+        markerHeight="5.5"
+        orient="auto-start-reverse"
+      >
+        <path d="M0 0 L8 4 L0 8 z" class="pl-head-ok" />
+      </marker>
+    </defs>
+
+    <!-- Entrada del request HTTP -->
+    <g class="pl-in">
+      <rect x="8" y="34" width="128" height="44" rx="3" class="pl-req" />
+      <text x="72" y="52" text-anchor="middle" class="pl-req-k">REQUEST HTTP</text>
+      <text x="72" y="68" text-anchor="middle" class="pl-req-v">PATCH /me/perfil</text>
+      <path d="M138 56 H162" marker-end="url(#pl-arw)" class="pl-line" />
+    </g>
+
+    <!-- Paso 01: Ruta -->
+    <g class="pl-step">
+      <rect x="166" y="20" width="136" height="72" rx="3" class="pl-box" />
+      <text x="178" y="37" class="pl-num">ENTRA 01</text>
+      <text x="178" y="55" class="pl-title">Ruta</text>
+      <text x="178" y="72" class="pl-sub">Declara endpoint</text>
+      <text x="178" y="84" class="pl-sub">y middlewares</text>
+      <path d="M304 56 H328" marker-end="url(#pl-arw)" class="pl-line" />
+    </g>
+
+    <!-- Paso 02: Guardas + rechazo 401/403 -->
+    <g class="pl-step">
+      <rect x="332" y="20" width="150" height="72" rx="3" class="pl-box" />
+      <text x="344" y="37" class="pl-num">ENTRA 02</text>
+      <text x="344" y="55" class="pl-title">Guardas</text>
+      <text x="344" y="72" class="pl-sub">authenticate /</text>
+      <text x="344" y="84" class="pl-sub">authorize (rol)</text>
+
+      <path d="M407 94 V128" marker-end="url(#pl-arw-m)" class="pl-err-line" />
+      <rect x="332" y="132" width="150" height="32" rx="3" class="pl-err-box" />
+      <text x="407" y="147" text-anchor="middle" class="pl-err-k">401 / 403</text>
+      <text x="407" y="159" text-anchor="middle" class="pl-err-s">Sin sesión o rol · corta</text>
+
+      <path d="M484 56 H508" marker-end="url(#pl-arw)" class="pl-line" />
+    </g>
+
+    <!-- Paso 03: Validación + rechazo 400 -->
+    <g class="pl-step">
+      <rect x="512" y="20" width="150" height="72" rx="3" class="pl-box pl-box-cyan" />
+      <text x="524" y="37" class="pl-num pl-cyan">ENTRA 03</text>
+      <text x="524" y="55" class="pl-title">Validación</text>
+      <text x="524" y="72" class="pl-sub">Zod parsea DTO</text>
+      <text x="524" y="84" class="pl-sub">y tipa req.body</text>
+
+      <path d="M587 94 V128" marker-end="url(#pl-arw-m)" class="pl-err-line" />
+      <rect x="512" y="132" width="150" height="32" rx="3" class="pl-err-box" />
+      <text x="587" y="147" text-anchor="middle" class="pl-err-k">400 BAD REQUEST</text>
+      <text x="587" y="159" text-anchor="middle" class="pl-err-s">DTO inválido · corta</text>
+
+      <path d="M664 56 H688" marker-end="url(#pl-arw)" class="pl-line" />
+    </g>
+
+    <!-- Paso 04: Controller -->
+    <g class="pl-step">
+      <rect x="692" y="20" width="142" height="72" rx="3" class="pl-box" />
+      <text x="704" y="37" class="pl-num">ENTRA 04</text>
+      <text x="704" y="55" class="pl-title">Controller</text>
+      <text x="704" y="72" class="pl-sub">Traduce a HTTP:</text>
+      <text x="704" y="84" class="pl-sub">status y JSON (3 lín.)</text>
+      <path d="M836 56 H860" marker-end="url(#pl-arw)" class="pl-line" />
+    </g>
+
+    <!-- Paso 05: Service + Prisma -->
+    <g class="pl-step">
+      <rect x="864" y="20" width="154" height="72" rx="3" class="pl-box pl-box-ok" />
+      <text x="876" y="37" class="pl-num pl-ok">ENTRA 05</text>
+      <text x="876" y="55" class="pl-title">Service</text>
+      <text x="876" y="72" class="pl-sub">Reglas de negocio</text>
+      <text x="876" y="84" class="pl-sub">+ Prisma ORM</text>
+
+      <rect x="864" y="132" width="154" height="32" rx="3" class="pl-ok-pill" />
+      <text x="941" y="147" text-anchor="middle" class="pl-ok-k">SIN REQ / RES</text>
+      <text x="941" y="159" text-anchor="middle" class="pl-ok-s">Testeable sin HTTP</text>
+      <path d="M941 94 V128" class="pl-ok-dashed" />
+    </g>
+
+    <!-- Salida 200 OK -->
+    <g class="pl-out">
+      <path d="M1020 56 H1044" marker-end="url(#pl-arw-ok)" class="pl-ok-line" />
+      <rect x="1048" y="34" width="64" height="44" rx="3" class="pl-res" />
+      <text x="1080" y="53" text-anchor="middle" class="pl-res-k">200</text>
+      <text x="1080" y="68" text-anchor="middle" class="pl-res-s">JSON</text>
+    </g>
+  </svg>
+  <figcaption class="figure__cap">
+    Ciclo de vida de un request · las guardas y Zod rechazan temprano antes de tocar la lógica de negocio
+  </figcaption>
+</figure>
+
+<style>
+  .pl {
+    padding: 0.3rem 0.45rem 0.35rem;
+  }
+
+  .pl svg {
+    max-height: 25vh;
+  }
+
+  .pl-req {
+    fill: var(--ink);
+    stroke: var(--ink);
+  }
+
+  .pl-req-k {
+    font-family: var(--mono);
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    fill: var(--paper-sunk);
+  }
+
+  .pl-req-v {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    fill: var(--paper-sheet);
+  }
+
+  .pl-box {
+    fill: var(--paper-sheet);
+    stroke: var(--rule);
+    stroke-width: 1.2;
+  }
+
+  .pl-box-cyan {
+    fill: color-mix(in srgb, var(--cyan) 7%, var(--paper-sheet));
+    stroke: var(--cyan);
+  }
+
+  .pl-box-ok {
+    fill: color-mix(in srgb, var(--ok) 8%, var(--paper-sheet));
+    stroke: var(--ok);
+    stroke-width: 1.4;
+  }
+
+  .pl-num {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    fill: var(--mark);
+  }
+
+  .pl-cyan {
+    fill: var(--cyan);
+  }
+
+  .pl-ok {
+    fill: var(--ok);
+  }
+
+  .pl-title {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  .pl-sub {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    fill: var(--ink-mid);
+  }
+
+  .pl-line {
+    fill: none;
+    stroke: var(--rule);
+    stroke-width: 1.5;
+  }
+
+  .pl-head {
+    fill: var(--rule);
+  }
+
+  .pl-err-line {
+    fill: none;
+    stroke: var(--mark);
+    stroke-width: 1.2;
+    stroke-dasharray: 3 3;
+  }
+
+  .pl-head-m {
+    fill: var(--mark);
+  }
+
+  .pl-err-box {
+    fill: color-mix(in srgb, var(--mark) 9%, var(--paper-sheet));
+    stroke: var(--mark-line);
+    stroke-width: 1;
+  }
+
+  .pl-err-k {
+    font-family: var(--mono);
+    font-size: 9.2px;
+    font-weight: 700;
+    fill: var(--mark);
+  }
+
+  .pl-err-s {
+    font-family: var(--mono);
+    font-size: 8.5px;
+    fill: var(--ink-mid);
+  }
+
+  .pl-ok-line {
+    fill: none;
+    stroke: var(--ok);
+    stroke-width: 1.6;
+  }
+
+  .pl-head-ok {
+    fill: var(--ok);
+  }
+
+  .pl-ok-dashed {
+    fill: none;
+    stroke: var(--ok);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+  }
+
+  .pl-ok-pill {
+    fill: color-mix(in srgb, var(--ok) 11%, var(--paper-sheet));
+    stroke: var(--ok);
+    stroke-width: 1;
+  }
+
+  .pl-ok-k {
+    font-family: var(--mono);
+    font-size: 9.2px;
+    font-weight: 700;
+    fill: var(--ok);
+  }
+
+  .pl-ok-s {
+    font-family: var(--mono);
+    font-size: 8.5px;
+    fill: var(--ink-mid);
+  }
+
+  .pl-res {
+    fill: var(--ok);
+    stroke: var(--ok);
+  }
+
+  .pl-res-k {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    fill: var(--paper-sheet);
+  }
+
+  .pl-res-s {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 600;
+    fill: var(--paper-sheet);
+  }
+</style>

@@ -5,7 +5,14 @@
  */
 ---
 
-<figure class="figure hv">
+<figure
+  class="figure hv"
+  data-zoomable
+  tabindex="0"
+  role="button"
+  aria-label="Ampliar diagrama: Esfera y fórmula de Haversine"
+>
+  <span class="zoom-hint" aria-hidden="true">⤢ Ampliar</span>
   <svg
     viewBox="0 0 440 245"
     role="img"
@@ -82,7 +89,7 @@
     </g>
   </svg>
 
-  <p class="hv-formula">
+  <p class="hv-formula" data-zoom-extra>
     <span class="hv-lhs">d = 2r · arcsin(</span><span class="hv-root"><span class="hv-sqrt">√</span><span class="hv-radicand">sin²(Δφ/2) + cos φ₁ · cos φ₂ · sin²(Δλ/2)</span></span><span class="hv-lhs">)</span>
   </p>
 

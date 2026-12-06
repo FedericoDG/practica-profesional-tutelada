@@ -3,15 +3,6 @@ import Slide from '../Slide.astro';
 import MobileScreens from '../MobileScreens.astro';
 import ProjectFicha from '../ProjectFicha.astro';
 import { project } from '../../data/slides';
-
-const fichaRows = [
-  { label: 'Cliente', value: 'MOFI · cliente real' },
-  { label: 'Cátedra', value: project.chair },
-  { label: 'Profesora', value: project.professor },
-  { label: 'Carrera', value: project.career },
-  { label: 'Universidad', value: project.university },
-  { label: 'Autores', value: project.authors },
-];
 ---
 
 <Slide id="portada" matter="Panorama · MOFI">
@@ -34,7 +25,7 @@ const fichaRows = [
     <div class="stack">
       <MobileScreens />
 
-      <ProjectFicha rows={fichaRows} />
+      <ProjectFicha />
     </div>
   </div>
 

@@ -6,6 +6,13 @@ import '../styles/blueprint.css';
 import { slides, totalSlides } from '../data/slides';
 
 const pad = (n: number) => String(n).padStart(2, '0');
+
+const drawerGroups = [
+  { label: 'Panorama', items: slides.slice(0, 3), start: 0 },
+  { label: 'Producto y negocio', items: slides.slice(3, 12), start: 3 },
+  { label: 'Arquitectura e ingeniería', items: slides.slice(12, 22), start: 12 },
+  { label: 'Cierre', items: slides.slice(22), start: 22 },
+];
 ---
 
 <!doctype html>
@@ -52,23 +59,31 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </header>
       <nav class="drawer__list">
         {
-          slides.map((slide, i) => (
-            <a
-              href={`#/${i + 1}`}
-              class="drawer__item"
-              data-goto={i + 1}
-              data-kind={slide.kind}
-              aria-current={i === 0 ? 'true' : 'false'}
-            >
-              <span class="drawer__num">{pad(i + 1)}</span>
-              <span class="drawer__name">{slide.title}</span>
-              <span class={`drawer__swatch drawer__swatch--${slide.kind}`} aria-hidden="true"></span>
-            </a>
+          drawerGroups.map((group) => (
+            <>
+              <p class="drawer__group">{group.label}</p>
+              {group.items.map((slide, idx) => {
+                const n = group.start + idx + 1;
+                return (
+                  <a
+                    href={`#/${n}`}
+                    class="drawer__item"
+                    data-goto={n}
+                    data-kind={slide.kind}
+                    aria-current={n === 1 ? 'true' : 'false'}
+                  >
+                    <span class="drawer__num">{pad(n)}</span>
+                    <span class="drawer__name">{slide.title}</span>
+                    <span class={`drawer__swatch drawer__swatch--${slide.kind}`} aria-hidden="true"></span>
+                  </a>
+                );
+              })}
+            </>
           ))
         }
       </nav>
       <footer class="drawer__foot">
-        <span>Tecla <kbd>I</kbd> para abrir · <kbd>Esc</kbd> cerrar</span>
+        <span><kbd>I</kbd> índice · <kbd>F</kbd> pantalla completa · <kbd>Esc</kbd> cerrar</span>
       </footer>
     </aside>
 
@@ -80,22 +95,80 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <button type="button" data-next aria-label="Diapositiva siguiente">→</button>
     </div>
 
-    <button
-      type="button"
-      class="index-fab"
-      data-index-toggle
-      aria-expanded="false"
-      aria-controls="slide-drawer"
-      aria-label="Abrir índice de diapositivas (tecla I)"
-      title="Índice de láminas (I)"
+    <div class="fab-group">
+      <button
+        type="button"
+        class="fab-fs"
+        data-fullscreen
+        aria-pressed="false"
+        aria-label="Pantalla completa (tecla F)"
+        title="Pantalla completa (F)"
+      >
+        ⛶
+      </button>
+      <button
+        type="button"
+        class="index-fab"
+        data-index-toggle
+        aria-expanded="false"
+        aria-controls="slide-drawer"
+        aria-label="Abrir índice de diapositivas (tecla I)"
+        title="Índice de láminas (I)"
+      >
+        <span class="index-fab__dot" aria-hidden="true"></span>
+        <span>Índice</span>
+      </button>
+    </div>
+
+    <div
+      class="lightbox"
+      data-lightbox
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+      aria-hidden="true"
+      inert
     >
-      <span class="index-fab__dot" aria-hidden="true"></span>
-      <span>Índice</span>
-    </button>
+      <div class="lightbox__stage" data-lightbox-stage>
+        <header class="lightbox__head">
+          <p id="lightbox-title" class="lightbox__title" data-lightbox-title>Diagrama</p>
+          <div class="lightbox__actions">
+            <div class="lightbox__zoom" role="group" aria-label="Zoom del diagrama">
+              <button type="button" class="lightbox__zbtn" data-lightbox-zout aria-label="Alejar">
+                −
+              </button>
+              <button
+                type="button"
+                class="lightbox__zval"
+                data-lightbox-zreset
+                aria-label="Restablecer zoom a 100 %"
+                title="Restablecer a 100 % (tecla 0)"
+              >
+                100%
+              </button>
+              <button type="button" class="lightbox__zbtn" data-lightbox-zin aria-label="Acercar">
+                +
+              </button>
+            </div>
+            <span class="lightbox__hint"><kbd>Esc</kbd> cerrar</span>
+            <button
+              type="button"
+              class="lightbox__close"
+              data-lightbox-close
+              aria-label="Cerrar vista ampliada"
+            >
+              ×
+            </button>
+          </div>
+        </header>
+        <div class="lightbox__canvas" data-lightbox-canvas></div>
+      </div>
+    </div>
 
     <script>
       import gsap from 'gsap';
       import { createDeckMotion } from '../scripts/deck-motion';
+      import { initDiagramLightbox } from '../scripts/diagram-lightbox';
 
       const deck = document.querySelector<HTMLElement>('[data-deck]');
       const slidesEls = Array.from(document.querySelectorAll<HTMLElement>('[data-slide]'));
@@ -106,8 +179,27 @@ const pad = (n: number) => String(n).padStart(2, '0');
       const drawer = document.querySelector<HTMLElement>('[data-drawer]');
       const drawerBackdrop = document.querySelector<HTMLElement>('[data-drawer-backdrop]');
       const drawerClose = document.querySelector<HTMLButtonElement>('[data-drawer-close]');
+      const fsBtn = document.querySelector<HTMLButtonElement>('[data-fullscreen]');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const motion = createDeckMotion(slidesEls, bar, reduceMotion);
+      const lightbox = initDiagramLightbox(reduceMotion);
+
+      async function toggleFullscreen() {
+        try {
+          if (document.fullscreenElement) {
+            await document.exitFullscreen();
+          } else if (document.documentElement.requestFullscreen) {
+            await document.documentElement.requestFullscreen();
+          }
+        } catch {
+          /* fullscreen bloqueado o no soportado */
+        }
+      }
+
+      document.addEventListener('fullscreenchange', () => {
+        fsBtn?.setAttribute('aria-pressed', document.fullscreenElement ? 'true' : 'false');
+      });
+      fsBtn?.addEventListener('click', toggleFullscreen);
 
       let current = 0;
       let drawerOpen = false;
@@ -117,6 +209,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
       function openDrawer() {
         if (!drawer || !drawerBackdrop || drawerOpen) return;
+        if (lightbox.isOpen()) lightbox.close();
         drawerOpen = true;
         if (drawerTl) {
           drawerTl.kill();
@@ -272,6 +365,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
           return;
         }
 
+        if (event.key === 'Escape' && lightbox.isOpen()) {
+          event.preventDefault();
+          lightbox.close();
+          return;
+        }
+        if (lightbox.isOpen()) return;
         if (event.key === 'Escape' && drawerOpen) {
           event.preventDefault();
           closeDrawer();
@@ -280,6 +379,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
         if (event.key === 'i' || event.key === 'I') {
           event.preventDefault();
           toggleDrawer();
+          return;
+        }
+        if (event.key === 'f' || event.key === 'F') {
+          event.preventDefault();
+          toggleFullscreen();
           return;
         }
 
@@ -316,7 +420,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       window.addEventListener(
         'wheel',
         (event) => {
-          if (drawerOpen) return;
+          if (lightbox.isOpen() || drawerOpen) return;
           if (event.ctrlKey || event.metaKey) return; // zoom del navegador
           const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
           if (Math.abs(delta) < 8) return;
@@ -349,7 +453,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       window.addEventListener(
         'touchend',
         (event) => {
-          if (drawerOpen) {
+          if (lightbox.isOpen() || drawerOpen) {
             touchStartX = null;
             touchStartY = null;
             return;

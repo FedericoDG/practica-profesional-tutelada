@@ -1,0 +1,225 @@
+---
+/**
+ * Dos esquemas independientes de seguridad en cuentas: rotación de refresh token
+ * y huella irreversible HMAC-SHA256 para evitar múltiples períodos de prueba por DNI.
+ */
+---
+
+<div class="cols cols-2 sf-pair">
+  <figure
+    class="figure sf"
+    data-zoomable
+    tabindex="0"
+    role="button"
+    aria-label="Ampliar esquema: Rotación y revocación de refresh token"
+  >
+    <span class="zoom-hint" aria-hidden="true">⤢ Ampliar</span>
+    <svg
+      viewBox="0 0 540 124"
+      role="img"
+      aria-label="Flujo de sesión: Access JWT expira en 30 minutos, renueva contra Refresh rotativo almacenado en BD y emite un nuevo par de uso único, revocando el anterior al instante."
+    >
+      <defs>
+        <marker
+          id="sf1-arw"
+          viewBox="0 0 8 8"
+          refX="7"
+          refY="4"
+          markerWidth="5.5"
+          markerHeight="5.5"
+          orient="auto-start-reverse"
+        >
+          <path d="M0 0 L8 4 L0 8 z" class="sf-head" />
+        </marker>
+      </defs>
+
+      <rect x="8" y="8" width="524" height="108" rx="4" class="sf-panel-bg" />
+      <text x="22" y="27" class="sf-kicker">SESIÓN · JWT CORTO + REFRESH ROTATIVO</text>
+
+      <rect x="22" y="40" width="128" height="38" rx="3" class="sf-box" />
+      <text x="86" y="57" text-anchor="middle" class="sf-btitle">Access JWT</text>
+      <text x="86" y="70" text-anchor="middle" class="sf-bsub">Expira 30 min</text>
+
+      <path d="M154 59 H188" marker-end="url(#sf1-arw)" class="sf-line" />
+
+      <rect x="194" y="40" width="144" height="38" rx="3" class="sf-box-cyan" />
+      <text x="266" y="57" text-anchor="middle" class="sf-btitle sf-cyan">Refresh rotativo</text>
+      <text x="266" y="70" text-anchor="middle" class="sf-bsub">Almacenado en BD</text>
+
+      <path d="M342 59 H376" marker-end="url(#sf1-arw)" class="sf-line" />
+
+      <rect x="382" y="40" width="136" height="38" rx="3" class="sf-box-ok" />
+      <text x="450" y="57" text-anchor="middle" class="sf-btitle sf-ok">Nuevo par emitido</text>
+      <text x="450" y="70" text-anchor="middle" class="sf-bsub">Uso único</text>
+
+      <path d="M266 78 V97 H292" class="sf-revoke" />
+      <text x="298" y="101" class="sf-revoke-txt">✕ Anterior revocado al instante</text>
+    </svg>
+    <figcaption class="figure__cap">
+      Sesión · rotación y revocación de refresh token
+    </figcaption>
+  </figure>
+
+  <figure
+    class="figure sf"
+    data-zoomable
+    tabindex="0"
+    role="button"
+    aria-label="Ampliar esquema: Hash HMAC-SHA256 del DNI"
+  >
+    <span class="zoom-hint" aria-hidden="true">⤢ Ampliar</span>
+    <svg
+      viewBox="0 0 540 124"
+      role="img"
+      aria-label="Flujo anti-abuso: el DNI ingresado no se persiste, pasa por HMAC-SHA256 con secreto de servidor DNI_HASH_SECRET y guarda una huella única irreversible en BD para detectar dobles pruebas."
+    >
+      <defs>
+        <marker
+          id="sf2-arw"
+          viewBox="0 0 8 8"
+          refX="7"
+          refY="4"
+          markerWidth="5.5"
+          markerHeight="5.5"
+          orient="auto-start-reverse"
+        >
+          <path d="M0 0 L8 4 L0 8 z" class="sf-head" />
+        </marker>
+      </defs>
+
+      <rect x="8" y="8" width="524" height="108" rx="4" class="sf-panel-bg" />
+      <text x="22" y="27" class="sf-kicker">ANTI-ABUSO · UN DNI, UNA PRUEBA SIN TEXTO PLANO</text>
+
+      <rect x="22" y="40" width="114" height="38" rx="3" class="sf-box" />
+      <text x="79" y="57" text-anchor="middle" class="sf-btitle">DNI ingresado</text>
+      <text x="79" y="70" text-anchor="middle" class="sf-bsub">No se persiste</text>
+
+      <path d="M140 59 H174" marker-end="url(#sf2-arw)" class="sf-line" />
+
+      <rect x="180" y="40" width="166" height="38" rx="3" class="sf-box-mark" />
+      <text x="263" y="57" text-anchor="middle" class="sf-btitle sf-mark">HMAC-SHA256</text>
+      <text x="263" y="70" text-anchor="middle" class="sf-bsub">+ DNI_HASH_SECRET</text>
+
+      <path d="M350 59 H384" marker-end="url(#sf2-arw)" class="sf-line" />
+
+      <rect x="390" y="40" width="128" height="38" rx="3" class="sf-box-ok" />
+      <text x="454" y="57" text-anchor="middle" class="sf-btitle sf-ok">Huella única</text>
+      <text x="454" y="70" text-anchor="middle" class="sf-bsub">Irreversible en BD</text>
+
+      <text x="22" y="102" class="sf-note">
+        ✓ Detecta doble prueba gratuita sin almacenar el DNI en texto plano
+      </text>
+    </svg>
+    <figcaption class="figure__cap">
+      Anti-abuso · hash HMAC irreversible del DNI
+    </figcaption>
+  </figure>
+</div>
+
+<style>
+  .sf-pair {
+    align-items: stretch;
+  }
+
+  .sf {
+    padding: 0.28rem 0.38rem 0.3rem;
+  }
+
+  .sf svg {
+    max-height: 16.5vh;
+  }
+
+  .sf-panel-bg {
+    fill: var(--paper);
+    stroke: var(--rule-soft);
+    stroke-width: 1;
+  }
+
+  .sf-kicker {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    fill: var(--mark);
+  }
+
+  .sf-box {
+    fill: var(--paper-sheet);
+    stroke: var(--rule);
+    stroke-width: 1.1;
+  }
+
+  .sf-box-cyan {
+    fill: color-mix(in srgb, var(--cyan) 9%, var(--paper-sheet));
+    stroke: var(--cyan);
+    stroke-width: 1.2;
+  }
+
+  .sf-box-mark {
+    fill: color-mix(in srgb, var(--mark) 9%, var(--paper-sheet));
+    stroke: var(--mark);
+    stroke-width: 1.2;
+  }
+
+  .sf-box-ok {
+    fill: color-mix(in srgb, var(--ok) 10%, var(--paper-sheet));
+    stroke: var(--ok);
+    stroke-width: 1.2;
+  }
+
+  .sf-btitle {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  .sf-cyan {
+    fill: var(--cyan);
+  }
+
+  .sf-mark {
+    fill: var(--mark);
+  }
+
+  .sf-ok {
+    fill: var(--ok);
+  }
+
+  .sf-bsub {
+    font-family: var(--mono);
+    font-size: 8.8px;
+    fill: var(--ink-soft);
+  }
+
+  .sf-line {
+    fill: none;
+    stroke: var(--rule);
+    stroke-width: 1.4;
+  }
+
+  .sf-head {
+    fill: var(--rule);
+  }
+
+  .sf-revoke {
+    fill: none;
+    stroke: var(--mark-line);
+    stroke-width: 1.1;
+    stroke-dasharray: 3 3;
+  }
+
+  .sf-revoke-txt {
+    font-family: var(--mono);
+    font-size: 9.2px;
+    font-weight: 600;
+    fill: var(--mark);
+  }
+
+  .sf-note {
+    font-family: var(--mono);
+    font-size: 9.2px;
+    font-weight: 600;
+    fill: var(--ok);
+  }
+</style>

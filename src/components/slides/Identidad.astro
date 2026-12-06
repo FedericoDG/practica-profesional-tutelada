@@ -1,5 +1,6 @@
 ---
 import Slide from '../Slide.astro';
+import SecurityFlow from '../SecurityFlow.astro';
 import { kickerNumber } from '../../data/slides';
 ---
 
@@ -45,11 +46,12 @@ import { kickerNumber } from '../../data/slides';
 
     <article class="card card--hatch">
       <p class="card__kicker">Identidad del oficio</p>
-      <h3 class="card__title">DNI con revisión humana</h3>
+      <h3 class="card__title">DNI privado + revisión humana</h3>
       <p class="card__text">
-        Las imágenes de frente y dorso las aprueba un administrador.
+        Frente y dorso en bucket privado de R2 cifrados con
+        <span class="mono-code">AES-256-GCM</span> (confidencialidad e integridad); aprueba un admin.
       </p>
-      <p class="card__meta">Decisión: la última palabra es de una persona</p>
+      <p class="card__meta">Sin URL pública · la última palabra es humana</p>
     </article>
 
     <article class="card card--hatch">
@@ -70,6 +72,8 @@ import { kickerNumber } from '../../data/slides';
       <p class="card__meta">Descartado: comparar documentos en texto</p>
     </article>
   </div>
+
+  <SecurityFlow />
 
   <p class="note">
     <strong>Validación manual de DNI por criterio práctico:</strong> integrar

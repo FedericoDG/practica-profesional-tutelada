@@ -7,13 +7,22 @@ export interface FichaRow {
 }
 
 interface Props {
-  rows: FichaRow[];
+  rows?: FichaRow[];
   title?: string;
   code?: string;
 }
 
+const defaultRows: FichaRow[] = [
+  { label: 'Cliente', value: 'MOFI · cliente real' },
+  { label: 'Cátedra', value: project.chair },
+  { label: 'Profesora', value: project.professor },
+  { label: 'Carrera', value: project.career },
+  { label: 'Universidad', value: project.university },
+  { label: 'Autores', value: project.authors },
+];
+
 const {
-  rows,
+  rows = defaultRows,
   title = 'Ficha del proyecto',
   code = `${project.name} · v${project.version}`,
 } = Astro.props;

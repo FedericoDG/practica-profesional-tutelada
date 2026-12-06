@@ -1,18 +1,6 @@
 ---
 import Slide from '../Slide.astro';
 import ProjectFicha from '../ProjectFicha.astro';
-import { project, totalSlides } from '../../data/slides';
-
-const fichaRows = [
-  { label: 'Proyecto', value: `${project.name} · ${project.longName}` },
-  { label: 'Cátedra', value: project.chair },
-  { label: 'Profesora', value: project.professor },
-  { label: 'Carrera', value: project.career },
-  { label: 'Universidad', value: project.university },
-  { label: 'Repositorios', value: project.repos },
-  { label: 'Autores', value: project.authors },
-  { label: 'Diapositivas', value: `${totalSlides} · versión ${project.version}` },
-];
 
 const decisions = [
   {
@@ -70,7 +58,7 @@ const decisions = [
     </div>
 
     <div class="stack">
-      <ProjectFicha rows={fichaRows} />
+      <ProjectFicha />
     </div>
   </div>
 

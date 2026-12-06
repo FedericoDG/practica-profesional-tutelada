@@ -1,5 +1,6 @@
 ---
 import Slide from '../Slide.astro';
+import ApiPipeline from '../ApiPipeline.astro';
 import { kickerNumber } from '../../data/slides';
 ---
 
@@ -14,46 +15,7 @@ import { kickerNumber } from '../../data/slides';
     </p>
   </div>
 
-  <div class="flow">
-    <div class="step">
-      <span class="step__n">Entra 01</span>
-      <span class="step__title">Ruta</span>
-      <p class="step__text">
-        Declara el endpoint y la cadena de middlewares que lo protegen.
-      </p>
-    </div>
-    <div class="step">
-      <span class="step__n">Entra 02</span>
-      <span class="step__title">Guardas</span>
-      <p class="step__text">
-        <span class="mono-code">authenticate</span> y <span class="mono-code">authorize</span>:
-        quién sos y qué rol tenés. Si falla, no sigue.
-      </p>
-    </div>
-    <div class="step">
-      <span class="step__n">Entra 03</span>
-      <span class="step__title">Validación</span>
-      <p class="step__text">
-        El DTO de Zod reemplaza <span class="mono-code">req.body</span> por el objeto
-        tipado. Si no valida, 400.
-      </p>
-    </div>
-    <div class="step">
-      <span class="step__n">Entra 04</span>
-      <span class="step__title">Controller</span>
-      <p class="step__text">
-        Traduce a HTTP: status, cuerpo y errores conocidos. Tres líneas.
-      </p>
-    </div>
-    <div class="step">
-      <span class="step__n">Entra 05</span>
-      <span class="step__title">Service</span>
-      <p class="step__text">
-        Lógica y Prisma. No conoce <span class="mono-code">req</span> ni
-        <span class="mono-code">res</span>: se prueba sin levantar HTTP.
-      </p>
-    </div>
-  </div>
+  <ApiPipeline />
 
   <div class="split cols">
     <pre class="code"><i>// features/usuario/usuario.routes.ts</i>

@@ -1,0 +1,161 @@
+---
+/**
+ * Gráfico comparativo de comisiones por canal: cuánto retienen las tiendas
+ * frente a cobrar la suscripción con Mercado Pago en web.
+ */
+---
+
+<figure
+  class="figure tc"
+  data-zoomable
+  tabindex="0"
+  role="button"
+  aria-label="Ampliar gráfico: Comisión por canal de cobro"
+>
+  <span class="zoom-hint" aria-hidden="true">⤢ Ampliar</span>
+  <svg
+    viewBox="0 0 600 185"
+    role="img"
+    aria-label="Comparación de comisiones por cada $100 cobrados: Apple App Store estándar retiene 30 % ($70 netos); Google Play y Apple PYME o mes 13+ retienen 15 % ($85 netos); Mercado Pago en web MOFI retiene ~5 % (~$95 netos)."
+  >
+    <!-- Fondo y grilla de referencia -->
+    <g class="tc-grid">
+      <line x1="220" y1="22" x2="220" y2="146" />
+      <line x1="295" y1="22" x2="295" y2="146" />
+      <line x1="370" y1="22" x2="370" y2="146" />
+      <line x1="445" y1="22" x2="445" y2="146" />
+      <text x="220" y="16" text-anchor="middle">0%</text>
+      <text x="295" y="16" text-anchor="middle">10%</text>
+      <text x="370" y="16" text-anchor="middle">20%</text>
+      <text x="445" y="16" text-anchor="middle">30%</text>
+    </g>
+
+    <!-- Fila 1: Apple App Store estándar (30%) -->
+    <g class="tc-row">
+      <text x="14" y="42" class="tc-lbl">Apple App Store · estándar</text>
+      <text x="14" y="56" class="tc-sub">Regla 3.1.1 · 30 % año 1</text>
+      <rect x="220" y="31" width="225" height="24" rx="2" class="tc-track" />
+      <rect x="220" y="31" width="225" height="24" rx="2" class="tc-bar-high" />
+      <text x="456" y="47" class="tc-val tc-val-high">30 % · $70 netos</text>
+    </g>
+
+    <!-- Fila 2: Google Play / Apple PYME / mes 13+ (15%) -->
+    <g class="tc-row">
+      <text x="14" y="84" class="tc-lbl">Google Play / Apple PYME</text>
+      <text x="14" y="98" class="tc-sub">15 % en suscrip. (hasta USD 1 M)</text>
+      <rect x="220" y="73" width="225" height="24" rx="2" class="tc-track" />
+      <rect x="220" y="73" width="112.5" height="24" rx="2" class="tc-bar-mid" />
+      <text x="456" y="89" class="tc-val tc-val-mid">15 % · $85 netos</text>
+    </g>
+
+    <!-- Fila 3: Mercado Pago web MOFI (~5%) -->
+    <g class="tc-row">
+      <text x="14" y="126" class="tc-lbl tc-lbl-ok">Mercado Pago · web MOFI</text>
+      <text x="14" y="140" class="tc-sub">PreApproval fuera de la app</text>
+      <rect x="220" y="115" width="225" height="24" rx="2" class="tc-track" />
+      <rect x="220" y="115" width="38" height="24" rx="2" class="tc-bar-ok" />
+      <text x="456" y="131" class="tc-val tc-val-ok">~5 % · ~$95 netos</text>
+    </g>
+
+    <!-- Pastilla resumen -->
+    <g class="tc-pill-g">
+      <rect x="14" y="154" width="572" height="22" rx="3" class="tc-pill" />
+      <text x="300" y="169" text-anchor="middle" class="tc-pill-txt">
+        MARGEN RETENIDO: +10 % A +25 % MÁS POR CADA SUSCRIPCIÓN COBRADA EN WEB
+      </text>
+    </g>
+  </svg>
+  <figcaption class="figure__cap">
+    Comisión por canal · de cada $100 cobrados
+  </figcaption>
+</figure>
+
+<style>
+  .tc {
+    padding: 0.35rem 0.45rem 0.4rem;
+  }
+
+  .tc svg {
+    max-height: 27vh;
+  }
+
+  .tc-grid line {
+    stroke: var(--rule-faint);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+  }
+
+  .tc-grid text {
+    font-family: var(--mono);
+    font-size: 9px;
+    fill: var(--ink-soft);
+  }
+
+  .tc-lbl {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    fill: var(--ink);
+  }
+
+  .tc-lbl-ok {
+    fill: var(--ok);
+  }
+
+  .tc-sub {
+    font-family: var(--mono);
+    font-size: 9px;
+    fill: var(--ink-soft);
+  }
+
+  .tc-track {
+    fill: var(--paper-sunk);
+    stroke: var(--rule-soft);
+    stroke-width: 0.8;
+  }
+
+  .tc-bar-high {
+    fill: var(--mark);
+  }
+
+  .tc-bar-mid {
+    fill: var(--mark-line);
+    opacity: 0.8;
+  }
+
+  .tc-bar-ok {
+    fill: var(--ok);
+  }
+
+  .tc-val {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+
+  .tc-val-high {
+    fill: var(--mark);
+  }
+
+  .tc-val-mid {
+    fill: var(--ink-mid);
+  }
+
+  .tc-val-ok {
+    fill: var(--ok);
+  }
+
+  .tc-pill {
+    fill: color-mix(in srgb, var(--ok) 11%, var(--paper-sheet));
+    stroke: var(--ok);
+    stroke-width: 1;
+  }
+
+  .tc-pill-txt {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    fill: var(--ok);
+  }
+</style>
