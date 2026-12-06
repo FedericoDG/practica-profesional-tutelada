@@ -7,9 +7,9 @@
 
 <figure class="figure ad">
   <svg
-    viewBox="0 0 1160 410"
+    viewBox="0 0 1200 410"
     role="img"
-    aria-label="Esquema de arquitectura: app móvil, panel admin y web entran por HTTPS hacia Nginx dentro del VPS con Docker Compose, que pasa el tráfico a la API Express + Socket.IO. La API conecta con PostgreSQL + PostGIS en Neon, Cloudflare R2 para media, y los servicios externos Firebase, MercadoPago (con webhooks bidireccionales), Maps + Vision y Brevo."
+    aria-label="Esquema de arquitectura: app móvil, panel admin y web entran por HTTPS hacia Nginx dentro del VPS con Docker Compose, que pasa el tráfico a la API Express + Socket.IO. La API conecta con PostgreSQL + PostGIS en Neon, Cloudflare R2 para media, y los servicios externos Firebase, MercadoPago (con webhooks bidireccionales), Maps + Vision, Brevo y RufiAR (SMS)."
   >
     <defs>
       <marker
@@ -98,27 +98,30 @@
     </g>
 
     <!-- Columna derecha: Servicios externos -->
-    <rect x="910" y="18" width="230" height="372" rx="3" class="ad-zone" />
-    <rect x="924" y="9" width="160" height="18" rx="2" class="ad-zone-badge" />
-    <text x="932" y="21.5" class="ad-zone-txt">SERVICIOS EXTERNOS</text>
+    <rect x="950" y="18" width="230" height="372" rx="3" class="ad-zone" />
+    <rect x="964" y="9" width="160" height="18" rx="2" class="ad-zone-badge" />
+    <text x="972" y="21.5" class="ad-zone-txt">SERVICIOS EXTERNOS</text>
 
     <g class="ad-ext">
-      <rect x="926" y="52" width="198" height="66" rx="2" />
-      <rect x="926" y="136" width="198" height="66" rx="2" class="ad-ext-mark" />
-      <rect x="926" y="220" width="198" height="66" rx="2" />
-      <rect x="926" y="304" width="198" height="66" rx="2" />
+      <rect x="966" y="44" width="198" height="56" rx="2" />
+      <rect x="966" y="113" width="198" height="56" rx="2" class="ad-ext-mark" />
+      <rect x="966" y="182" width="198" height="56" rx="2" />
+      <rect x="966" y="251" width="198" height="56" rx="2" />
+      <rect x="966" y="320" width="198" height="56" rx="2" />
     </g>
     <g class="ad-title ad-title--sm">
-      <text x="942" y="78">FIREBASE</text>
-      <text x="942" y="162">MERCADOPAGO</text>
-      <text x="942" y="246">MAPS · VISION</text>
-      <text x="942" y="330">BREVO</text>
+      <text x="982" y="67">FIREBASE</text>
+      <text x="982" y="136">MERCADOPAGO</text>
+      <text x="982" y="205">MAPS · VISION</text>
+      <text x="982" y="274">BREVO</text>
+      <text x="982" y="343">RUFIAR · SMS</text>
     </g>
     <g class="ad-sub">
-      <text x="942" y="98">Google Auth · FCM push</text>
-      <text x="942" y="182">PreApproval · webhooks</text>
-      <text x="942" y="266">Google Maps · SafeSearch</text>
-      <text x="942" y="350">mails de suscripción</text>
+      <text x="982" y="86">Google Auth · FCM push</text>
+      <text x="982" y="155">PreApproval · webhooks</text>
+      <text x="982" y="224">Google Maps · SafeSearch</text>
+      <text x="982" y="293">mails de suscripción</text>
+      <text x="982" y="362">código al teléfono</text>
     </g>
 
     <!-- Conexiones -->
@@ -135,16 +138,17 @@
       <path d="M640 246 V298" marker-end="url(#arw)" />
 
       <!-- API -> Servicios externos -->
-      <path d="M784 198 H872" />
-      <path d="M872 85 V337" />
-      <path d="M872 85 H922" marker-end="url(#arw)" />
-      <path d="M872 253 H922" marker-end="url(#arw)" />
-      <path d="M872 337 H922" marker-end="url(#arw)" />
+      <path d="M784 198 H862" />
+      <path d="M862 72 V348" />
+      <path d="M862 72 H962" marker-end="url(#arw)" />
+      <path d="M862 210 H962" marker-end="url(#arw)" />
+      <path d="M862 279 H962" marker-end="url(#arw)" />
+      <path d="M862 348 H962" marker-end="url(#arw)" />
     </g>
 
     <!-- Rama bidireccional MercadoPago (webhooks) -->
     <path
-      d="M876 169 H922"
+      d="M866 141 H962"
       class="ad-link-mark"
       marker-start="url(#arw-mark)"
       marker-end="url(#arw-mark)"
@@ -163,11 +167,11 @@
     <rect x="612" y="265" width="56" height="16" rx="2" class="ad-pill" />
     <text x="640" y="276.5" text-anchor="middle" class="ad-link-label">S3 SDK</text>
 
-    <rect x="795" y="177" width="66" height="16" rx="2" class="ad-pill" />
-    <text x="828" y="188.5" text-anchor="middle" class="ad-link-label">API REST</text>
+    <rect x="793" y="177" width="60" height="16" rx="2" class="ad-pill" />
+    <text x="823" y="188.5" text-anchor="middle" class="ad-link-label">API REST</text>
 
-    <rect x="860" y="137" width="62" height="14" rx="2" class="ad-pill" />
-    <text x="891" y="147.5" text-anchor="middle" class="ad-link-label">WEBHOOKS</text>
+    <rect x="875" y="119" width="62" height="14" rx="2" class="ad-pill" />
+    <text x="906" y="129.5" text-anchor="middle" class="ad-link-label">WEBHOOKS</text>
   </svg>
   <figcaption class="figure__cap">
     Arquitectura del sistema · esquema general · v1.0

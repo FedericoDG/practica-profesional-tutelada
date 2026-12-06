@@ -7,9 +7,9 @@ import Slide from '../Slide.astro';
     <p class="kicker">Cierre · 01</p>
     <h2 class="pull">Balance honesto: qué quedó afuera de esta primera versión.</h2>
     <p class="lede">
-      Un sistema real no se entrega sin pendientes; lo importante es conocerlos.
-      Acá registramos las brechas de pruebas, seguridad, resiliencia y producto
-      que quedan priorizadas para la siguiente iteración.
+      Un sistema real no se entrega cerrado para siempre; lo importante es
+      priorizar qué sigue. Acá registramos las mejoras de pruebas, operación,
+      resiliencia y producto planificadas para la siguiente iteración.
     </p>
   </div>
 
@@ -24,44 +24,34 @@ import Slide from '../Slide.astro';
       </thead>
       <tbody>
         <tr>
-          <td>Sin tests en el backend</td>
-          <td>Un cambio puede romper el pago o la reseña sin que nadie lo note.</td>
-          <td class="is-mark">Probar primero el circuito completo.</td>
+          <td>Pruebas E2E automatizadas</td>
+          <td>Cambios en pagos o estados de visita dependen hoy de validación manual antes de publicar.</td>
+          <td class="is-mark">Automatizar el recorrido crítico completo (búsqueda → visita → reseña) en el pipeline.</td>
         </tr>
         <tr>
-          <td>CORS abierto, sin cabeceras</td>
-          <td>Superficie para un panel que debería ser inaccesible desde fuera.</td>
-          <td class="is-mark">Origen permitido + cabeceras + límite global.</td>
+          <td>Despliegue sin pausa (registry)</td>
+          <td>Compilar las imágenes en el mismo VPS genera una breve ventana de despliegue.</td>
+          <td class="is-mark">Publicar imágenes precompiladas en un registry externo para actualizar en segundos.</td>
         </tr>
         <tr>
-          <td>Límite de tasa parcial</td>
-          <td>Login y endpoints públicos: los más expuestos.</td>
-          <td class="is-mark">Límite por IP en autenticación y en reportes.</td>
+          <td>Observabilidad y alertas</td>
+          <td>Los incidentes en producción hoy se revisan en logs en lugar de disparar avisos automáticos.</td>
+          <td class="is-mark">Integrar seguimiento de errores (Sentry) y métricas básicas de latencia.</td>
         </tr>
         <tr>
-          <td>Sin caché offline general</td>
-          <td>Sin señal, la app muestra vacíos.</td>
-          <td class="is-mark">Caché de la última búsqueda y de la agenda.</td>
+          <td>Protección perimetral ante picos</td>
+          <td>Ante un crecimiento rápido o tráfico automatizado, un VPS chico puede saturarse.</td>
+          <td class="is-mark">Sumar Cloudflare (WAF y caché en borde) delante de Nginx.</td>
         </tr>
         <tr>
-          <td>Documentación vieja</td>
-          <td>La doc de diseño móvil describe un tema que la app ya no usa.</td>
-          <td class="is-mark">Regenerar el sistema desde los tokens reales.</td>
-        </tr>
-        <tr>
-          <td>Dependencia sin uso</td>
-          <td>Un driver de MySQL quedó en el backend aunque la base es PostgreSQL.</td>
-          <td class="is-mark">Eliminarla: menos superficie de auditoría.</td>
-        </tr>
-        <tr>
-          <td>Reinicio manual de Nginx</td>
-          <td>Si el pipeline cambia, el sitio queda en 502.</td>
-          <td class="is-mark">Descubrimiento de servicios o recarga automática.</td>
+          <td>Modo sin conexión en la app</td>
+          <td>En zonas con poca señal, el profesional no puede consultar su agenda ni chats recientes.</td>
+          <td class="is-mark">Caché local de la última búsqueda, conversaciones y agenda del día.</td>
         </tr>
         <tr>
           <td>Réplica a la reseña</td>
-          <td>Una reseña injusta no tiene salida en el producto.</td>
-          <td class="is-mark">Diseñar antes de implementar.</td>
+          <td>Ante una calificación injusta, el profesional no tiene un espacio visible para aclarar.</td>
+          <td class="is-mark">Habilitar una única respuesta pública por reseña bajo las mismas reglas de moderación.</td>
         </tr>
       </tbody>
     </table>

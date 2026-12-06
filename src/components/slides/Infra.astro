@@ -27,9 +27,8 @@ certbot   · renovación   : webroot
 prisma migrate deploy && node dist/index.js</pre>
       <ul class="list">
         <li><strong>Base administrada</strong> (Neon con PostGIS): sin servidor de base propio, sin respaldos manuales.</li>
-        <li><strong>Migraciones al arrancar</strong>: el contenedor no queda “listo” con esquema viejo.</li>
+        <li><strong>Red interna aislada:</strong> solo Nginx expone los puertos 80 y 443; el backend, el panel y el sitio web viven cerrados dentro de Docker.</li>
         <li><strong>Deploy por SSH</strong> desde GitHub Actions al hacer push a la rama principal.</li>
-        <li><strong>TZ fijada</strong> en <span class="mono-code">America/Argentina/Buenos_Aires</span> antes de cualquier fecha.</li>
       </ul>
     </div>
 
@@ -38,25 +37,22 @@ prisma migrate deploy && node dist/index.js</pre>
         <p class="card__kicker">Restricción real</p>
         <h3 class="card__title">Construir en serie</h3>
         <p class="card__text">
-          Con 1,9 GB, dos builds de Node en paralelo matan el servidor. El pipeline
-          limita la concurrencia a uno: el deploy tarda más y no tumba producción.
+          Con 1,9 GB, compilar en paralelo backend, panel Next y sitio Astro
+          agota la memoria (OOM). El pipeline limita la concurrencia a uno: el
+          deploy tarda más y no tumba producción.
         </p>
         <p class="card__meta">COMPOSE_PARALLEL_LIMIT=1</p>
       </div>
 
       <div class="card card--sunk">
-        <p class="card__kicker">Cicatriz documentada</p>
-        <h3 class="card__title">Reiniciar Nginx después del deploy</h3>
+        <p class="card__kicker">Criterio de simplicidad</p>
+        <h3 class="card__title">Docker Compose antes que Kubernetes</h3>
         <p class="card__text">
-          Al recrearse los contenedores cambian sus IPs internas y Nginx queda
-          apuntando a la vieja: 502 hasta el reinicio. Está en el pipeline, está
-          documentado y sigue siendo feo.
+          Priorizamos una infraestructura simple y mantenible por dos
+          desarrolladores antes que sumar la complejidad operativa de
+          orquestadores pensados para gran escala.
         </p>
       </div>
-
-      <p class="note">
-        <strong>Descartado:</strong> Kubernetes, colas administradas y autoescalado.
-      </p>
     </div>
   </div>
 </Slide>

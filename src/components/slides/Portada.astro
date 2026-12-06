@@ -1,7 +1,17 @@
 ---
 import Slide from '../Slide.astro';
 import MobileScreens from '../MobileScreens.astro';
+import ProjectFicha from '../ProjectFicha.astro';
 import { project } from '../../data/slides';
+
+const fichaRows = [
+  { label: 'Cliente', value: 'MOFI · cliente real' },
+  { label: 'Cátedra', value: project.chair },
+  { label: 'Profesora', value: project.professor },
+  { label: 'Carrera', value: project.career },
+  { label: 'Universidad', value: project.university },
+  { label: 'Autores', value: project.authors },
+];
 ---
 
 <Slide id="portada" matter="Panorama · MOFI">
@@ -24,32 +34,7 @@ import { project } from '../../data/slides';
     <div class="stack">
       <MobileScreens />
 
-      <dl class="ficha">
-        <div>
-          <dt>Cliente</dt>
-          <dd>MOFI · cliente real</dd>
-        </div>
-        <div>
-          <dt>Cátedra</dt>
-          <dd>{project.chair}</dd>
-        </div>
-        <div>
-          <dt>Profesora</dt>
-          <dd>{project.professor}</dd>
-        </div>
-        <div>
-          <dt>Carrera</dt>
-          <dd>{project.career}</dd>
-        </div>
-        <div>
-          <dt>Universidad</dt>
-          <dd>{project.university}</dd>
-        </div>
-        <div>
-          <dt>Autores</dt>
-          <dd>{project.authors}</dd>
-        </div>
-      </dl>
+      <ProjectFicha rows={fichaRows} />
     </div>
   </div>
 
@@ -60,40 +45,3 @@ import { project } from '../../data/slides';
     <span class="legend__item"><span class="legend__swatch legend__swatch--mark"></span>Idea del equipo</span>
   </div>
 </Slide>
-
-<style>
-  .ficha {
-    display: grid;
-    gap: 0;
-    margin: 0;
-    border: 1px solid var(--rule-soft);
-    border-top: 0;
-    font-size: var(--fs-small);
-  }
-
-  .ficha > div {
-    display: grid;
-    grid-template-columns: 6.4rem minmax(0, 1fr);
-    gap: 8px;
-    padding: 2px 9px;
-    border-bottom: 1px solid var(--rule-faint);
-  }
-
-  .ficha > div:last-child {
-    border-bottom: 0;
-  }
-
-  .ficha dt {
-    font-family: var(--mono);
-    font-size: var(--fs-mono);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    align-self: center;
-  }
-
-  .ficha dd {
-    margin: 0;
-    color: var(--ink);
-  }
-</style>

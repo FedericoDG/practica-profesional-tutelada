@@ -1,13 +1,40 @@
 ---
 import Slide from '../Slide.astro';
+import ProjectFicha from '../ProjectFicha.astro';
 import { project, totalSlides } from '../../data/slides';
 
+const fichaRows = [
+  { label: 'Proyecto', value: `${project.name} · ${project.longName}` },
+  { label: 'Cátedra', value: project.chair },
+  { label: 'Profesora', value: project.professor },
+  { label: 'Carrera', value: project.career },
+  { label: 'Universidad', value: project.university },
+  { label: 'Repositorios', value: project.repos },
+  { label: 'Autores', value: project.authors },
+  { label: 'Diapositivas', value: `${totalSlides} · versión ${project.version}` },
+];
+
 const decisions = [
-  'Postgres con PostGIS antes que cualquier atajo de cercanía',
-  'Una historia que sobrevive al borrado del chat',
-  'Un código en la puerta como única prueba de la visita',
-  'Una reseña que se escribe una vez, atada a un hecho',
-  'Cobrar la suscripción fuera de la app, como exigen las tiendas',
+  {
+    title: 'Cercanía geográfica real',
+    detail: 'búsqueda con PostgreSQL y PostGIS usando índices espaciales.',
+  },
+  {
+    title: 'Historial independiente del chat',
+    detail: 'borrar mensajes nunca elimina el registro de una visita.',
+  },
+  {
+    title: 'Visita verificada en persona',
+    detail: 'código único intercambiado en el lugar para confirmar el encuentro.',
+  },
+  {
+    title: 'Reseñas atadas a hechos',
+    detail: 'solo puede calificar, una única vez, quien concretó la visita.',
+  },
+  {
+    title: 'Suscripción por web con Mercado Pago',
+    detail: 'cumple las políticas de las tiendas sin resignar comisión.',
+  },
 ];
 ---
 
@@ -26,90 +53,110 @@ const decisions = [
       </p>
 
       <div class="stack stack--tight">
-        <p class="kicker kicker--ink">Cinco decisiones que sostienen la app</p>
-        <ul class="list">
-          {decisions.map((d) => <li>{d}</li>)}
-        </ul>
+        <p class="kicker">Cinco decisiones clave del proyecto</p>
+        <ol class="decisions">
+          {
+            decisions.map((d, i) => (
+              <li class="decisions__item">
+                <span class="decisions__num">{String(i + 1).padStart(2, '0')}</span>
+                <p class="decisions__body">
+                  <strong>{d.title}:</strong> {d.detail}
+                </p>
+              </li>
+            ))
+          }
+        </ol>
       </div>
     </div>
 
     <div class="stack">
-      <div class="card card--sunk">
-        <p class="card__kicker">Ficha del proyecto</p>
-        <dl class="cierre">
-          <div>
-            <dt>Proyecto</dt>
-            <dd>{project.name} · {project.longName}</dd>
-          </div>
-          <div>
-            <dt>Cátedra</dt>
-            <dd>{project.chair}</dd>
-          </div>
-          <div>
-            <dt>Carrera</dt>
-            <dd>{project.career}</dd>
-          </div>
-          <div>
-            <dt>Universidad</dt>
-            <dd>{project.university}</dd>
-          </div>
-          <div>
-            <dt>Repositorios</dt>
-            <dd>{project.repos}</dd>
-          </div>
-          <div>
-            <dt>Autores</dt>
-            <dd>{project.authors}</dd>
-          </div>
-          <div>
-            <dt>Diapositivas</dt>
-            <dd>{totalSlides} · versión {project.version}</dd>
-          </div>
-        </dl>
-      </div>
+      <ProjectFicha rows={fichaRows} />
+    </div>
+  </div>
 
-      <p class="mono">Gracias. Preguntas.</p>
-
-      <div class="dim">
-        <span class="dim__line"></span>
-        <span class="dim__label">Fin de la presentación</span>
-        <span class="dim__line"></span>
-      </div>
+  <div class="cierre-foot">
+    <p class="cierre-thanks">Gracias. <em>¿Preguntas?</em></p>
+    <div class="dim cierre-dim">
+      <span class="dim__line"></span>
+      <span class="dim__label">Fin de la presentación</span>
+      <span class="dim__line"></span>
     </div>
   </div>
 </Slide>
 
 <style>
-  .cierre {
-    display: grid;
-    gap: 0;
+  .decisions {
+    list-style: none;
+    padding: 0;
     margin: 0;
-    font-size: var(--fs-small);
-  }
-
-  .cierre > div {
     display: grid;
-    grid-template-columns: 6.4rem minmax(0, 1fr);
-    gap: 8px;
-    padding: 4px 0;
-    border-bottom: 1px solid var(--rule-faint);
+    gap: 0.28rem;
   }
 
-  .cierre > div:last-child {
-    border-bottom: 0;
+  .decisions__item {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: 0.42rem;
+    align-items: baseline;
+    padding: 0.3rem 0.56rem;
+    background: var(--paper-sheet);
+    border: 1px solid var(--rule-soft);
+    border-left: 3px solid var(--mark);
   }
 
-  .cierre dt {
+  .decisions__num {
     font-family: var(--mono);
     font-size: var(--fs-mono);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    align-self: center;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--mark);
   }
 
-  .cierre dd {
+  .decisions__body {
     margin: 0;
+    font-size: var(--fs-small);
+    line-height: 1.32;
+    color: var(--ink-mid);
+  }
+
+  .decisions__body strong {
     color: var(--ink);
+    font-weight: 600;
+  }
+
+  .cover {
+    align-items: start;
+  }
+
+  .cierre-foot {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.72rem 1rem;
+    background: var(--paper-sheet);
+    border: 1px solid var(--rule-soft);
+    border-left: 4px solid var(--mark);
+  }
+
+  .cierre-thanks {
+    margin: 0;
+    font-family: var(--sans);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .cierre-thanks em {
+    font-style: normal;
+    color: var(--mark);
+  }
+
+  .cierre-dim {
+    flex: 1;
+    max-width: 24rem;
   }
 </style>

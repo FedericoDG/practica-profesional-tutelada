@@ -83,10 +83,7 @@
   </svg>
 
   <p class="hv-formula">
-    <span class="hv-lhs">d = 2r · arcsin</span>
-    <span class="hv-root">
-      <span class="hv-radicand">sin²(Δφ/2) + cos φ₁ · cos φ₂ · sin²(Δλ/2)</span>
-    </span>
+    <span class="hv-lhs">d = 2r · arcsin(</span><span class="hv-root"><span class="hv-sqrt">√</span><span class="hv-radicand">sin²(Δφ/2) + cos φ₁ · cos φ₂ · sin²(Δλ/2)</span></span><span class="hv-lhs">)</span>
   </p>
 
   <figcaption class="figure__cap">
@@ -98,12 +95,14 @@
   .hv {
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     gap: 0.2rem;
-    padding: 0.35rem 0.45rem 0.45rem;
+    padding: 0.35rem 0.45rem 0.4rem;
   }
 
   .hv svg {
-    max-height: 31vh;
+    max-height: 29vh;
+    margin: auto 0;
   }
 
   .hv-rim {
@@ -225,18 +224,17 @@
 
   .hv-formula {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: baseline;
     justify-content: center;
-    gap: 0.4ch;
+    gap: 0.15ch;
     margin: 0.1rem 0 0;
-    padding: 0.45rem 0.2rem 0.1rem;
+    padding: 0.4rem 0.1rem 0.1rem;
     border-top: 1px solid var(--rule-faint);
     font-family: var(--mono);
-    font-size: 0.74rem;
-    line-height: 1.5;
+    font-size: 0.56rem;
+    line-height: 1.45;
     color: var(--ink);
-    overflow-wrap: anywhere;
   }
 
   .hv-lhs {
@@ -251,9 +249,8 @@
     gap: 0.1ch;
   }
 
-  .hv-root::before {
-    content: "√";
-    font-size: 1.5em;
+  .hv-sqrt {
+    font-size: 1.35em;
     line-height: 1;
     margin-top: -0.05em;
     color: var(--ink);
@@ -262,6 +259,6 @@
   .hv-radicand {
     white-space: nowrap;
     border-top: 1px solid var(--ink);
-    padding-top: 0.12rem;
+    padding-top: 0.1rem;
   }
 </style>

@@ -1,0 +1,248 @@
+---
+/**
+ * Diagrama de zonas de cobertura por profesional y clientes sobre el mapa:
+ * muestra cómo al Cliente X lo cubren los profesionales Y y W, mientras Z queda fuera.
+ */
+---
+
+<figure class="figure cv">
+  <svg
+    viewBox="0 0 420 324"
+    role="img"
+    aria-label="Mapa de cobertura por radio: tres círculos centrados en los profesionales Y, W y Z con distintos radios de acción, y varios clientes. El Cliente X queda dentro del alcance de Y y W, pero fuera del radio del profesional Z."
+  >
+    <!-- Zonas de cobertura de profesionales (círculos) -->
+    <circle cx="145" cy="114" r="94" class="cv-zone cv-zone-y" />
+    <circle cx="196" cy="202" r="82" class="cv-zone cv-zone-w" />
+    <circle cx="336" cy="148" r="66" class="cv-zone cv-zone-z" />
+
+    <!-- Enlaces desde Cliente X=(184,146) hacia profesionales -->
+    <!-- A Y=(145,114): dentro -->
+    <path d="M184 146 L145 114" class="cv-link-ok cv-link-y" />
+    <!-- A W=(196,202): dentro -->
+    <path d="M184 146 L196 202" class="cv-link-ok cv-link-w" />
+    <!-- A Z=(336,148): fuera de radio -->
+    <path d="M184 146 L336 148" class="cv-link-out" />
+    <!-- Marca ✗ en el corte fuera de zona -->
+    <circle cx="256" cy="147" r="7.5" class="cv-x-bg" />
+    <path d="M252.5 143.5 L259.5 150.5 M259.5 143.5 L252.5 150.5" class="cv-x" />
+
+    <!-- Centros de profesionales (punto al centro + rótulo) -->
+    <circle cx="145" cy="114" r="4.5" class="cv-pro cv-pro-y" />
+    <text x="145" y="102" text-anchor="middle" class="cv-pro-lbl cv-lbl-y">Prof. Y (8 km)</text>
+
+    <circle cx="196" cy="202" r="4.5" class="cv-pro cv-pro-w" />
+    <text x="196" y="220" text-anchor="middle" class="cv-pro-lbl cv-lbl-w">Prof. W (6 km)</text>
+
+    <circle cx="336" cy="148" r="4.5" class="cv-pro cv-pro-z" />
+    <text x="336" y="167" text-anchor="middle" class="cv-pro-lbl cv-lbl-z">Prof. Z (5 km)</text>
+
+    <!-- Otros clientes -->
+    <g class="cv-clients">
+      <circle cx="88" cy="84" r="3.8" class="cv-cli" />
+      <text x="88" y="75" text-anchor="middle" class="cv-cli-sub">C2</text>
+
+      <circle cx="322" cy="108" r="3.8" class="cv-cli" />
+      <text x="322" y="99" text-anchor="middle" class="cv-cli-sub">C3</text>
+
+      <circle cx="246" cy="248" r="3.8" class="cv-cli" />
+      <text x="246" y="263" text-anchor="middle" class="cv-cli-sub">C4</text>
+
+      <circle cx="364" cy="248" r="3.8" class="cv-cli" />
+      <text x="364" y="263" text-anchor="middle" class="cv-cli-sub">C5</text>
+    </g>
+
+    <!-- Cliente focal X -->
+    <circle cx="184" cy="146" r="10" class="cv-x-halo" />
+    <circle cx="184" cy="146" r="5.2" class="cv-cli-x" />
+    <rect x="193" y="121" width="60" height="16" rx="2" class="cv-pill" />
+    <text x="223" y="132.5" text-anchor="middle" class="cv-x-lbl">Cliente X</text>
+
+    <!-- Leyenda al pie -->
+    <line x1="18" y1="286" x2="402" y2="286" class="cv-div" />
+    <g class="cv-leg">
+      <circle cx="36" cy="301" r="3.8" class="cv-cli" />
+      <text x="46" y="304.5">Clientes</text>
+
+      <circle cx="136" cy="301" r="6" class="cv-leg-ring" />
+      <circle cx="136" cy="301" r="2.2" class="cv-pro cv-pro-y" />
+      <text x="148" y="304.5">Profesional + radio</text>
+
+      <circle cx="304" cy="301" r="4.2" class="cv-cli-x" />
+      <text x="314" y="304.5">Cliente X</text>
+    </g>
+    <text x="210" y="320" text-anchor="middle" class="cv-summary">
+      X: lo atienden Y y W · Z queda fuera de zona
+    </text>
+  </svg>
+  <figcaption class="figure__cap">
+    Cobertura por radio · cada profesional define su zona
+  </figcaption>
+</figure>
+
+<style>
+  .cv {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.2rem;
+    padding: 0.35rem 0.45rem 0.4rem;
+  }
+
+  .cv svg {
+    max-height: 35vh;
+    margin: auto 0;
+  }
+
+  .cv-zone {
+    stroke-width: 1.3;
+    stroke-dasharray: 4 3;
+  }
+
+  .cv-zone-y {
+    fill: color-mix(in srgb, var(--cyan) 7%, var(--paper-sheet));
+    stroke: var(--cyan);
+  }
+
+  .cv-zone-w {
+    fill: color-mix(in srgb, var(--ok) 7%, var(--paper-sheet));
+    stroke: var(--ok);
+  }
+
+  .cv-zone-z {
+    fill: color-mix(in srgb, var(--paper-sunk) 55%, var(--paper-sheet));
+    stroke: var(--ink-soft);
+  }
+
+  .cv-link-ok {
+    fill: none;
+    stroke-width: 1.3;
+    stroke-dasharray: 3 3;
+  }
+
+  .cv-link-y {
+    stroke: var(--cyan);
+  }
+
+  .cv-link-w {
+    stroke: var(--ok);
+  }
+
+  .cv-link-out {
+    fill: none;
+    stroke: var(--mark-line);
+    stroke-width: 1.1;
+    stroke-dasharray: 2 3;
+    opacity: 0.7;
+  }
+
+  .cv-x-bg {
+    fill: var(--paper-sheet);
+    stroke: var(--mark-line);
+    stroke-width: 1;
+  }
+
+  .cv-x {
+    fill: none;
+    stroke: var(--mark);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+
+  .cv-pro {
+    stroke: var(--paper-sheet);
+    stroke-width: 1.4;
+  }
+
+  .cv-pro-y {
+    fill: var(--cyan);
+  }
+
+  .cv-pro-w {
+    fill: var(--ok);
+  }
+
+  .cv-pro-z {
+    fill: var(--ink-mid);
+  }
+
+  .cv-pro-lbl {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 700;
+  }
+
+  .cv-lbl-y {
+    fill: var(--cyan);
+  }
+
+  .cv-lbl-w {
+    fill: var(--ok);
+  }
+
+  .cv-lbl-z {
+    fill: var(--ink-mid);
+  }
+
+  .cv-cli {
+    fill: var(--ink);
+    stroke: var(--paper-sheet);
+    stroke-width: 1.2;
+  }
+
+  .cv-cli-sub {
+    font-family: var(--mono);
+    font-size: 9px;
+    fill: var(--ink-soft);
+  }
+
+  .cv-x-halo {
+    fill: color-mix(in srgb, var(--mark) 15%, var(--paper-sheet));
+    stroke: var(--mark-line);
+    stroke-width: 0.9;
+  }
+
+  .cv-cli-x {
+    fill: var(--mark);
+    stroke: var(--paper-sheet);
+    stroke-width: 1.5;
+  }
+
+  .cv-pill {
+    fill: var(--paper-sheet);
+    stroke: var(--mark-line);
+    stroke-width: 0.8;
+  }
+
+  .cv-x-lbl {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    fill: var(--mark);
+  }
+
+  .cv-div {
+    stroke: var(--rule-faint);
+    stroke-width: 1;
+  }
+
+  .cv-leg text {
+    font-family: var(--mono);
+    font-size: 9px;
+    fill: var(--ink-mid);
+  }
+
+  .cv-leg-ring {
+    fill: none;
+    stroke: var(--cyan);
+    stroke-width: 1;
+    stroke-dasharray: 2 2;
+  }
+
+  .cv-summary {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    fill: var(--mark);
+  }
+</style>

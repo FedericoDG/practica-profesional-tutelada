@@ -39,7 +39,8 @@ import { kickerNumber } from '../../data/slides';
       <span class="step__n">Paso 04</span>
       <span class="step__title">Build en serie</span>
       <p class="step__text">
-        Cuatro imágenes, una a la vez: en paralelo no entra en 1,9 GB.
+        Tres imágenes de Node (API, panel y web), una a la vez: en paralelo no
+        entra en 1,9 GB.
       </p>
     </div>
     <div class="step">
@@ -69,21 +70,5 @@ import { kickerNumber } from '../../data/slides';
         <li>El semáforo es el build, no el comportamiento.</li>
       </ul>
     </div>
-  </div>
-
-  <div class="stack stack--tight">
-    <p class="kicker kicker--ink">Las cicatrices del pipeline</p>
-    <div class="chips">
-      <span class="chip chip--ink">command_timeout: 30m</span>
-      <span class="chip chip--ink">script_stop: true</span>
-      <span class="chip chip--ink">git pull --ff-only</span>
-      <span class="chip">COMPOSE_PARALLEL_LIMIT=1</span>
-      <span class="chip">secrets.SSH_PRIVATE_KEY</span>
-    </div>
-    <p class="note">
-      Un workflow, siete pasos de shell. Lo que más costó no fue escribirlo: fue
-      hacerlo sobrevivir a un servidor de 1,9 GB y que <strong>falle antes</strong>,
-      no a mitad del despliegue.
-    </p>
   </div>
 </Slide>

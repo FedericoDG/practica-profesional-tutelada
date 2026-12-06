@@ -19,7 +19,7 @@ import { kickerNumber } from '../../data/slides';
       <p class="card__kicker">Sesión</p>
       <h3 class="card__title">Token corto + refresh rotativo</h3>
       <p class="card__text">
-        Access de 30 minutos; refresh rotado y revocable, en almacenamiento
+        Acceso de 30 minutos; refresh rotado y revocable, en almacenamiento
         seguro.
       </p>
       <p class="card__meta">Descartado: sesión eterna por comodidad</p>
@@ -29,10 +29,9 @@ import { kickerNumber } from '../../data/slides';
       <p class="card__kicker">Contraseñas</p>
       <h3 class="card__title">bcrypt, nunca texto</h3>
       <p class="card__text">
-        Costo 10. Google entra por Firebase; el backend emite sus propios
-        tokens.
+        <span class="mono-code">saltRounds</span> (10 rondas de costo). Google
+        entra por Firebase; el backend emite sus propios tokens.
       </p>
-      <p class="card__meta">Descartado: hashes propios “con sal”</p>
     </article>
 
     <article class="card">
@@ -48,8 +47,7 @@ import { kickerNumber } from '../../data/slides';
       <p class="card__kicker">Identidad del oficio</p>
       <h3 class="card__title">DNI con revisión humana</h3>
       <p class="card__text">
-        Frente y dorso van a <span class="mono-code">EN_PROCESO</span> y los aprueba un
-        administrador.
+        Las imágenes de frente y dorso las aprueba un administrador.
       </p>
       <p class="card__meta">Decisión: la última palabra es de una persona</p>
     </article>
@@ -61,7 +59,6 @@ import { kickerNumber } from '../../data/slides';
         Sin aceptarla, el profesional no puede escribir en el chat. El bloqueo es
         del servidor.
       </p>
-      <p class="card__meta">Gate de producto, no mensaje de error</p>
     </article>
 
     <article class="card card--hatch">
@@ -75,7 +72,8 @@ import { kickerNumber } from '../../data/slides';
   </div>
 
   <p class="note">
-    <strong>No</strong> automatizamos la validación: exige un marco legal que el
-    proyecto no tiene.
+    <strong>Validación manual de DNI por criterio práctico:</strong> integrar
+    validación automática contra RENAPER o servicios KYC biométricos tiene
+    costos y requisitos que exceden una primera versión.
   </p>
 </Slide>

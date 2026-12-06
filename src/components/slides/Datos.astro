@@ -1,6 +1,7 @@
 ---
 import Slide from '../Slide.astro';
 import DataModel from '../DataModel.astro';
+import ComplexityFigure from '../ComplexityFigure.astro';
 import { kickerNumber } from '../../data/slides';
 ---
 
@@ -12,23 +13,38 @@ import { kickerNumber } from '../../data/slides';
 
   <DataModel />
 
-  <div class="split cols">
-    <pre class="code">SELECT …
-FROM "PerfilProveedor"
+  <div class="datos-bottom cols">
+    <pre class="code"><code>SELECT …
+FROM "Profesional"
 WHERE activo = true
   AND disponible = true
   AND <b>ST_DWithin</b>(ubicacion, punto, "radioAccionKm" * 1000)
-ORDER BY <b>ST_Distance</b>(ubicacion, punto), rating</pre>
+ORDER BY <b>ST_Distance</b>(ubicacion, punto), rating</code></pre>
 
-    <div class="stack stack--tight">
-      <p class="note">
-        <strong>El radio es del profesional</strong>: decide hasta dónde viaja y la
-        base respeta ese límite.
-      </p>
-      <p class="note note--ink">
-        <strong>PostGIS tiene que existir antes de la primera migración</strong>:
-        es la lección del primer entorno nuevo.
-      </p>
-    </div>
+    <ComplexityFigure />
   </div>
 </Slide>
+
+<style>
+  .datos-bottom {
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+    align-items: stretch;
+  }
+
+  .datos-bottom .code {
+    display: flex;
+    align-items: center;
+    font-size: 0.63rem;
+    line-height: 1.55;
+  }
+
+  .datos-bottom .code code {
+    font-family: inherit;
+  }
+
+  @media (max-width: 900px) {
+    .datos-bottom {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

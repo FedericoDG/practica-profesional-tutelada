@@ -1,0 +1,99 @@
+---
+import { project } from '../data/slides';
+
+export interface FichaRow {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  rows: FichaRow[];
+  title?: string;
+  code?: string;
+}
+
+const {
+  rows,
+  title = 'Ficha del proyecto',
+  code = `${project.name} · v${project.version}`,
+} = Astro.props;
+---
+
+<section class="pf" aria-label={title}>
+  <header class="pf__head">
+    <span>{title}</span>
+    <span class="pf__code">{code}</span>
+  </header>
+  <dl class="pf__list">
+    {
+      rows.map((row) => (
+        <div class="pf__row">
+          <dt>{row.label}</dt>
+          <dd>{row.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<style>
+  .pf {
+    border: 1px solid var(--rule);
+    background: var(--paper-sheet);
+  }
+
+  .pf__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.34rem 0.65rem;
+    background: var(--ink);
+    color: var(--paper-sheet);
+    font-family: var(--mono);
+    font-size: var(--fs-mono);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .pf__code {
+    color: var(--paper-sunk);
+    opacity: 0.82;
+    font-weight: 500;
+  }
+
+  .pf__list {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    font-size: var(--fs-small);
+  }
+
+  .pf__row {
+    display: grid;
+    grid-template-columns: 6.4rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.25rem 0.65rem;
+    border-bottom: 1px solid var(--rule-faint);
+    align-items: baseline;
+  }
+
+  .pf__row:last-child {
+    border-bottom: 0;
+  }
+
+  .pf__row dt {
+    font-family: var(--mono);
+    font-size: var(--fs-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .pf__row dd {
+    margin: 0;
+    color: var(--ink);
+    line-height: 1.32;
+  }
+</style>
