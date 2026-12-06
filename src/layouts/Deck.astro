@@ -32,19 +32,45 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </div>
     </main>
 
-    <nav class="sidenav" aria-label="Ir a una diapositiva">
-      {
-        slides.map((slide, i) => (
-          <a
-            href={`#/${i + 1}`}
-            data-goto={i + 1}
-            aria-current={i === 0 ? 'true' : 'false'}
-            aria-label={`Diapositiva ${i + 1}: ${slide.title}`}
-            title={`${pad(i + 1)} · ${slide.title}`}
-          />
-        ))
-      }
-    </nav>
+    <div class="drawer-backdrop" data-drawer-backdrop aria-hidden="true"></div>
+    <aside
+      id="slide-drawer"
+      class="drawer"
+      data-drawer
+      aria-label="Índice de diapositivas"
+      aria-hidden="true"
+      inert
+    >
+      <header class="drawer__head">
+        <div class="drawer__title-group">
+          <span class="drawer__kicker">Índice de láminas</span>
+          <span class="drawer__meta">{pad(totalSlides)} · MOFI</span>
+        </div>
+        <button type="button" class="drawer__close" data-drawer-close aria-label="Cerrar índice">
+          ×
+        </button>
+      </header>
+      <nav class="drawer__list">
+        {
+          slides.map((slide, i) => (
+            <a
+              href={`#/${i + 1}`}
+              class="drawer__item"
+              data-goto={i + 1}
+              data-kind={slide.kind}
+              aria-current={i === 0 ? 'true' : 'false'}
+            >
+              <span class="drawer__num">{pad(i + 1)}</span>
+              <span class="drawer__name">{slide.title}</span>
+              <span class={`drawer__swatch drawer__swatch--${slide.kind}`} aria-hidden="true"></span>
+            </a>
+          ))
+        }
+      </nav>
+      <footer class="drawer__foot">
+        <span>Tecla <kbd>I</kbd> para abrir · <kbd>Esc</kbd> cerrar</span>
+      </footer>
+    </aside>
 
     <div class="chrome" role="group" aria-label="Navegación de diapositivas">
       <button type="button" data-prev aria-label="Diapositiva anterior">←</button>
@@ -54,24 +80,148 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <button type="button" data-next aria-label="Diapositiva siguiente">→</button>
     </div>
 
+    <button
+      type="button"
+      class="index-fab"
+      data-index-toggle
+      aria-expanded="false"
+      aria-controls="slide-drawer"
+      aria-label="Abrir índice de diapositivas (tecla I)"
+      title="Índice de láminas (I)"
+    >
+      <span class="index-fab__dot" aria-hidden="true"></span>
+      <span>Índice</span>
+    </button>
+
     <script>
-      const deck = document.querySelector('[data-deck]');
-      const slidesEls = Array.from(document.querySelectorAll('[data-slide]'));
-      const counter = document.querySelector('[data-counter]');
-      const bar = document.querySelector('[data-bar]');
-      const dots = Array.from(document.querySelectorAll('[data-goto]'));
+      import gsap from 'gsap';
+      import { createDeckMotion } from '../scripts/deck-motion';
+
+      const deck = document.querySelector<HTMLElement>('[data-deck]');
+      const slidesEls = Array.from(document.querySelectorAll<HTMLElement>('[data-slide]'));
+      const counter = document.querySelector<HTMLElement>('[data-counter]');
+      const bar = document.querySelector<HTMLElement>('[data-bar]');
+      const dots = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-goto]'));
+      const indexToggle = document.querySelector<HTMLButtonElement>('[data-index-toggle]');
+      const drawer = document.querySelector<HTMLElement>('[data-drawer]');
+      const drawerBackdrop = document.querySelector<HTMLElement>('[data-drawer-backdrop]');
+      const drawerClose = document.querySelector<HTMLButtonElement>('[data-drawer-close]');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const motion = createDeckMotion(slidesEls, bar, reduceMotion);
 
       let current = 0;
+      let drawerOpen = false;
+      let drawerTl: gsap.core.Timeline | null = null;
 
-      const pad = (n) => String(n).padStart(2, '0');
+      const pad = (n: number) => String(n).padStart(2, '0');
 
-      function paint() {
+      function openDrawer() {
+        if (!drawer || !drawerBackdrop || drawerOpen) return;
+        drawerOpen = true;
+        if (drawerTl) {
+          drawerTl.kill();
+          drawerTl = null;
+        }
+
+        indexToggle?.setAttribute('aria-expanded', 'true');
+        drawer.removeAttribute('inert');
+        drawer.setAttribute('aria-hidden', 'false');
+        drawer.classList.add('is-open');
+        drawerBackdrop.classList.add('is-open');
+
+        const activeItem = drawer.querySelector<HTMLElement>('.drawer__item[aria-current="true"]');
+        activeItem?.scrollIntoView({ block: 'nearest' });
+
+        if (reduceMotion.matches) {
+          gsap.set(drawerBackdrop, { autoAlpha: 1 });
+          gsap.set(drawer, { autoAlpha: 1, xPercent: 0 });
+          gsap.set(dots, { clearProps: 'transform,opacity' });
+          return;
+        }
+
+        gsap.killTweensOf([drawerBackdrop, drawer, ...dots]);
+        const tl = gsap.timeline({
+          onComplete: () => {
+            if (drawerTl === tl) drawerTl = null;
+          },
+        });
+        drawerTl = tl;
+        tl.fromTo(
+          drawerBackdrop,
+          { autoAlpha: 0 },
+          { autoAlpha: 1, duration: 0.28, ease: 'power2.out' },
+          0,
+        );
+        tl.fromTo(
+          drawer,
+          { xPercent: 100, autoAlpha: 1 },
+          { xPercent: 0, duration: 0.42, ease: 'expo.out' },
+          0,
+        );
+        tl.fromTo(
+          dots,
+          { x: 16, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 0.28,
+            stagger: { amount: 0.16 },
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          },
+          0.1,
+        );
+      }
+
+      function closeDrawer() {
+        if (!drawer || !drawerBackdrop || !drawerOpen) return;
+        drawerOpen = false;
+        if (drawerTl) {
+          drawerTl.kill();
+          drawerTl = null;
+        }
+
+        indexToggle?.setAttribute('aria-expanded', 'false');
+
+        const finishClose = () => {
+          drawer.classList.remove('is-open');
+          drawerBackdrop.classList.remove('is-open');
+          drawer.setAttribute('aria-hidden', 'true');
+          drawer.setAttribute('inert', '');
+          gsap.set(dots, { clearProps: 'transform,opacity' });
+        };
+
+        if (reduceMotion.matches) {
+          gsap.set(drawer, { autoAlpha: 0, xPercent: 100 });
+          gsap.set(drawerBackdrop, { autoAlpha: 0 });
+          finishClose();
+          return;
+        }
+
+        gsap.killTweensOf([drawerBackdrop, drawer, ...dots]);
+        const tl = gsap.timeline({
+          onComplete: () => {
+            finishClose();
+            if (drawerTl === tl) drawerTl = null;
+          },
+        });
+        drawerTl = tl;
+        tl.to(drawer, { xPercent: 100, duration: 0.3, ease: 'power3.in' }, 0);
+        tl.to(drawerBackdrop, { autoAlpha: 0, duration: 0.24, ease: 'power2.in' }, 0.04);
+      }
+
+      function toggleDrawer() {
+        if (drawerOpen) closeDrawer();
+        else openDrawer();
+      }
+
+      indexToggle?.addEventListener('click', toggleDrawer);
+      drawerClose?.addEventListener('click', closeDrawer);
+      drawerBackdrop?.addEventListener('click', closeDrawer);
+
+      function syncUi() {
         if (counter) {
           counter.textContent = `DIAPOSITIVA ${pad(current + 1)} / ${pad(slidesEls.length)}`;
-        }
-        if (bar) {
-          bar.style.transform = `scaleX(${(current + 1) / slidesEls.length})`;
         }
         dots.forEach((dot, i) => {
           dot.setAttribute('aria-current', i === current ? 'true' : 'false');
@@ -85,14 +235,19 @@ const pad = (n: number) => String(n).padStart(2, '0');
         });
       }
 
-      function go(index, options) {
+      function go(
+        index: number,
+        options?: { force?: boolean; hash?: boolean; instant?: boolean; from?: number | null },
+      ) {
         const next = Math.max(0, Math.min(slidesEls.length - 1, index));
-        if (next === current && options && options.force !== true) return;
+        if (next === current && options?.force !== true) return;
+        const prev = options && 'from' in options ? (options.from ?? null) : current;
         current = next;
         if (!options || options.hash !== false) {
           history.replaceState(null, '', `#/${next + 1}`);
         }
-        paint();
+        syncUi();
+        motion.transition(prev, next, { instant: options?.instant });
       }
 
       document.querySelector('[data-next]')?.addEventListener('click', () => go(current + 1));
@@ -101,7 +256,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
       dots.forEach((dot) => {
         dot.addEventListener('click', (event) => {
           event.preventDefault();
-          go(Number(dot.dataset.goto) - 1);
+          const target = Number(dot.dataset.goto) - 1;
+          closeDrawer();
+          go(target);
         });
       });
 
@@ -112,6 +269,17 @@ const pad = (n: number) => String(n).padStart(2, '0');
           el instanceof HTMLElement &&
           (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
         ) {
+          return;
+        }
+
+        if (event.key === 'Escape' && drawerOpen) {
+          event.preventDefault();
+          closeDrawer();
+          return;
+        }
+        if (event.key === 'i' || event.key === 'I') {
+          event.preventDefault();
+          toggleDrawer();
           return;
         }
 
@@ -148,20 +316,22 @@ const pad = (n: number) => String(n).padStart(2, '0');
       window.addEventListener(
         'wheel',
         (event) => {
+          if (drawerOpen) return;
           if (event.ctrlKey || event.metaKey) return; // zoom del navegador
           const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
           if (Math.abs(delta) < 8) return;
           event.preventDefault();
           const now = Date.now();
           if (now < wheelLock) return;
-          wheelLock = now + 420;
+          wheelLock = now + 500;
           go(current + (delta > 0 ? 1 : -1));
         },
         { passive: false },
       );
 
-      // Tactil: deslizar para pasar. Solo cuando la lamina no tiene scroll propio.
-      let touchStartY = null;
+      // Tactil: deslizar horizontal o vertical para pasar.
+      let touchStartX: number | null = null;
+      let touchStartY: number | null = null;
       const slideScrollsByItself = () => {
         const el = slidesEls[current];
         return el ? el.scrollHeight - el.clientHeight > 8 : false;
@@ -170,6 +340,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       window.addEventListener(
         'touchstart',
         (event) => {
+          touchStartX = event.touches[0]?.clientX ?? null;
           touchStartY = event.touches[0]?.clientY ?? null;
         },
         { passive: true },
@@ -178,38 +349,41 @@ const pad = (n: number) => String(n).padStart(2, '0');
       window.addEventListener(
         'touchend',
         (event) => {
-          if (touchStartY === null) return;
-          const delta = touchStartY - (event.changedTouches[0]?.clientY ?? touchStartY);
+          if (drawerOpen) {
+            touchStartX = null;
+            touchStartY = null;
+            return;
+          }
+          if (touchStartX === null || touchStartY === null) return;
+          const endX = event.changedTouches[0]?.clientX ?? touchStartX;
+          const endY = event.changedTouches[0]?.clientY ?? touchStartY;
+          const deltaX = touchStartX - endX;
+          const deltaY = touchStartY - endY;
+          touchStartX = null;
           touchStartY = null;
+
+          if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 45) {
+            go(current + (deltaX > 0 ? 1 : -1));
+            return;
+          }
           if (slideScrollsByItself()) return;
-          if (Math.abs(delta) > 50) go(current + (delta > 0 ? 1 : -1));
+          if (Math.abs(deltaY) > 50) go(current + (deltaY > 0 ? 1 : -1));
         },
         { passive: true },
       );
 
       // Enlace profundo: #/N entra directo, sin animación desde la portada.
       const fromHash = Number(window.location.hash.replace('#/', ''));
-      current = 0;
-      paint();
       if (Number.isInteger(fromHash) && fromHash >= 1) {
-        const track = document.querySelector('.deck__track');
-        if (track) track.style.transition = 'none';
-        go(fromHash - 1, { hash: false, force: true });
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            if (track) track.style.transition = '';
-          });
-        });
+        go(fromHash - 1, { hash: false, force: true, instant: true, from: null });
+      } else {
+        go(0, { hash: false, force: true, from: null });
       }
 
       window.addEventListener('hashchange', () => {
         const to = Number(window.location.hash.replace('#/', ''));
         if (Number.isInteger(to) && to >= 1) go(to - 1, { hash: false });
       });
-
-      // Reducir movimiento: sin transición de láminas.
-      const trackEl = document.querySelector('.deck__track');
-      if (reduceMotion.matches && trackEl) trackEl.style.transition = 'none';
 
       // Ajuste de escala medido: la formula vw/vh acierta en las proporciones
       // típicas, pero en ventanas intermedias el texto envuelve de más y la
@@ -252,7 +426,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
       requestAnimationFrame(ajustarEscala);
 
       // Gancho mínimo para las herramientas de verificación (capturas y medición).
-      window.__deck = { go: (n) => go(n, { hash: false, force: true }), fit: ajustarEscala };
+      (window as Window & { __deck?: { go: (n: number) => void; fit: () => void } }).__deck = {
+        go: (n: number) => go(n, { hash: false, force: true, instant: true }),
+        fit: ajustarEscala,
+      };
     </script>
   </body>
 </html>
