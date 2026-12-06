@@ -6,11 +6,11 @@ import { kickerNumber } from '../../data/slides';
 <Slide id="capas" matter="Capas de la API">
   <div class="stack">
     <p class="kicker">Decisión técnica · {kickerNumber('capas')}</p>
-    <h2 class="pull">Un request, una sola puerta de entrada.</h2>
+    <h2 class="pull">Arquitectura interna del backend: de la ruta al servicio en cinco pasos.</h2>
     <p class="lede">
-      El recorrido siempre es el mismo y en ese orden: la ruta declara el
-      endpoint, las guardas y la validación corren antes del controller, y el
-      service no sabe que existe HTTP.
+      Estandarizamos el flujo de toda la API en cinco capas fijas, lo que
+      mantiene los endpoints legibles y permite probar la lógica de negocio sin
+      levantar un servidor HTTP.
     </p>
   </div>
 

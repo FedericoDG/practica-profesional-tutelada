@@ -6,11 +6,10 @@ import { kickerNumber } from '../../data/slides';
 <Slide id="infra" matter="Infraestructura y entrega">
   <div class="stack">
     <p class="kicker">Decisión técnica · {kickerNumber('infra')}</p>
-    <h2 class="pull">La infraestructura manda más de lo que parece.</h2>
+    <h2 class="pull">Infraestructura real: cómo adaptamos el despliegue a un servidor chico.</h2>
     <p class="lede">
-      Un solo servidor de 1,9 GB de memoria y una base administrada. Ese
-      presupuesto decidió la arquitectura del despliegue: contenedores chicos,
-      construcciones en serie y ceremonias mínimas.
+      Adaptamos la arquitectura de entrega al presupuesto real del cliente: un VPS
+      pequeño con Docker Compose, Nginx para TLS y la base delegada en Neon.
     </p>
   </div>
 

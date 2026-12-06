@@ -6,10 +6,11 @@ import { kickerNumber } from '../../data/slides';
 <Slide id="servicios" matter="Los servicios que no escribimos">
   <div class="stack">
     <p class="kicker">Decisión técnica · {kickerNumber('servicios')} · integraciones</p>
-    <h2 class="pull">Cinco servicios, ninguno nuestro.</h2>
+    <h2 class="pull">Integraciones de terceros: mapas, moderación, correos, SMS y media.</h2>
     <p class="lede">
-      Regla: alquilar lo commodity, escribir lo que es el negocio. Cada servicio
-      entra por una sola puerta y con un interruptor para apagarlo.
+      Delegamos en servicios especializados todo lo que no es el núcleo del
+      negocio, encapsulando cada integración en su propio módulo con límites
+      gratuitos claros y degradación controlada.
     </p>
   </div>
 

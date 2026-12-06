@@ -7,11 +7,11 @@ import { kickerNumber } from '../../data/slides';
 <Slide id="visita" matter="La visita con código">
   <div class="stack">
     <p class="kicker">Idea del equipo · {kickerNumber('visita')}</p>
-    <h2 class="pull">La prueba de que el oficio ocurrió es un código.</h2>
+    <h2 class="pull">Un código presencial para evitar visitas fantasma.</h2>
     <p class="lede">
-      El no-show es el problema más caro del oficio: alguien pierde medio día y
-      no hay forma de probar quién faltó. La visita tiene estados y una sola
-      persona puede moverla a la vez.
+      El incumplimiento en las visitas es uno de los mayores problemas del
+      oficio. Por eso cada visita tiene estados explícitos, responsables
+      definidos y validación presencial.
     </p>
   </div>
 
@@ -32,14 +32,6 @@ import { kickerNumber } from '../../data/slides';
         <h3 class="card__title">Geocercas por GPS</h3>
         <p class="card__text">
           El GPS miente bajo techo y castiga a quien vive con mala señal.
-        </p>
-      </div>
-
-      <div class="card card--sunk">
-        <p class="card__kicker">Cómo se mueve</p>
-        <p class="card__text">
-          Cada transición es un <span class="mono-code">updateMany</span> que exige
-          el estado anterior: si dos tocan a la vez, la segunda recibe 409.
         </p>
       </div>
     </div>

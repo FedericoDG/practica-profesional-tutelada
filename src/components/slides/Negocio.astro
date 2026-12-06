@@ -6,11 +6,11 @@ import { kickerNumber } from '../../data/slides';
 <Slide id="negocio" matter="Suscripción base + extras">
   <div class="stack">
     <p class="kicker">Idea del equipo · {kickerNumber('negocio')}</p>
-    <h2 class="pull">El profesional paga por estar visible, no por cada cliente.</h2>
+    <h2 class="pull">Modelo de negocio: suscripción mensual con categorías adicionales.</h2>
     <p class="lede">
-      Un precio por contacto castiga al que trabaja y premia al que paga por
-      aparecer. Elegimos suscripción mensual: un plan base con dos categorías
-      incluidas y un extra por cada categoría adicional.
+      El profesional paga una suscripción fija por estar visible —no una
+      comisión por cliente—: un plan base con categorías incluidas y un extra
+      escalable por rubro adicional, todo configurable desde el panel.
     </p>
   </div>
 
@@ -27,27 +27,27 @@ import { kickerNumber } from '../../data/slides';
           <tbody>
             <tr>
               <td>Plan base</td>
-              <td>Monto mensual con <strong>2 categorías incluidas</strong>. Valores de ejemplo del entorno: 5.000 ARS base.</td>
+              <td>Monto mensual con un cupo base de categorías incluidas (precio y cantidad configurables en el panel).</td>
             </tr>
             <tr>
               <td>Categoría extra</td>
-              <td>1.500 ARS por categoría adicional, hasta el techo configurado.</td>
+              <td>Adicional por cada categoría extra, hasta el tope configurado por el administrador.</td>
             </tr>
             <tr>
               <td>Total</td>
-              <td><span class="mono-cell">monto = montoBase + extras × montoExtra</span>, recalculado en el servidor.</td>
+              <td><span class="mono-cell">monto = montoBase + cantidad de extras × montoExtra</span>, recalculado en el servidor.</td>
             </tr>
             <tr>
-              <td>Prueba</td>
-              <td>30 días gestionados localmente; al vencer, la visibilidad se apaga sola.</td>
+              <td>Período de prueba</td>
+              <td>Días de prueba gestionados localmente (duración configurable en el panel); al vencer, la visibilidad se apaga sola.</td>
             </tr>
             <tr>
               <td>Cambio de categorías</td>
               <td>Sumar categorías exige re-suscribirse: la autorización vieja no cubre el nuevo monto.</td>
             </tr>
             <tr>
-              <td>Precio</td>
-              <td>Vive en la base, no en el código. Cambiar de plan no es un deploy.</td>
+              <td>Configuración</td>
+              <td>Cupo incluido, precio base, precio de extras y días de prueba viven en la base y se ajustan desde el panel, sin deploy.</td>
             </tr>
           </tbody>
         </table>
@@ -68,9 +68,10 @@ import { kickerNumber } from '../../data/slides';
 
       <div class="card">
         <p class="card__kicker">Lo que medimos</p>
-        <h3 class="card__title">KPIs como contrato</h3>
+        <h3 class="card__title">Indicadores clave como contrato</h3>
         <p class="card__text">
-          MRR, ARPU y proyección salen de contadores, no de contar filas a mano.
+          Ingreso mensual recurrente, ingreso promedio por profesional y
+          proyección salen de contadores, no de contar filas a mano.
         </p>
         <p class="card__meta">Se miden y se explican</p>
       </div>

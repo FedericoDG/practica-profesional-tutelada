@@ -6,10 +6,11 @@ import { kickerNumber } from '../../data/slides';
 <Slide id="ci" matter="CI y despliegue automático">
   <div class="stack">
     <p class="kicker">Decisión técnica · {kickerNumber('ci')} · entrega</p>
-    <h2 class="pull">Del push al servidor, sin tocar el servidor.</h2>
+    <h2 class="pull">Automatización del despliegue: GitHub Actions y SSH sin intervención manual.</h2>
     <p class="lede">
-      Integración continua: cada cambio que entra a la rama principal se construye
-      solo, en una máquina limpia. Si no compila, se ve ahí y no en producción.
+      La integración continua (CI) automatiza la construcción y validación de
+      cada cambio que entra a <span class="mono-code">main</span>: si algo falla, el pipeline se
+      detiene antes de afectar producción.
     </p>
   </div>
 

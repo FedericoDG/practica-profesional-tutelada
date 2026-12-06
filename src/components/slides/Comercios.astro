@@ -6,11 +6,11 @@ import { kickerNumber } from '../../data/slides';
 <Slide id="comercios" matter="Comercios en el mapa">
   <div class="stack">
     <p class="kicker">Idea del equipo · {kickerNumber('comercios')} · comercios</p>
-    <h2 class="pull">El mapa también vende publicidad local.</h2>
+    <h2 class="pull">Segunda fuente de ingresos: comercios locales en el mapa.</h2>
     <p class="lede">
-      Un comercio no compite con el profesional: lo abastece. Se carga a mano
-      desde el panel, aparece sólo si está pago y se cobra mes a mes, sin
-      pasarela de por medio.
+      Ferreterías, casas de sanitarios y negocios de barrio complementan el
+      ecosistema del oficio: se cargan desde el panel administrativo, se muestran
+      en un radio de 10 km y se cobran por abono manual.
     </p>
   </div>
 
@@ -19,7 +19,7 @@ import { kickerNumber } from '../../data/slides';
       <p class="card__kicker">Qué ves en el mapa</p>
       <ul class="list">
         <li>Sólo si está activo y pago: <span class="mono-code">pagadoHasta ≥ ahora</span>.</li>
-        <li>Radio de 10 km con <span class="mono-code">ST_DWithin</span>, ordenado por distancia.</li>
+        <li>Radio de 10 km por cercanía real, ordenado por distancia.</li>
         <li>Filtro por rubro: peluquería, ferretería, sanitarios.</li>
       </ul>
       <p class="card__meta">Si vence, desaparece: no queda archivado en el mapa</p>

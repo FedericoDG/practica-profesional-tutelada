@@ -7,10 +7,11 @@ import { kickerNumber } from '../../data/slides';
 <Slide id="cobro" matter="Cobrar fuera de la app">
   <div class="stack">
     <p class="kicker">Idea del equipo · {kickerNumber('cobro')}</p>
-    <h2 class="pull">El botón de pago más importante es el que no está.</h2>
+    <h2 class="pull">La solución: cobro externo en web y estado sincronizado en la app.</h2>
     <p class="lede">
-      Si la app no puede vender, la venta ocurre afuera: un sitio propio, un mail
-      que avisa y una app que sólo informa el estado.
+      Como no se puede cobrar dentro de la app, separamos responsabilidades: el
+      sitio web procesa la suscripción con MercadoPago y la app únicamente
+      muestra si el perfil está activo.
     </p>
   </div>
 
@@ -19,10 +20,11 @@ import { kickerNumber } from '../../data/slides';
 
     <div class="stack">
       <div class="card">
-        <p class="card__kicker">La vuelta a la app</p>
-        <h3 class="card__title">Deep link, no webview eterna</h3>
+        <p class="card__kicker">Separación de canales</p>
+        <h3 class="card__title">Cero checkout en la app</h3>
         <p class="card__text">
-          El retorno reenvía a la app por esquema propio y App Links.
+          La aplicación no muestra precios, botones ni enlaces de pago: el
+          acceso a la web llega por correo y la app solo refleja el estado.
         </p>
       </div>
 
@@ -37,9 +39,10 @@ import { kickerNumber } from '../../data/slides';
 
       <div class="card">
         <p class="card__kicker">Lo que ganamos</p>
-        <h3 class="card__title">Nada de comisión de tienda</h3>
+        <h3 class="card__title">Comisión mucho menor</h3>
         <p class="card__text">
-          El 100 % llega al cliente y la app pasa revisión sin botón de pago.
+          Se evita el 15–30 % de Apple y Google. Solo se paga la comisión de
+          Mercado Pago (3,5 % aproximadamente).
         </p>
       </div>
     </div>
