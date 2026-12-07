@@ -31,6 +31,12 @@ export function initPresenterTools({
 
   // ---------------- Laser pointer (L) ----------------
   let laserOn = false;
+  // Ultima posicion conocida del puntero. El laser arranca en (0, 0) por CSS,
+  // asi que sin esto aparece en la esquina y salta hasta el mouse al encender.
+  let pointerX = 0;
+  let pointerY = 0;
+  let pointerKnown = false;
+  let laserPlaced = false;
   const moveX = laserEl
     ? gsap.quickTo(laserEl, 'x', { duration: 0.08, ease: 'power3.out' })
     : null;
@@ -38,18 +44,43 @@ export function initPresenterTools({
     ? gsap.quickTo(laserEl, 'y', { duration: 0.08, ease: 'power3.out' })
     : null;
 
+  /** Ubica el laser de una vez, sin animar: aparece ya debajo del puntero. */
+  function placeLaser() {
+    if (!laserEl) return;
+    gsap.set(laserEl, { x: pointerX, y: pointerY });
+    laserPlaced = true;
+  }
+
   function setLaser(on: boolean) {
     laserOn = on;
-    laserEl?.classList.toggle('is-active', on);
     document.body.classList.toggle('has-laser', on);
+    if (!laserEl) return;
+    if (!on) {
+      laserEl.classList.remove('is-active');
+      laserPlaced = false;
+      return;
+    }
+    // Primera vez sin pointermove (solo teclado): el primer movimiento lo ubica.
+    if (pointerKnown) {
+      placeLaser();
+      laserEl.classList.add('is-active');
+    }
   }
 
   window.addEventListener(
     'pointermove',
     (event) => {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      pointerKnown = true;
       if (!laserOn || !moveX || !moveY) return;
-      moveX(event.clientX);
-      moveY(event.clientY);
+      if (!laserPlaced) {
+        placeLaser();
+        laserEl?.classList.add('is-active');
+        return;
+      }
+      moveX(pointerX);
+      moveY(pointerY);
     },
     { passive: true },
   );
