@@ -10,7 +10,7 @@ export interface DeckMotion {
 
 const INTRO_SELECTOR = '.kicker, .pull, .cover__word, .cover__claim, .lede';
 const BLOCKS_SELECTOR =
-  '.card, .stat, .step, .figure, .tablewrap, .code, .pf, .decisions__item, .cierre-foot, .note, .legend, .list > li, .chips';
+  '.card, .stat, .step, .figure, .tablewrap, .code, .pf, .decisions__item, .cierre-foot, .note, .legend, .list > li, .chips, .hero-spec, .hero-thesis';
 
 /** Collects non-overlapping animatable elements inside a slide. */
 function collectAnimatedParts(slideEl: HTMLElement) {

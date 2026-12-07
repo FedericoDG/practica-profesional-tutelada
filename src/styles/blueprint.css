@@ -10,7 +10,9 @@
   /* Papel y tinta */
   --paper: #f4f2ea;
   --paper-sheet: #fbfaf4;
+  --paper-card: #fdfcf8;
   --paper-sunk: #ece9dd;
+  --paper-plate: #e7edf2;
   --ink: #0e2135;
   --ink-mid: #33506f;
   --ink-soft: #5b7793;
@@ -482,14 +484,42 @@ strong {
 /* ---------------- Tarjetas / fichas ---------------- */
 
 .card {
+  --card-bg: var(--paper-card);
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
-  padding: 0.62rem 0.72rem;
-  border: 1px solid var(--rule-soft);
-  background: var(--paper-sheet);
+  padding: 0.6rem 0.72rem;
+  border: 1px solid rgba(28, 71, 110, 0.36);
+  border-top: 2px solid var(--rule);
+  background: var(--card-bg);
+  box-shadow:
+    inset 0 0 0 3px var(--card-bg),
+    inset 0 0 0 4px rgba(28, 71, 110, 0.08),
+    3px 3px 0 rgba(28, 71, 110, 0.09);
   min-width: 0;
+}
+
+/* Escuadra de registro en esquina inferior derecha (no interfiere con .card--hatch::after). */
+.card::before {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid rgba(28, 71, 110, 0.42);
+  border-bottom: 1px solid rgba(28, 71, 110, 0.42);
+  pointer-events: none;
+}
+
+.card--hatch {
+  border-top-color: var(--mark-line);
+}
+
+.card--hatch::before {
+  border-right-color: rgba(194, 85, 42, 0.48);
+  border-bottom-color: rgba(194, 85, 42, 0.48);
 }
 
 .card--hatch::after {
@@ -499,22 +529,34 @@ strong {
   right: 0;
   width: 22px;
   height: 22px;
-  border-left: 1px solid var(--rule-soft);
-  border-bottom: 1px solid var(--rule-soft);
+  border-left: 1px solid rgba(194, 85, 42, 0.35);
+  border-bottom: 1px solid rgba(194, 85, 42, 0.35);
   background: repeating-linear-gradient(
     135deg,
-    var(--rule-soft) 0 1px,
+    rgba(194, 85, 42, 0.32) 0 1px,
     transparent 1px 5px
   );
+  pointer-events: none;
 }
 
+.card--hatch .card__kicker {
+  padding-right: 1.4rem;
+}
+
+/* Variante secundaria: misma ficha técnica que .card, con superficie azul-pizarra. */
 .card--sunk {
-  background: var(--paper-sunk);
+  --card-bg: var(--paper-plate);
+}
+
+.card--sunk .card__meta {
+  border-top-color: rgba(28, 71, 110, 0.2);
+  color: var(--ink-mid);
 }
 
 .card__kicker {
   font-family: var(--mono);
   font-size: var(--fs-mono);
+  font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--mark);
@@ -525,6 +567,7 @@ strong {
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
 .card__text {
@@ -535,6 +578,8 @@ strong {
 
 .card__meta {
   margin-top: auto;
+  padding-top: 0.3rem;
+  border-top: 1px dashed var(--rule-faint);
   font-family: var(--mono);
   font-size: var(--fs-mono);
   letter-spacing: 0.1em;
@@ -591,11 +636,19 @@ strong {
   line-height: 1.4;
 }
 
-/* ---------------- Tabla de especificaciones ---------------- */
+/* ---------------- Tabla de especificaciones ----------------
+   Cuadro de plano: banda de rótulo en el encabezado, reglas verticales
+   entre columnas y filas alternadas, como un cuadro de medición.
+   Una sola tabla para todo el mazo: #8 negocio, #9 tiendas, #13 stack y
+   #23 deuda comparten exactamente el mismo estilo; lo único que cambia es
+   el ancho de las columnas. Los modificadores de contenido (.mono-cell,
+   td.is-mark) ya existían y dependen del texto, no de la lámina.
+   ------------------------------------------------------------- */
 
 .tablewrap {
   overflow-x: auto;
   border: 1px solid var(--rule-soft);
+  background: var(--paper-sheet);
 }
 
 .spec {
@@ -604,6 +657,7 @@ strong {
   font-size: var(--fs-small);
   line-height: 1.45;
   min-width: 520px;
+  background: var(--paper-card);
 }
 
 .spec th,
@@ -614,14 +668,30 @@ strong {
   border-bottom: 1px solid var(--rule-faint);
 }
 
+/* Regla vertical entre columnas: la tabla se lee como un cuadro de plano. */
+.spec th + th,
+.spec td + td {
+  border-left: 1px solid var(--rule-faint);
+}
+
 .spec thead th {
   font-family: var(--mono);
   font-size: var(--fs-mono);
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--ink-mid);
+  background: var(--paper-plate);
+  border-top: 2px solid var(--rule);
   border-bottom: 1px solid var(--rule);
+  padding: 0.28rem 0.42rem;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Banda de filas alternadas, apenas visible: retícula de papel, no cebra de tabla web. */
+.spec tbody tr:nth-child(even) {
+  background: rgba(28, 71, 110, 0.03);
 }
 
 .spec tbody td:first-child {
@@ -1291,7 +1361,12 @@ strong {
 
 [data-zoomable] {
   position: relative;
-  cursor: zoom-in;
+  /* Sin lupa al pasar el mouse: el diagrama se amplía al hacer clic, pero el
+     puntero se mantiene en flecha como en el resto de la lámina.
+     `inherit` y no `default`: así el puntero láser (`body.has-laser {
+     cursor: none }`) sigue funcionando sobre los diagramas, porque el `none`
+     baja por herencia en vez de ser pisado por una declaración local. */
+  cursor: inherit;
   transition:
     border-color 0.16s ease,
     box-shadow 0.16s ease;
@@ -2106,5 +2181,9 @@ body.has-laser {
   .step,
   .figure {
     break-inside: avoid;
+  }
+
+  .card {
+    box-shadow: none;
   }
 }
