@@ -16,13 +16,15 @@ import { kickerNumber } from '../../data/slides';
 
   <div class="split cols">
     <div class="stack">
-      <p class="kicker kicker--ink">Cómo se entrega</p>
       <InfraTopology />
-      <ul class="list">
-        <li><strong>Base administrada</strong> (Neon con PostGIS): sin servidor de base propio, sin respaldos manuales.</li>
-        <li><strong>Red interna aislada:</strong> solo Nginx expone los puertos 80 y 443; el backend, el panel y el sitio web viven cerrados dentro de Docker.</li>
-        <li><strong>Deploy por SSH</strong> desde GitHub Actions al hacer push a la rama principal.</li>
-      </ul>
+      <div class="card">
+        <p class="card__kicker">Cómo se entrega</p>
+        <ul class="list">
+          <li><strong>Base administrada</strong> (Neon con PostGIS): sin servidor de base propio, sin respaldos manuales.</li>
+          <li><strong>Red interna aislada:</strong> solo Nginx expone los puertos 80 y 443; el backend, el panel y el sitio web viven cerrados dentro de Docker.</li>
+          <li><strong>Deploy por SSH</strong> desde GitHub Actions al hacer push a la rama principal.</li>
+        </ul>
+      </div>
     </div>
 
     <div class="stack">

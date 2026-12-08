@@ -1,6 +1,7 @@
 ---
 import Slide from '../Slide.astro';
 import ProjectFicha from '../ProjectFicha.astro';
+import { project } from '../../data/slides';
 
 const decisions = [
   {
@@ -24,23 +25,61 @@ const decisions = [
     detail: 'cumple las políticas de las tiendas sin resignar comisión.',
   },
 ];
+
+const deliverables = [
+  { n: '01', label: 'App móvil', detail: 'Flutter · Android & iOS' },
+  { n: '02', label: 'Backend + BD', detail: 'Express 5 · PostgreSQL · PostGIS' },
+  { n: '03', label: 'Web + Panel', detail: 'Astro · Next.js · Mercado Pago' },
+  { n: '04', label: 'Entrega', detail: 'Docker Compose · GitHub Actions' },
+];
 ---
 
 <Slide id="cierre" matter="Cierre">
-  <div class="cover">
-    <div class="stack">
-      <p class="kicker">Cierre · 02</p>
-      <h2 class="pull">
-        El oficio ya existía.<br />
-        Lo que construimos fue <em>la prueba</em>.
-      </h2>
-      <p class="lede">
-        Transformamos una necesidad real en una plataforma completa —app móvil,
-        web, panel y backend en producción— priorizando confianza, simplicidad
-        técnica y viabilidad comercial.
-      </p>
+  <div class="close-grid">
+    <div class="close-main">
+      <!-- Marca de agua geométrica hermana de la portada -->
+      <svg class="close-draft" viewBox="0 0 320 320" aria-hidden="true">
+        <g fill="none" stroke="currentColor">
+          <circle cx="226" cy="96" r="118" stroke-width="0.9" stroke-dasharray="4 5" />
+          <circle cx="226" cy="96" r="76" stroke-width="0.8" />
+          <path d="M88 96 H320 M226 0 V234" stroke-width="0.7" />
+          <path d="M196 96 L216 116 L258 72" stroke-width="1.6" />
+        </g>
+        <g fill="currentColor" font-family="var(--mono)" font-size="8.5" letter-spacing="1.4">
+          <text x="232" y="18">24/24</text>
+          <text x="102" y="92">FIN</text>
+        </g>
+      </svg>
 
-      <div class="stack stack--tight">
+      <div class="close-top">
+        <span class="close-pill">
+          <span class="close-pill__dot" aria-hidden="true"></span>
+          Cierre · 02
+        </span>
+        <span class="close-rule" aria-hidden="true"></span>
+        <span class="close-rev">Lámina 24 · v{project.version}</span>
+      </div>
+
+      <div class="close-headline">
+        <div class="close-cota" aria-hidden="true">
+          <span>Z</span>
+          <i></i>
+          <span>24</span>
+        </div>
+        <div class="close-headline__body">
+          <h2 class="pull close-pull">
+            El oficio ya existía.<br />
+            Lo que construimos fue <em>la prueba</em>.
+          </h2>
+          <p class="lede close-lede">
+            Transformamos una necesidad real en una plataforma completa —app móvil,
+            web, panel y backend— priorizando confianza, simplicidad técnica y
+            viabilidad comercial.
+          </p>
+        </div>
+      </div>
+
+      <div class="close-decisions">
         <p class="kicker">Cinco decisiones clave del proyecto</p>
         <ol class="decisions">
           {
@@ -57,12 +96,32 @@ const decisions = [
       </div>
     </div>
 
-    <div class="stack">
+    <div class="close-side">
       <ProjectFicha />
+
+      <div class="close-box">
+        <p class="close-box__kicker">Sistema entregado</p>
+        <div class="close-delivs">
+          {
+            deliverables.map((item) => (
+              <div class="close-deliverable">
+                <span class="close-deliverable__n">{item.n}</span>
+                <div>
+                  <p class="close-deliverable__t">{item.label}</p>
+                  <p class="close-deliverable__d">{item.detail}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
     </div>
   </div>
 
   <div class="cierre-foot">
+    <div class="cierre-foot__badge">
+      <span>MOFI · v{project.version}</span>
+    </div>
     <p class="cierre-thanks">Gracias. <em>¿Preguntas?</em></p>
     <div class="dim cierre-dim">
       <span class="dim__line"></span>
@@ -73,23 +132,168 @@ const decisions = [
 </Slide>
 
 <style>
+  :global(#cierre .sheet__body) {
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding-top: 0.15rem;
+  }
+
+  .close-grid {
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    gap: 0.95rem;
+    align-items: stretch;
+    min-height: 0;
+  }
+
+  .close-main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.58rem;
+    padding: 0.68rem 0.82rem;
+    border: 1px solid rgba(28, 71, 110, 0.34);
+    border-top: 2px solid var(--rule);
+    background: var(--paper-card);
+    box-shadow:
+      inset 0 0 0 3px var(--paper-card),
+      inset 0 0 0 4px rgba(28, 71, 110, 0.07),
+      3px 3px 0 rgba(28, 71, 110, 0.08);
+    overflow: hidden;
+    min-width: 0;
+  }
+
+  .close-main > :not(.close-draft) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .close-draft {
+    position: absolute;
+    top: -12px;
+    right: -14px;
+    width: 12.5rem;
+    height: 12.5rem;
+    color: var(--rule);
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .close-top {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .close-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.34rem;
+    padding: 0.12rem 0.42rem;
+    border: 1px solid var(--ok);
+    background: color-mix(in srgb, var(--ok) 9%, var(--paper-card));
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ok);
+    white-space: nowrap;
+  }
+
+  .close-pill__dot {
+    width: 6px;
+    height: 6px;
+    background: var(--ok);
+    flex: 0 0 auto;
+  }
+
+  .close-rule {
+    flex: 1 1 auto;
+    height: 1px;
+    background: var(--rule-faint);
+  }
+
+  .close-rev {
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .close-headline {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.58rem;
+    align-items: stretch;
+  }
+
+  .close-cota {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.1rem 0;
+    font-family: var(--mono);
+    font-size: 0.56rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--mark);
+    user-select: none;
+  }
+
+  .close-cota i {
+    display: block;
+    width: 2px;
+    flex: 1 1 auto;
+    margin: 0.16rem 0;
+    background: var(--mark-line);
+  }
+
+  .close-headline__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .close-pull {
+    font-size: 1.95rem;
+  }
+
+  .close-lede {
+    font-size: 0.96rem;
+    line-height: 1.38;
+  }
+
+  .close-decisions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+  }
+
   .decisions {
     list-style: none;
     padding: 0;
     margin: 0;
     display: grid;
-    gap: 0.28rem;
+    gap: 0.25rem;
   }
 
   .decisions__item {
     display: grid;
-    grid-template-columns: 1.75rem minmax(0, 1fr);
-    gap: 0.42rem;
+    grid-template-columns: 1.65rem minmax(0, 1fr);
+    gap: 0.4rem;
     align-items: baseline;
-    padding: 0.3rem 0.56rem;
+    padding: 0.28rem 0.54rem;
     background: var(--paper-sheet);
-    border: 1px solid var(--rule-soft);
-    border-left: 3px solid var(--mark);
+    border: 1px solid rgba(28, 71, 110, 0.24);
+    border-left: 2.5px solid var(--mark-line);
   }
 
   .decisions__num {
@@ -103,7 +307,7 @@ const decisions = [
   .decisions__body {
     margin: 0;
     font-size: var(--fs-small);
-    line-height: 1.32;
+    line-height: 1.3;
     color: var(--ink-mid);
   }
 
@@ -112,24 +316,102 @@ const decisions = [
     font-weight: 600;
   }
 
-  .cover {
-    align-items: start;
+  .close-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+
+  .close-side :global(.pf) {
+    box-shadow: 3px 3px 0 rgba(28, 71, 110, 0.09);
+  }
+
+  .close-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.56rem 0.66rem;
+    border: 1px solid rgba(28, 71, 110, 0.36);
+    border-top: 2px solid var(--rule);
+    background: var(--paper-plate);
+    box-shadow: 3px 3px 0 rgba(28, 71, 110, 0.08);
+  }
+
+  .close-box__kicker {
+    font-family: var(--mono);
+    font-size: var(--fs-mono);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .close-delivs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.38rem;
+  }
+
+  .close-deliverable {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.36rem;
+    padding: 0.34rem 0.44rem;
+    border: 1px solid rgba(28, 71, 110, 0.24);
+    background: var(--paper-card);
+    min-width: 0;
+  }
+
+  .close-deliverable__n {
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: var(--mark);
+    line-height: 1.35;
+  }
+
+  .close-deliverable__t {
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .close-deliverable__d {
+    font-size: 0.7rem;
+    line-height: 1.28;
+    color: var(--ink-mid);
   }
 
   .cierre-foot {
-    margin-top: auto;
     display: flex;
+    align-items: stretch;
+    gap: 1.1rem;
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    box-shadow: 4px 4px 0 rgba(28, 71, 110, 0.09);
+  }
+
+  .cierre-foot__badge {
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    padding: 0.72rem 1rem;
-    background: var(--paper-sheet);
-    border: 1px solid var(--rule-soft);
-    border-left: 4px solid var(--mark);
+    padding: 0.55rem 0.8rem;
+    background: var(--ink);
+    color: var(--paper-sheet);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
   }
 
   .cierre-thanks {
     margin: 0;
+    align-self: center;
+    padding: 0.48rem 0;
     font-family: var(--sans);
     font-size: 1.75rem;
     font-weight: 700;
@@ -146,5 +428,41 @@ const decisions = [
   .cierre-dim {
     flex: 1;
     max-width: 24rem;
+    margin-left: auto;
+    padding-right: 0.9rem;
+  }
+
+  @media (max-width: 1080px) {
+    .close-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 620px) {
+    .close-delivs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cierre-foot {
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .cierre-thanks {
+      padding: 0 0.75rem 0.5rem;
+    }
+
+    .cierre-dim {
+      display: none;
+    }
+  }
+
+  @media print {
+    .close-main,
+    .close-side :global(.pf),
+    .close-box,
+    .cierre-foot {
+      box-shadow: none;
+    }
   }
 </style>

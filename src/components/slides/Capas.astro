@@ -18,8 +18,12 @@ import { kickerNumber } from '../../data/slides';
   <ApiPipeline />
 
   <div class="split cols">
-    <pre class="code"><i>// features/usuario/usuario.routes.ts</i>
-router.patch(
+    <div class="codeblock">
+      <div class="codeblock__head">
+        <span>features/usuario/usuario.routes.ts</span>
+        <span class="codeblock__lang">Express 5</span>
+      </div>
+      <pre class="code">router.patch(
   '/me/perfil',
   <b>authenticate</b>,
   <b>validate</b>(ActualizarPerfilSchema),
@@ -28,13 +32,17 @@ router.patch(
 
 <i>// y en la imagen: authenticate → upload → moderarImagen</i>
 <i>// el orden es el de la cadena, no el del archivo</i></pre>
+    </div>
 
     <div class="stack">
-      <ul class="list">
-        <li><strong>use-cases/</strong> para los flujos largos que cruzan varios servicios.</li>
-        <li><strong>AppError + errorHandler</strong>: un solo formato de error; el móvil traduce el código, no el texto.</li>
-        <li><strong>Prisma singleton</strong> por <span class="mono-code">globalThis</span> para no agotar el pool al recargar.</li>
-      </ul>
+      <div class="card">
+        <p class="card__kicker">Convenciones del backend</p>
+        <ul class="list">
+          <li><strong>use-cases/</strong> para los flujos largos que cruzan varios servicios.</li>
+          <li><strong>AppError + errorHandler</strong>: un solo formato de error; el móvil traduce el código, no el texto.</li>
+          <li><strong>Prisma singleton</strong> por <span class="mono-code">globalThis</span> para no agotar el pool al recargar.</li>
+        </ul>
+      </div>
 
       <p class="note">
         El service es el único que no sabe que existe HTTP: por eso el backend se
@@ -43,3 +51,43 @@ router.patch(
     </div>
   </div>
 </Slide>
+
+<style>
+  .codeblock {
+    border: 1px solid rgba(28, 71, 110, 0.38);
+    box-shadow: 3px 3px 0 rgba(28, 71, 110, 0.08);
+    min-width: 0;
+  }
+
+  .codeblock__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.28rem 0.58rem;
+    background: var(--ink);
+    color: var(--paper-sheet);
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+  }
+
+  .codeblock__lang {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--paper-sunk);
+    opacity: 0.85;
+  }
+
+  .codeblock .code {
+    border: 0;
+    border-left: 3px solid var(--mark-line);
+    box-shadow: none;
+  }
+
+  @media print {
+    .codeblock {
+      box-shadow: none;
+    }
+  }
+</style>

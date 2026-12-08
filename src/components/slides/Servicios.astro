@@ -14,7 +14,7 @@ import { kickerNumber } from '../../data/slides';
     </p>
   </div>
 
-  <div class="cols cols-3">
+  <div class="cols srv-grid">
     <article class="card">
       <p class="card__kicker">Google Maps</p>
       <h3 class="card__title">Dónde está cada uno</h3>
@@ -68,4 +68,50 @@ import { kickerNumber } from '../../data/slides';
       <p class="card__meta">10 GB gratis · sin costo de egreso</p>
     </article>
   </div>
+
+  <p class="note note--ink">
+    <strong>Integración desacoplada:</strong> cada proveedor vive detrás de un
+    módulo propio con límites gratuitos claros y degradación controlada si no
+    responde.
+  </p>
 </Slide>
+
+<style>
+  .srv-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .srv-grid > .card:nth-child(-n + 3) {
+    grid-column: span 2;
+  }
+
+  .srv-grid > .card:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+
+  @media (max-width: 900px) {
+    .srv-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .srv-grid > .card:nth-child(-n + 3),
+    .srv-grid > .card:nth-child(n + 4) {
+      grid-column: span 1;
+    }
+
+    .srv-grid > .card:last-child {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .srv-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .srv-grid > .card:last-child {
+      grid-column: span 1;
+    }
+  }
+</style>

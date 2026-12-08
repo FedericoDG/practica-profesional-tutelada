@@ -18,43 +18,48 @@
     role="img"
     aria-label="Comparación de comisiones por cada $100 cobrados: Apple App Store estándar retiene 30 % ($70 netos); Google Play y Apple PYME o mes 13+ retienen 15 % ($85 netos); Mercado Pago en web MOFI retiene ~5 % (~$95 netos)."
   >
-    <!-- Fondo y grilla de referencia -->
+    <!-- Fondo y grilla de referencia (escala 0% a 100%, 240px = 100%) -->
     <g class="tc-grid">
-      <line x1="220" y1="22" x2="220" y2="146" />
-      <line x1="295" y1="22" x2="295" y2="146" />
-      <line x1="370" y1="22" x2="370" y2="146" />
-      <line x1="445" y1="22" x2="445" y2="146" />
-      <text x="220" y="16" text-anchor="middle">0%</text>
-      <text x="295" y="16" text-anchor="middle">10%</text>
-      <text x="370" y="16" text-anchor="middle">20%</text>
-      <text x="445" y="16" text-anchor="middle">30%</text>
+      <line x1="212" y1="22" x2="212" y2="146" />
+      <line x1="272" y1="22" x2="272" y2="146" />
+      <line x1="332" y1="22" x2="332" y2="146" />
+      <line x1="392" y1="22" x2="392" y2="146" />
+      <line x1="452" y1="22" x2="452" y2="146" />
+      <text x="212" y="16" text-anchor="middle">0%</text>
+      <text x="272" y="16" text-anchor="middle">25%</text>
+      <text x="332" y="16" text-anchor="middle">50%</text>
+      <text x="392" y="16" text-anchor="middle">75%</text>
+      <text x="452" y="16" text-anchor="middle">100%</text>
     </g>
 
-    <!-- Fila 1: Apple App Store estándar (30%) -->
+    <!-- Fila 1: Apple App Store estándar (30% = 72px) -->
     <g class="tc-row">
       <text x="14" y="42" class="tc-lbl">Apple App Store · estándar</text>
       <text x="14" y="56" class="tc-sub">Regla 3.1.1 · 30 % año 1</text>
-      <rect x="220" y="31" width="225" height="24" rx="2" class="tc-track" />
-      <rect x="220" y="31" width="225" height="24" rx="2" class="tc-bar-high" />
-      <text x="456" y="47" class="tc-val tc-val-high">30 % · $70 netos</text>
+      <rect x="212" y="31" width="240" height="24" rx="2" class="tc-track" />
+      <rect x="212" y="31" width="72" height="24" rx="2" class="tc-bar-high" />
+      <text x="368" y="46.5" text-anchor="middle" class="tc-net">70 % neto</text>
+      <text x="462" y="47" class="tc-val tc-val-high">30 % · $70 netos</text>
     </g>
 
-    <!-- Fila 2: Google Play / Apple PYME / mes 13+ (15%) -->
+    <!-- Fila 2: Google Play / Apple PYME / mes 13+ (15% = 36px) -->
     <g class="tc-row">
       <text x="14" y="84" class="tc-lbl">Google Play / Apple PYME</text>
       <text x="14" y="98" class="tc-sub">15 % en suscrip. (hasta USD 1 M)</text>
-      <rect x="220" y="73" width="225" height="24" rx="2" class="tc-track" />
-      <rect x="220" y="73" width="112.5" height="24" rx="2" class="tc-bar-mid" />
-      <text x="456" y="89" class="tc-val tc-val-mid">15 % · $85 netos</text>
+      <rect x="212" y="73" width="240" height="24" rx="2" class="tc-track" />
+      <rect x="212" y="73" width="36" height="24" rx="2" class="tc-bar-mid" />
+      <text x="350" y="88.5" text-anchor="middle" class="tc-net">85 % neto</text>
+      <text x="462" y="89" class="tc-val tc-val-mid">15 % · $85 netos</text>
     </g>
 
-    <!-- Fila 3: Mercado Pago web MOFI (~5%) -->
+    <!-- Fila 3: Mercado Pago web MOFI (~5% = 12px) -->
     <g class="tc-row">
       <text x="14" y="126" class="tc-lbl tc-lbl-ok">Mercado Pago · web MOFI</text>
       <text x="14" y="140" class="tc-sub">PreApproval fuera de la app</text>
-      <rect x="220" y="115" width="225" height="24" rx="2" class="tc-track" />
-      <rect x="220" y="115" width="38" height="24" rx="2" class="tc-bar-ok" />
-      <text x="456" y="131" class="tc-val tc-val-ok">~5 % · ~$95 netos</text>
+      <rect x="212" y="115" width="240" height="24" rx="2" class="tc-track" />
+      <rect x="212" y="115" width="12" height="24" rx="2" class="tc-bar-ok" />
+      <text x="338" y="130.5" text-anchor="middle" class="tc-net tc-net-ok">~95 % neto</text>
+      <text x="462" y="131" class="tc-val tc-val-ok">~5 % · ~$95 netos</text>
     </g>
 
     <!-- Pastilla resumen -->
@@ -66,7 +71,7 @@
     </g>
   </svg>
   <figcaption class="figure__cap">
-    Comisión por canal · de cada $100 cobrados
+    Comisión sobre el 100 % cobrado · de cada $100
   </figcaption>
 </figure>
 
@@ -125,6 +130,19 @@
 
   .tc-bar-ok {
     fill: var(--ok);
+  }
+
+  .tc-net {
+    font-family: var(--mono);
+    font-size: 8.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    fill: var(--ink-soft);
+  }
+
+  .tc-net-ok {
+    fill: var(--ok);
+    font-weight: 600;
   }
 
   .tc-val {

@@ -14,7 +14,7 @@ import { kickerNumber } from '../../data/slides';
     </p>
   </div>
 
-  <div class="cols cols-3">
+  <div class="cols conf-grid">
     <article class="card">
       <p class="card__kicker">Umbral de entrada</p>
       <h3 class="card__title">Tres puertas antes de trabajar</h3>
@@ -52,7 +52,7 @@ import { kickerNumber } from '../../data/slides';
       </p>
     </article>
 
-    <article class="card">
+    <article class="card card--sunk">
       <p class="card__kicker">Salida</p>
       <h3 class="card__title">Baja sin dejar fantasmas</h3>
       <p class="card__text">
@@ -68,3 +68,43 @@ import { kickerNumber } from '../../data/slides';
     reportes quedan en manos de una persona en el panel.
   </p>
 </Slide>
+
+<style>
+  .conf-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .conf-grid > .card:nth-child(-n + 3) {
+    grid-column: span 2;
+  }
+
+  .conf-grid > .card:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+
+  @media (max-width: 900px) {
+    .conf-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .conf-grid > .card:nth-child(-n + 3),
+    .conf-grid > .card:nth-child(n + 4) {
+      grid-column: span 1;
+    }
+
+    .conf-grid > .card:last-child {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .conf-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .conf-grid > .card:last-child {
+      grid-column: span 1;
+    }
+  }
+</style>

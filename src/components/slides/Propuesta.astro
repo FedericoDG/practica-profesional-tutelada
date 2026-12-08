@@ -89,24 +89,33 @@ import Slide from '../Slide.astro';
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1px;
-    border: 1px solid var(--rule-soft);
-    background: var(--rule-faint);
+    border: 1px solid rgba(28, 71, 110, 0.36);
+    border-top: 2px solid var(--rule);
+    background: rgba(28, 71, 110, 0.22);
+    box-shadow: 3px 3px 0 rgba(28, 71, 110, 0.08);
   }
 
   .pieza {
     display: flex;
     align-items: baseline;
     gap: 0.5rem;
-    padding: 0.42rem 0.62rem;
-    background: var(--paper-sheet);
+    padding: 0.44rem 0.64rem;
+    background: var(--paper-card);
   }
 
   .pieza__n {
     font-family: var(--mono);
     font-size: var(--fs-mono);
+    font-weight: 700;
     letter-spacing: 0.14em;
     color: var(--mark);
     flex: 0 0 auto;
+  }
+
+  @media print {
+    .piezas {
+      box-shadow: none;
+    }
   }
 
   .pieza__body {

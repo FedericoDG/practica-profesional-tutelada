@@ -65,11 +65,19 @@ ORDER BY <b>ST_Distance</b>(ubicacion, punto), rating</code></pre>
     margin: 0;
     display: grid;
     gap: 0.28rem;
-    padding: 0.36rem 0.55rem;
-    border: 1px solid var(--rule-soft);
-    background: var(--paper-sheet);
+    padding: 0.38rem 0.58rem;
+    border: 1px solid rgba(28, 71, 110, 0.34);
+    border-left: 3px solid var(--mark-line);
+    background: var(--paper-card);
+    box-shadow: 2px 2px 0 rgba(28, 71, 110, 0.06);
     font-size: 0.72rem;
     line-height: 1.32;
+  }
+
+  @media print {
+    .datos-fns {
+      box-shadow: none;
+    }
   }
 
   .datos-fns > div {
