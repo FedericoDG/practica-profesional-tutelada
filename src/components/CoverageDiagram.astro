@@ -8,6 +8,7 @@
 <figure
   class="figure cv"
   data-zoomable
+  data-diagram="coverage-diagram"
   tabindex="0"
   role="button"
   aria-label="Ampliar diagrama: Cobertura por radio"
@@ -18,29 +19,56 @@
     role="img"
     aria-label="Mapa de cobertura por radio: tres círculos centrados en los profesionales Y, W y Z con distintos radios de acción, y varios clientes. El Cliente X queda dentro del alcance de Y y W, pero fuera del radio del profesional Z."
   >
+    <defs>
+      <clipPath id="cv-clip-y">
+        <rect data-cv="clip-y" x="143" y="112" width="43" height="36" />
+      </clipPath>
+      <clipPath id="cv-clip-w">
+        <rect data-cv="clip-w" x="182" y="144" width="16" height="60" />
+      </clipPath>
+      <clipPath id="cv-clip-z">
+        <rect data-cv="clip-z" x="184" y="140" width="154" height="16" />
+      </clipPath>
+    </defs>
+
     <!-- Zonas de cobertura de profesionales (círculos) -->
-    <circle cx="145" cy="114" r="94" class="cv-zone cv-zone-y" />
-    <circle cx="196" cy="202" r="82" class="cv-zone cv-zone-w" />
-    <circle cx="336" cy="148" r="66" class="cv-zone cv-zone-z" />
+    <circle cx="145" cy="114" r="94" class="cv-zone cv-zone-y" data-cv="zone-y" />
+    <circle cx="145" cy="114" r="94" class="cv-zone-hi cv-zone-hi--y" data-cv="zone-hi-y" />
+    <circle cx="196" cy="202" r="82" class="cv-zone cv-zone-w" data-cv="zone-w" />
+    <circle cx="196" cy="202" r="82" class="cv-zone-hi cv-zone-hi--w" data-cv="zone-hi-w" />
+    <circle cx="336" cy="148" r="66" class="cv-zone cv-zone-z" data-cv="zone-z" />
+    <circle cx="336" cy="148" r="66" class="cv-zone-hi cv-zone-hi--z" data-cv="zone-hi-z" />
 
     <!-- Enlaces desde Cliente X=(184,146) hacia profesionales -->
     <!-- A Y=(145,114): dentro -->
-    <path d="M184 146 L145 114" class="cv-link-ok cv-link-y" />
+    <path d="M184 146 L145 114" class="cv-link-ok cv-link-y" clip-path="url(#cv-clip-y)" />
+    <path d="M184 146 L145 114" class="cv-stream cv-stream--y" data-cv="stream-y" />
     <!-- A W=(196,202): dentro -->
-    <path d="M184 146 L196 202" class="cv-link-ok cv-link-w" />
+    <path d="M184 146 L196 202" class="cv-link-ok cv-link-w" clip-path="url(#cv-clip-w)" />
+    <path d="M184 146 L196 202" class="cv-stream cv-stream--w" data-cv="stream-w" />
+    <!-- Prueba temporal a Z=(336,148): fuera de radio -->
+    <path d="M184 146 L336 148" class="cv-test-z" clip-path="url(#cv-clip-z)" data-cv="test-z" />
+    <path d="M184 146 L336 148" class="cv-stream cv-stream--z" data-cv="stream-z" />
+    <circle cx="270" cy="147" r="3.4" class="cv-z-hit" data-cv="z-hit" />
 
     <!-- Centros de profesionales (punto al centro + rótulo) -->
-    <circle cx="145" cy="114" r="4.5" class="cv-pro cv-pro-y" />
-    <text x="145" y="102" text-anchor="middle" class="cv-pro-lbl cv-lbl-y">Prof. Y (8 km)</text>
+    <g data-cv="pro-y">
+      <circle cx="145" cy="114" r="4.5" class="cv-pro cv-pro-y" />
+      <text x="145" y="102" text-anchor="middle" class="cv-pro-lbl cv-lbl-y">Prof. Y (8 km)</text>
+    </g>
 
-    <circle cx="196" cy="202" r="4.5" class="cv-pro cv-pro-w" />
-    <text x="196" y="220" text-anchor="middle" class="cv-pro-lbl cv-lbl-w">Prof. W (6 km)</text>
+    <g data-cv="pro-w">
+      <circle cx="196" cy="202" r="4.5" class="cv-pro cv-pro-w" />
+      <text x="196" y="220" text-anchor="middle" class="cv-pro-lbl cv-lbl-w">Prof. W (6 km)</text>
+    </g>
 
-    <circle cx="336" cy="148" r="4.5" class="cv-pro cv-pro-z" />
-    <text x="336" y="167" text-anchor="middle" class="cv-pro-lbl cv-lbl-z">Prof. Z (5 km)</text>
+    <g data-cv="pro-z">
+      <circle cx="336" cy="148" r="4.5" class="cv-pro cv-pro-z" />
+      <text x="336" y="167" text-anchor="middle" class="cv-pro-lbl cv-lbl-z">Prof. Z (5 km)</text>
+    </g>
 
     <!-- Otros clientes -->
-    <g class="cv-clients">
+    <g class="cv-clients" data-cv="clients">
       <circle cx="88" cy="84" r="3.8" class="cv-cli" />
       <text x="88" y="75" text-anchor="middle" class="cv-cli-sub">C2</text>
 
@@ -55,25 +83,44 @@
     </g>
 
     <!-- Cliente focal X -->
-    <circle cx="184" cy="146" r="10" class="cv-x-halo" />
-    <circle cx="184" cy="146" r="5.2" class="cv-cli-x" />
-    <rect x="193" y="121" width="60" height="16" rx="2" class="cv-pill" />
-    <text x="223" y="132.5" text-anchor="middle" class="cv-x-lbl">Cliente X</text>
+    <g data-cv="client-x">
+      <circle cx="184" cy="146" r="10" class="cv-x-pulse" data-cv="x-pulse" />
+      <circle cx="184" cy="146" r="10" class="cv-x-halo" />
+      <circle cx="184" cy="146" r="5.2" class="cv-cli-x" />
+      <rect x="193" y="121" width="60" height="16" rx="2" class="cv-pill" />
+      <text x="223" y="132.5" text-anchor="middle" class="cv-x-lbl">Cliente X</text>
+    </g>
+
+    <!-- Micro-rótulos temporales de evaluación -->
+    <g class="cv-badge cv-badge--y" data-cv="badge-y">
+      <rect x="94" y="132" width="58" height="16" rx="2" />
+      <text x="123" y="143" text-anchor="middle">✓ ≤ 8 km</text>
+    </g>
+    <g class="cv-badge cv-badge--w" data-cv="badge-w">
+      <rect x="202" y="166" width="58" height="16" rx="2" />
+      <text x="231" y="177" text-anchor="middle">✓ ≤ 6 km</text>
+    </g>
+    <g class="cv-badge cv-badge--z" data-cv="badge-z">
+      <rect x="264" y="121" width="58" height="16" rx="2" />
+      <text x="293" y="132" text-anchor="middle">✕ &gt; 5 km</text>
+    </g>
 
     <!-- Leyenda al pie -->
-    <line x1="18" y1="286" x2="402" y2="286" class="cv-div" />
-    <g class="cv-leg">
-      <circle cx="36" cy="301" r="3.8" class="cv-cli" />
-      <text x="46" y="304.5">Clientes</text>
+    <g data-cv="footer">
+      <line x1="18" y1="286" x2="402" y2="286" class="cv-div" />
+      <g class="cv-leg">
+        <circle cx="36" cy="301" r="3.8" class="cv-cli" />
+        <text x="46" y="304.5">Clientes</text>
 
-      <circle cx="136" cy="301" r="6" class="cv-leg-ring" />
-      <circle cx="136" cy="301" r="2.2" class="cv-pro cv-pro-y" />
-      <text x="148" y="304.5">Profesional + radio</text>
+        <circle cx="136" cy="301" r="6" class="cv-leg-ring" />
+        <circle cx="136" cy="301" r="2.2" class="cv-pro cv-pro-y" />
+        <text x="148" y="304.5">Profesional + radio</text>
 
-      <circle cx="304" cy="301" r="4.2" class="cv-cli-x" />
-      <text x="314" y="304.5">Cliente X</text>
+        <circle cx="304" cy="301" r="4.2" class="cv-cli-x" />
+        <text x="314" y="304.5">Cliente X</text>
+      </g>
     </g>
-    <text x="210" y="320" text-anchor="middle" class="cv-summary">
+    <text x="210" y="320" text-anchor="middle" class="cv-summary" data-cv="summary">
       X: lo atienden Y y W · Z queda fuera de zona
     </text>
   </svg>
@@ -116,6 +163,25 @@
     stroke: var(--ink-soft);
   }
 
+  .cv-zone-hi {
+    fill: none;
+    stroke-width: 2.3;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cv-zone-hi--y {
+    stroke: var(--cyan);
+  }
+
+  .cv-zone-hi--w {
+    stroke: var(--ok);
+  }
+
+  .cv-zone-hi--z {
+    stroke: var(--mark);
+  }
+
   .cv-link-ok {
     fill: none;
     stroke-width: 1.3;
@@ -128,6 +194,91 @@
 
   .cv-link-w {
     stroke: var(--ok);
+  }
+
+  .cv-test-z {
+    fill: none;
+    stroke: var(--mark-line);
+    stroke-width: 1.25;
+    stroke-dasharray: 4 3;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cv-stream {
+    fill: none;
+    stroke-width: 2;
+    stroke-dasharray: 4 4;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cv-stream--y {
+    stroke: var(--cyan);
+  }
+
+  .cv-stream--w {
+    stroke: var(--ok);
+  }
+
+  .cv-stream--z {
+    stroke: var(--mark);
+  }
+
+  .cv-z-hit {
+    fill: var(--mark);
+    stroke: var(--paper-sheet);
+    stroke-width: 1.2;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cv-x-pulse {
+    fill: none;
+    stroke: var(--mark);
+    stroke-width: 1.2;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cv-badge {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cv-badge rect {
+    fill: var(--paper-sheet);
+    stroke-width: 1;
+  }
+
+  .cv-badge text {
+    font-family: var(--mono);
+    font-size: 8.5px;
+    font-weight: 700;
+  }
+
+  .cv-badge--y rect {
+    stroke: var(--cyan);
+  }
+
+  .cv-badge--y text {
+    fill: var(--cyan);
+  }
+
+  .cv-badge--w rect {
+    stroke: var(--ok);
+  }
+
+  .cv-badge--w text {
+    fill: var(--ok);
+  }
+
+  .cv-badge--z rect {
+    stroke: var(--mark);
+  }
+
+  .cv-badge--z text {
+    fill: var(--mark);
   }
 
   .cv-pro {
@@ -225,5 +376,16 @@
     font-size: 9.5px;
     font-weight: 700;
     fill: var(--mark);
+  }
+
+  @media print {
+    .cv-zone-hi,
+    .cv-test-z,
+    .cv-stream,
+    .cv-z-hit,
+    .cv-x-pulse,
+    .cv-badge {
+      display: none !important;
+    }
   }
 </style>

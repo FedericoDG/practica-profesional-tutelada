@@ -8,6 +8,7 @@
 <figure
   class="figure cm"
   data-zoomable
+  data-diagram="comercios-map"
   tabindex="0"
   role="button"
   aria-label="Ampliar diagrama: Mapa de comercios (10 km) y ficha desplegable"
@@ -30,117 +31,166 @@
       >
         <path d="M0 0 L8 4 L0 8 z" class="cm-head" />
       </marker>
+      <marker
+        id="cm-arw-mark"
+        viewBox="0 0 8 8"
+        refX="7"
+        refY="4"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto-start-reverse"
+      >
+        <path d="M0 0 L8 4 L0 8 z" class="cm-head-mark" />
+      </marker>
+      <clipPath id="cm-flow-clip">
+        <rect data-cm="flow-clip" x="246" y="120" width="70" height="20" />
+      </clipPath>
+      <clipPath id="cm-wa-clip">
+        <rect x="334" y="182" width="58" height="24" rx="4" />
+      </clipPath>
     </defs>
 
     <!-- Pantalla 01 · MAPA DE COMERCIOS -->
-    <g class="cm-phone">
-      <rect x="26" y="14" width="214" height="232" rx="12" />
-      <rect x="32" y="20" width="202" height="220" rx="8" class="cm-screen" />
-      <rect x="108" y="25" width="50" height="4" rx="2" class="cm-notch" />
-    </g>
-
-    <g class="cm-ui">
-      <!-- Chips de filtro por rubro -->
-      <rect x="40" y="36" width="44" height="16" rx="8" class="cm-chip-active" />
-      <text x="62" y="47" text-anchor="middle" class="cm-chip-active-txt">Todos</text>
-      <rect x="89" y="36" width="66" height="16" rx="8" class="cm-chip" />
-      <text x="122" y="47" text-anchor="middle" class="cm-chip-txt">Ferretería</text>
-      <rect x="160" y="36" width="66" height="16" rx="8" class="cm-chip" />
-      <text x="193" y="47" text-anchor="middle" class="cm-chip-txt">Sanitarios</text>
-
-      <!-- Área del mapa -->
-      <rect x="40" y="59" width="186" height="150" rx="5" class="cm-map-bg" />
-      <!-- Calles esquemáticas -->
-      <g class="cm-streets">
-        <path d="M40 94 H226 M40 138 H226 M40 180 H226" />
-        <path d="M84 59 V209 M140 59 V209 M192 59 V209" />
+    <g data-cm="screen-1">
+      <g class="cm-phone">
+        <rect x="26" y="14" width="214" height="232" rx="12" />
+        <rect x="32" y="20" width="202" height="220" rx="8" class="cm-screen" />
+        <rect x="108" y="25" width="50" height="4" rx="2" class="cm-notch" />
       </g>
 
-      <!-- Radio 10 km desde ubicación del usuario -->
-      <circle cx="133" cy="134" r="64" class="cm-radius" />
-      <text x="133" y="84" text-anchor="middle" class="cm-radius-lbl">RADIO 10 KM</text>
+      <g class="cm-ui">
+        <!-- Chips de filtro por rubro -->
+        <g data-cm="chips">
+          <rect x="40" y="36" width="44" height="16" rx="8" class="cm-chip-active" />
+          <text x="62" y="47" text-anchor="middle" class="cm-chip-active-txt">Todos</text>
+          <rect x="89" y="36" width="66" height="16" rx="8" class="cm-chip" />
+          <text x="122" y="47" text-anchor="middle" class="cm-chip-txt">Ferretería</text>
+          <rect x="160" y="36" width="66" height="16" rx="8" class="cm-chip" />
+          <text x="193" y="47" text-anchor="middle" class="cm-chip-txt">Sanitarios</text>
+        </g>
 
-      <!-- Centro cliente -->
-      <circle cx="133" cy="134" r="5" class="cm-user" />
+        <!-- Área del mapa -->
+        <g data-cm="map-base">
+          <rect x="40" y="59" width="186" height="150" rx="5" class="cm-map-bg" />
+          <!-- Calles esquemáticas -->
+          <g class="cm-streets">
+            <path d="M40 94 H226 M40 138 H226 M40 180 H226" />
+            <path d="M84 59 V209 M140 59 V209 M192 59 V209" />
+          </g>
+        </g>
 
-      <!-- Pines de profesionales (azules) -->
-      <circle cx="94" cy="108" r="4.5" class="cm-pin-pro" />
-      <circle cx="176" cy="162" r="4.5" class="cm-pin-pro" />
+        <!-- Radio 10 km desde ubicación del usuario -->
+        <circle cx="133" cy="134" r="64" class="cm-radius" data-cm="radius" />
+        <text x="133" y="84" text-anchor="middle" class="cm-radius-lbl" data-cm="radius-lbl">RADIO 10 KM</text>
 
-      <!-- Pines de comercios (terracota) -->
-      <g class="cm-pin-store">
-        <rect x="148" y="96" width="14" height="14" rx="3" />
-        <rect x="76" y="152" width="14" height="14" rx="3" />
-        <rect x="172" y="106" width="14" height="14" rx="3" />
+        <!-- Centro cliente -->
+        <circle cx="133" cy="134" r="5" class="cm-user" data-cm="user-pin" />
+
+        <!-- Pines de profesionales (azules) -->
+        <circle cx="94" cy="108" r="4.5" class="cm-pin-pro" data-cm="pro-pin" />
+        <circle cx="176" cy="162" r="4.5" class="cm-pin-pro" data-cm="pro-pin" />
+
+        <!-- Pines de comercios (terracota) -->
+        <g class="cm-pin-store" data-cm="store-pin" data-cm-primary>
+          <rect x="148" y="96" width="14" height="14" rx="3" />
+          <text x="155" y="106.5" text-anchor="middle" class="cm-store-ic">C</text>
+        </g>
+        <g class="cm-pin-store" data-cm="store-pin">
+          <rect x="76" y="152" width="14" height="14" rx="3" />
+          <text x="83" y="162.5" text-anchor="middle" class="cm-store-ic">C</text>
+        </g>
+        <g class="cm-pin-store" data-cm="store-pin">
+          <rect x="172" y="106" width="14" height="14" rx="3" />
+          <text x="179" y="116.5" text-anchor="middle" class="cm-store-ic">C</text>
+        </g>
+
+        <!-- Tarjeta inferior flotante -->
+        <g data-cm="float-card">
+          <rect x="46" y="180" width="174" height="23" rx="3" class="cm-float" />
+          <text x="54" y="195" class="cm-float-txt">Ferretería San Martín · 1,4 km</text>
+        </g>
+
+        <!-- Leyenda mínima al pie de pantalla -->
+        <g data-cm="legend">
+          <circle cx="52" cy="224" r="4" class="cm-pin-pro" />
+          <text x="60" y="227" class="cm-leg">Prof.</text>
+          <rect x="108" y="220" width="8" height="8" rx="2" class="cm-pin-store-leg" />
+          <text x="120" y="227" class="cm-leg">Comercio activo</text>
+        </g>
       </g>
-      <text x="155" y="106.5" text-anchor="middle" class="cm-store-ic">C</text>
-      <text x="83" y="162.5" text-anchor="middle" class="cm-store-ic">C</text>
-      <text x="179" y="116.5" text-anchor="middle" class="cm-store-ic">C</text>
-
-      <!-- Tarjeta inferior flotante -->
-      <rect x="46" y="180" width="174" height="23" rx="3" class="cm-float" />
-      <text x="54" y="195" class="cm-float-txt">Ferretería San Martín · 1,4 km</text>
-
-      <!-- Leyenda mínima al pie de pantalla -->
-      <circle cx="52" cy="224" r="4" class="cm-pin-pro" />
-      <text x="60" y="227" class="cm-leg">Prof.</text>
-      <rect x="108" y="220" width="8" height="8" rx="2" class="cm-pin-store-leg" />
-      <text x="120" y="227" class="cm-leg">Comercio activo</text>
     </g>
 
     <!-- Flecha entre pantallas -->
     <g class="cm-flow">
-      <path d="M248 130 H312" marker-end="url(#cm-arw)" />
-      <text x="280" y="121" text-anchor="middle" class="cm-flow-txt">TOCA PIN</text>
+      <path d="M248 130 H312" marker-end="url(#cm-arw)" clip-path="url(#cm-flow-clip)" />
+      <path d="M248 130 H312" class="cm-flow-stream" marker-end="url(#cm-arw-mark)" data-cm="stream" />
+      <text x="280" y="121" text-anchor="middle" class="cm-flow-txt" data-cm="flowlabel">TOCA PIN</text>
     </g>
 
     <!-- Pantalla 02 · FICHA DEL COMERCIO -->
-    <g class="cm-phone">
-      <rect x="320" y="14" width="214" height="232" rx="12" />
-      <rect x="326" y="20" width="202" height="220" rx="8" class="cm-screen" />
-      <rect x="402" y="25" width="50" height="4" rx="2" class="cm-notch" />
-    </g>
+    <g data-cm="screen-2">
+      <g class="cm-phone">
+        <rect x="320" y="14" width="214" height="232" rx="12" />
+        <rect x="326" y="20" width="202" height="220" rx="8" class="cm-screen" />
+        <rect x="402" y="25" width="50" height="4" rx="2" class="cm-notch" />
+      </g>
 
-    <g class="cm-ui">
-      <!-- Galería placeholder -->
-      <rect x="334" y="36" width="186" height="46" rx="4" class="cm-gallery" />
-      <rect x="342" y="42" width="50" height="34" rx="2" class="cm-gal-slot" />
-      <rect x="398" y="42" width="50" height="34" rx="2" class="cm-gal-slot" />
-      <rect x="454" y="42" width="58" height="34" rx="2" class="cm-gal-slot" />
-      <text x="483" y="63" text-anchor="middle" class="cm-gal-more">10 fotos</text>
+      <g class="cm-ui">
+        <!-- Galería placeholder -->
+        <g data-cm="gallery">
+          <rect x="334" y="36" width="186" height="46" rx="4" class="cm-gallery" />
+          <rect x="342" y="42" width="50" height="34" rx="2" class="cm-gal-slot" />
+          <rect x="398" y="42" width="50" height="34" rx="2" class="cm-gal-slot" />
+          <rect x="454" y="42" width="58" height="34" rx="2" class="cm-gal-slot" />
+          <text x="483" y="63" text-anchor="middle" class="cm-gal-more">10 fotos</text>
+        </g>
 
-      <!-- Nombre + badge Abierto ahora -->
-      <text x="336" y="99" class="cm-title">Ferretería San Martín</text>
-      <rect x="336" y="106" width="80" height="15" rx="7.5" class="cm-open-pill" />
-      <text x="376" y="116.5" text-anchor="middle" class="cm-open-txt">ABIERTO AHORA</text>
-      <text x="424" y="116.5" class="cm-dist">1,4 km · Sanitarios</text>
+        <!-- Nombre + badge Abierto ahora -->
+        <g data-cm="title-row">
+          <text x="336" y="99" class="cm-title">Ferretería San Martín</text>
+          <g data-cm="open-pill">
+            <rect x="336" y="106" width="80" height="15" rx="7.5" class="cm-open-pill" />
+            <text x="376" y="116.5" text-anchor="middle" class="cm-open-txt">ABIERTO AHORA</text>
+          </g>
+          <text x="424" y="116.5" class="cm-dist">1,4 km · Sanitarios</text>
+        </g>
 
-      <!-- Mini-mapa -->
-      <rect x="334" y="128" width="186" height="44" rx="4" class="cm-minimap" />
-      <path d="M334 150 H520 M420 128 V172" class="cm-streets" />
-      <circle cx="420" cy="150" r="5" class="cm-pin-store-leg" />
-      <rect x="444" y="138" width="68" height="18" rx="3" class="cm-how" />
-      <text x="478" y="150" text-anchor="middle" class="cm-how-txt">Cómo llegar</text>
+        <!-- Mini-mapa -->
+        <g data-cm="minimap">
+          <rect x="334" y="128" width="186" height="44" rx="4" class="cm-minimap" />
+          <path d="M334 150 H520 M420 128 V172" class="cm-streets" />
+          <circle cx="420" cy="150" r="5" class="cm-pin-store-leg" data-cm="mini-pin" />
+          <rect x="444" y="138" width="68" height="18" rx="3" class="cm-how" />
+          <text x="478" y="150" text-anchor="middle" class="cm-how-txt">Cómo llegar</text>
+        </g>
 
-      <!-- Botones de contacto directo -->
-      <rect x="334" y="182" width="58" height="24" rx="4" class="cm-btn-ok" />
-      <text x="363" y="197" text-anchor="middle" class="cm-btn-ok-txt">WhatsApp</text>
+        <!-- Botones de contacto directo -->
+        <g data-cm="actions">
+          <g data-cm="btn-wa">
+            <rect x="334" y="182" width="58" height="24" rx="4" class="cm-btn-ok" />
+            <rect x="314" y="182" width="22" height="24" class="cm-wa-sheen" clip-path="url(#cm-wa-clip)" data-cm="wa-sheen" />
+            <text x="363" y="197" text-anchor="middle" class="cm-btn-ok-txt">WhatsApp</text>
+          </g>
 
-      <rect x="398" y="182" width="58" height="24" rx="4" class="cm-btn" />
-      <text x="427" y="197" text-anchor="middle" class="cm-btn-txt">Llamar</text>
+          <rect x="398" y="182" width="58" height="24" rx="4" class="cm-btn" />
+          <text x="427" y="197" text-anchor="middle" class="cm-btn-txt">Llamar</text>
 
-      <rect x="462" y="182" width="58" height="24" rx="4" class="cm-btn" />
-      <text x="491" y="197" text-anchor="middle" class="cm-btn-txt">IG / Web</text>
+          <rect x="462" y="182" width="58" height="24" rx="4" class="cm-btn" />
+          <text x="491" y="197" text-anchor="middle" class="cm-btn-txt">IG / Web</text>
+        </g>
 
-      <!-- CTA inferior en app -->
-      <rect x="334" y="214" width="186" height="18" rx="3" class="cm-cta" />
-      <text x="427" y="226" text-anchor="middle" class="cm-cta-txt">“Sumá tu comercio” · contacto directo</text>
+        <!-- CTA inferior en app -->
+        <g data-cm="cta">
+          <rect x="334" y="214" width="186" height="18" rx="3" class="cm-cta" />
+          <text x="427" y="226" text-anchor="middle" class="cm-cta-txt">“Sumá tu comercio” · contacto directo</text>
+        </g>
+      </g>
     </g>
 
     <!-- Rótulos inferiores -->
     <g class="cm-label">
-      <text x="133" y="268" text-anchor="middle"><tspan class="cm-label-n">01</tspan> · MAPA (RADIO 10 KM)</text>
-      <text x="427" y="268" text-anchor="middle"><tspan class="cm-label-n">02</tspan> · FICHA DEL COMERCIO</text>
+      <text x="133" y="268" text-anchor="middle" data-cm="label-1"><tspan class="cm-label-n">01</tspan> · MAPA (RADIO 10 KM)</text>
+      <text x="427" y="268" text-anchor="middle" data-cm="label-2"><tspan class="cm-label-n">02</tspan> · FICHA DEL COMERCIO</text>
     </g>
   </svg>
   <figcaption class="figure__cap">
@@ -275,6 +325,18 @@
     fill: var(--rule);
   }
 
+  .cm-head-mark {
+    fill: var(--mark);
+  }
+
+  .cm-flow .cm-flow-stream {
+    stroke: var(--mark);
+    stroke-width: 1.8;
+    stroke-dasharray: 5 5;
+    opacity: 0;
+    pointer-events: none;
+  }
+
   .cm-flow-txt {
     font-family: var(--mono);
     font-size: 8.5px;
@@ -389,5 +451,18 @@
 
   .cm-label-n {
     fill: var(--mark);
+  }
+
+  .cm-wa-sheen {
+    fill: var(--ok);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media print {
+    .cm-flow .cm-flow-stream,
+    .cm-wa-sheen {
+      display: none !important;
+    }
   }
 </style>

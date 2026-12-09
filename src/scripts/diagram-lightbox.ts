@@ -1,4 +1,10 @@
 import gsap from 'gsap';
+import {
+  hasCustomDiagramMotion,
+  mountDiagramMotion,
+  resetDiagramSvg,
+  type DiagramMotionHandle,
+} from './diagram-motion';
 
 export interface DiagramLightbox {
   isOpen: () => boolean;
@@ -74,6 +80,7 @@ export function initDiagramLightbox(
 
   let openState = false;
   let activeTl: gsap.core.Timeline | null = null;
+  let activeDiagram: DiagramMotionHandle | null = null;
   let sourceFigure: HTMLElement | null = null;
   let innerEl: HTMLDivElement | null = null;
 
@@ -146,6 +153,10 @@ export function initDiagramLightbox(
 
   function finishClose() {
     if (!modal || !stage || !canvas) return;
+    if (activeDiagram) {
+      activeDiagram.kill();
+      activeDiagram = null;
+    }
     resetZoomState();
     innerEl = null;
     modal.classList.remove('is-open');
@@ -221,6 +232,10 @@ export function initDiagramLightbox(
       activeTl.kill();
       activeTl = null;
     }
+    if (activeDiagram) {
+      activeDiagram.kill();
+      activeDiagram = null;
+    }
 
     resetZoomState();
     openState = true;
@@ -228,6 +243,11 @@ export function initDiagramLightbox(
 
     const fromRect = figureEl.getBoundingClientRect();
     const clonedSvg = cloneSvgSafe(origSvg);
+    const diagramName = figureEl.getAttribute('data-diagram');
+    const hasCustom = Boolean(diagramName && hasCustomDiagramMotion(figureEl));
+    if (hasCustom && diagramName) {
+      resetDiagramSvg(clonedSvg, diagramName);
+    }
     const extras = Array.from(figureEl.querySelectorAll<HTMLElement>('[data-zoom-extra]')).map(
       (el) => el.cloneNode(true) as HTMLElement,
     );
@@ -266,7 +286,9 @@ export function initDiagramLightbox(
     const scale =
       toRect.width > 0 ? Math.max(0.25, Math.min(fromRect.width / toRect.width, 0.95)) : 0.6;
 
-    const svgGroups = Array.from(clonedSvg.querySelectorAll<SVGGElement>(':scope > g'));
+    const svgGroups = hasCustom
+      ? []
+      : Array.from(clonedSvg.querySelectorAll<SVGGElement>(':scope > g'));
 
     gsap.killTweensOf([modal, stage, ...svgGroups]);
     const tl = gsap.timeline({
@@ -312,6 +334,14 @@ export function initDiagramLightbox(
         },
         0.16,
       );
+    }
+
+    if (hasCustom && diagramName) {
+      activeDiagram = mountDiagramMotion(clonedSvg, diagramName, {
+        mode: 'lightbox',
+        instant: false,
+        delay: 0.22,
+      });
     }
 
     closeBtn?.focus({ preventScroll: true });

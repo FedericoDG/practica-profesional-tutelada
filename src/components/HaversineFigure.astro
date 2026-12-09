@@ -8,6 +8,7 @@
 <figure
   class="figure hv"
   data-zoomable
+  data-diagram="haversine-figure"
   tabindex="0"
   role="button"
   aria-label="Ampliar diagrama: Esfera y fórmula de Haversine"
@@ -30,10 +31,16 @@
       >
         <path d="M0 0 L8 4 L0 8 z" class="hv-head" />
       </marker>
+      <clipPath id="hv-clip-r">
+        <rect data-hv="clip-r" x="152" y="128" width="70" height="68" />
+      </clipPath>
+      <clipPath id="hv-clip-chord">
+        <rect data-hv="clip-chord" x="156" y="84" width="132" height="22" />
+      </clipPath>
     </defs>
 
     <!-- Esfera centrada en O = (220, 128), R = 92 -->
-    <g class="hv-sphere">
+    <g class="hv-sphere" data-hv="sphere">
       <circle cx="220" cy="128" r="92" class="hv-rim" />
       <!-- Ecuador: mitad trasera punteada, mitad delantera suave -->
       <path d="M128 128 A92 26 0 0 1 312 128" class="hv-back" />
@@ -42,50 +49,76 @@
       <ellipse cx="220" cy="128" rx="34" ry="92" class="hv-back" />
     </g>
 
+    <!-- Relleno temporal del triángulo O-A-B -->
+    <polygon points="220,128 158,86 286,102" class="hv-tri-fill" data-hv="tri-fill" />
+
     <!-- Sector del ángulo central θ (O=(220,128), A=(158,86), B=(286,102)) -->
     <path
       d="M220 128 L197 112.4 A28 28 0 0 1 245.9 117.6 Z"
       class="hv-sector"
+      data-hv="sector"
     />
-    <path d="M197 112.4 A28 28 0 0 1 245.9 117.6" class="hv-angle" />
+    <path d="M197 112.4 A28 28 0 0 1 245.9 117.6" class="hv-angle" data-hv="angle" />
+    <path
+      d="M220 128 L197 112.4 A28 28 0 0 1 245.9 117.6 Z"
+      class="hv-sector-sweep"
+      data-hv="sector-sweep"
+    />
+    <path
+      d="M197 112.4 A28 28 0 0 1 245.9 117.6"
+      class="hv-angle-sweep"
+      data-hv="angle-sweep"
+    />
 
     <!-- Radios, cuerda y arco geodésico hacia arriba -->
     <g class="hv-geo">
-      <path d="M220 128 L158 86" class="hv-radius" />
-      <path d="M220 128 L286 102" class="hv-radius" />
-      <path d="M158 86 L286 102" class="hv-chord" />
-      <path d="M158 86 Q224 64 286 102" class="hv-arc" />
+      <path d="M220 128 L158 86" class="hv-radius" data-hv="rad-a" />
+      <path d="M220 128 L286 102" class="hv-radius" data-hv="rad-b" />
+      <path d="M220 128 L158 86" class="hv-side-hi" data-hv="rad-a-hi" />
+      <path d="M220 128 L286 102" class="hv-side-hi" data-hv="rad-b-hi" />
+      <path d="M158 86 L286 102" class="hv-chord" clip-path="url(#hv-clip-chord)" />
+      <path d="M158 86 L286 102" class="hv-chord-hi" data-hv="chord-hi" />
+      <path d="M158 86 Q224 64 286 102" class="hv-arc" data-hv="arc" />
+      <path d="M158 86 Q224 64 286 102" class="hv-arc-stream" data-hv="arc-stream" />
     </g>
 
     <!-- Radio r hasta el borde exacto de la esfera: (220 - 92*cos45, 128 + 92*sin45) = (155, 193) -->
-    <path d="M220 128 L157 191" class="hv-r-line" marker-end="url(#hv-arw)" />
+    <path d="M220 128 L157 191" class="hv-r-line" marker-end="url(#hv-arw)" clip-path="url(#hv-clip-r)" />
 
     <!-- Puntos A, B y centro O -->
     <g class="hv-point">
-      <circle cx="158" cy="86" r="4.5" class="hv-pt" />
-      <circle cx="286" cy="102" r="4.5" class="hv-pt" />
-      <circle cx="220" cy="128" r="2.8" class="hv-center" />
+      <circle cx="158" cy="86" r="4.5" class="hv-pt" data-hv="dot-a" />
+      <circle cx="286" cy="102" r="4.5" class="hv-pt" data-hv="dot-b" />
+      <circle cx="220" cy="128" r="2.8" class="hv-center" data-hv="center" />
     </g>
 
-    <!-- Llamadas exteriores para A y B -->
-    <path d="M116 71 H134 L152 84" class="hv-leader" />
-    <path d="M324 85 H308 L292 100" class="hv-leader" />
+    <!-- Llamadas exteriores y rótulos -->
+    <g data-hv="call-a">
+      <path d="M116 71 H134 L152 84" class="hv-leader" />
+      <g class="hv-label">
+        <text x="110" y="69" text-anchor="end" class="hv-pt-lbl">A (φ₁, λ₁)</text>
+        <text x="110" y="83" text-anchor="end" class="hv-sub">cliente</text>
+      </g>
+    </g>
 
-    <!-- Rótulos -->
+    <g data-hv="call-b">
+      <path d="M324 85 H308 L292 100" class="hv-leader" />
+      <g class="hv-label">
+        <text x="330" y="83" text-anchor="start" class="hv-pt-lbl">B (φ₂, λ₂)</text>
+        <text x="330" y="97" text-anchor="start" class="hv-sub">profesional</text>
+      </g>
+    </g>
+
     <g class="hv-label">
-      <text x="110" y="69" text-anchor="end" class="hv-pt-lbl">A (φ₁, λ₁)</text>
-      <text x="110" y="83" text-anchor="end" class="hv-sub">cliente</text>
+      <g data-hv="arc-lbl">
+        <text x="224" y="54" text-anchor="middle" class="hv-arc-lbl">arco = d</text>
+        <path d="M224 58 V74" class="hv-tick" />
+      </g>
 
-      <text x="330" y="83" text-anchor="start" class="hv-pt-lbl">B (φ₂, λ₂)</text>
-      <text x="330" y="97" text-anchor="start" class="hv-sub">profesional</text>
+      <text x="222" y="114" text-anchor="middle" class="hv-theta" data-hv="lbl-theta">θ</text>
+      <text x="220" y="144" text-anchor="middle" class="hv-sub" data-hv="lbl-o">O</text>
 
-      <text x="224" y="54" text-anchor="middle" class="hv-arc-lbl">arco = d</text>
-      <path d="M224 58 V74" class="hv-tick" />
-
-      <text x="222" y="114" text-anchor="middle" class="hv-theta">θ</text>
-      <text x="220" y="144" text-anchor="middle" class="hv-sub">O</text>
-
-      <text x="148" y="211" text-anchor="end" class="hv-sub-r">r = 6371 km</text>
+      <text x="148" y="211" text-anchor="end" class="hv-sub-r" data-hv="lbl-r">r = 6371 km</text>
     </g>
   </svg>
 
@@ -140,6 +173,55 @@
     fill: none;
     stroke: var(--mark);
     stroke-width: 1.5;
+  }
+
+  .hv-tri-fill {
+    fill: color-mix(in srgb, var(--rule) 9%, transparent);
+    stroke: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hv-side-hi {
+    fill: none;
+    stroke: var(--cyan);
+    stroke-width: 2.1;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hv-chord-hi {
+    fill: none;
+    stroke: var(--rule);
+    stroke-width: 1.6;
+    stroke-dasharray: 4 3;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hv-sector-sweep {
+    fill: color-mix(in srgb, var(--mark) 24%, transparent);
+    stroke: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hv-angle-sweep {
+    fill: none;
+    stroke: var(--mark);
+    stroke-width: 2.1;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hv-arc-stream {
+    fill: none;
+    stroke: var(--mark);
+    stroke-width: 2.8;
+    stroke-dasharray: 6 6;
+    stroke-linecap: round;
+    opacity: 0;
+    pointer-events: none;
   }
 
   .hv-radius {
@@ -267,5 +349,16 @@
     white-space: nowrap;
     border-top: 1px solid var(--ink);
     padding-top: 0.1rem;
+  }
+
+  @media print {
+    .hv-tri-fill,
+    .hv-side-hi,
+    .hv-chord-hi,
+    .hv-sector-sweep,
+    .hv-angle-sweep,
+    .hv-arc-stream {
+      display: none !important;
+    }
   }
 </style>

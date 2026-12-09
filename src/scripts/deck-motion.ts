@@ -1,4 +1,5 @@
 import gsap from 'gsap';
+import { createSlideDiagramManager } from './diagram-motion';
 
 export interface DeckMotion {
   transition: (
@@ -53,7 +54,7 @@ function collectAnimatedParts(slideEl: HTMLElement) {
 
   const rows = Array.from(body.querySelectorAll<HTMLElement>('tbody tr'));
   const svgGroups = Array.from(
-    body.querySelectorAll<SVGGElement>('.figure svg > g'),
+    body.querySelectorAll<SVGGElement>('.figure:not([data-diagram]) svg > g'),
   );
 
   return { badge, intro, blocks, rows, svgGroups };
@@ -67,8 +68,16 @@ export function createDeckMotion(
 ): DeckMotion {
   let activeTl: gsap.core.Timeline | null = null;
   const total = slidesEls.length || 1;
+  const diagrams = createSlideDiagramManager(reduceMotion);
+
+  reduceMotion.addEventListener('change', (event) => {
+    if (event.matches) diagrams.stopAll();
+  });
 
   function resetSlide(slideEl: HTMLElement, visible: boolean) {
+    if (!visible) {
+      diagrams.stopForSlide(slideEl);
+    }
     const sheet = slideEl.querySelector<HTMLElement>('.sheet');
     const { badge, intro, blocks, rows, svgGroups } =
       collectAnimatedParts(slideEl);
@@ -198,6 +207,9 @@ export function createDeckMotion(
             0.12,
           );
         }
+        diagrams.startForSlide(nextEl, { instant: false, delay: 0.24 });
+      } else {
+        diagrams.startForSlide(nextEl, { instant: true });
       }
       return;
     }
@@ -210,6 +222,7 @@ export function createDeckMotion(
       collectAnimatedParts(nextEl);
 
     if (prevEl) {
+      diagrams.stopForSlide(prevEl);
       const prevParts = collectAnimatedParts(prevEl);
       const prevInner: Element[] = [
         ...prevParts.intro,
@@ -375,6 +388,8 @@ export function createDeckMotion(
         0,
       );
     }
+
+    diagrams.startForSlide(nextEl, { instant: false, delay: 0.34 });
   }
 
   return { transition };

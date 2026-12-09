@@ -8,6 +8,7 @@
 <figure
   class="figure cf"
   data-zoomable
+  data-diagram="chat-flow"
   tabindex="0"
   role="button"
   aria-label="Ampliar diagrama: Pantallas del chat a la visita"
@@ -30,113 +31,189 @@
       >
         <path d="M0 0 L8 4 L0 8 z" class="cf-head" />
       </marker>
+      <marker
+        id="cf-arw-mark"
+        viewBox="0 0 8 8"
+        refX="7"
+        refY="4"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto-start-reverse"
+      >
+        <path d="M0 0 L8 4 L0 8 z" class="cf-head-mark" />
+      </marker>
+      <marker
+        id="cf-arw-ok"
+        viewBox="0 0 8 8"
+        refX="7"
+        refY="4"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto-start-reverse"
+      >
+        <path d="M0 0 L8 4 L0 8 z" class="cf-head-ok" />
+      </marker>
+      <clipPath id="cf-cta-clip">
+        <rect x="28" y="170" width="134" height="28" rx="5" />
+      </clipPath>
+      <clipPath id="cf-flow-clip-1">
+        <rect data-cf="flow-clip-1" x="178" y="104" width="70" height="20" />
+      </clipPath>
+      <clipPath id="cf-flow-clip-2">
+        <rect data-cf="flow-clip-2" x="413" y="104" width="70" height="20" />
+      </clipPath>
+      <clipPath id="cf-code-clip">
+        <rect data-cf="code-clip" x="504" y="132" width="122" height="28" />
+      </clipPath>
     </defs>
 
     <!-- 01 · FICHA -->
-    <g class="cf-phone">
-      <rect x="14" y="12" width="162" height="204" rx="12" />
-      <rect x="20" y="18" width="150" height="192" rx="8" class="cf-screen" />
-      <rect x="74" y="22" width="42" height="4" rx="2" class="cf-notch" />
-    </g>
-    <g class="cf-ui">
-      <!-- Avatar y nombre -->
-      <circle cx="44" cy="48" r="13" class="cf-avatar" />
-      <circle cx="44" cy="44" r="4" class="cf-avatar-head" />
-      <path d="M37 55 C38 50 50 50 51 55" class="cf-avatar-head" />
+    <g data-cf="screen-1">
+      <g class="cf-phone">
+        <rect x="14" y="12" width="162" height="204" rx="12" />
+        <rect x="20" y="18" width="150" height="192" rx="8" class="cf-screen" />
+        <rect x="74" y="22" width="42" height="4" rx="2" class="cf-notch" />
+      </g>
+      <g class="cf-ui">
+        <!-- Avatar y nombre -->
+        <g data-cf="profile-head">
+          <circle cx="44" cy="48" r="13" class="cf-avatar" />
+          <circle cx="44" cy="44" r="4" class="cf-avatar-head" />
+          <path d="M37 55 C38 50 50 50 51 55" class="cf-avatar-head" />
 
-      <text x="64" y="44" class="cf-name">Martín R.</text>
-      <text x="64" y="56" class="cf-sub">Plomero · ★ 4.9</text>
-      <rect x="64" y="61" width="44" height="13" rx="6.5" class="cf-ok-pill" />
-      <text x="86" y="70" text-anchor="middle" class="cf-ok-txt">DNI OK</text>
+          <text x="64" y="44" class="cf-name">Martín R.</text>
+          <text x="64" y="56" class="cf-sub">Plomero · ★ 4.9</text>
+          <g data-cf="dni-pill">
+            <rect x="64" y="61" width="44" height="13" rx="6.5" class="cf-ok-pill" />
+            <text x="86" y="70" text-anchor="middle" class="cf-ok-txt">DNI OK</text>
+          </g>
+        </g>
 
-      <!-- Zona -->
-      <rect x="28" y="84" width="134" height="22" rx="4" class="cf-card" />
-      <text x="36" y="98" class="cf-mono-sm">2,3 km · San Luis</text>
+        <!-- Zona -->
+        <g data-cf="zone-card">
+          <rect x="28" y="84" width="134" height="22" rx="4" class="cf-card" />
+          <text x="36" y="98" class="cf-mono-sm">2,3 km · San Luis</text>
+        </g>
 
-      <!-- Chips -->
-      <rect x="28" y="114" width="64" height="18" rx="9" class="cf-chip" />
-      <text x="60" y="126" text-anchor="middle" class="cf-chip-txt">Plomería</text>
-      <rect x="98" y="114" width="46" height="18" rx="9" class="cf-chip" />
-      <text x="121" y="126" text-anchor="middle" class="cf-chip-txt">Gas</text>
+        <!-- Chips -->
+        <g data-cf="chips">
+          <rect x="28" y="114" width="64" height="18" rx="9" class="cf-chip" />
+          <text x="60" y="126" text-anchor="middle" class="cf-chip-txt">Plomería</text>
+          <rect x="98" y="114" width="46" height="18" rx="9" class="cf-chip" />
+          <text x="121" y="126" text-anchor="middle" class="cf-chip-txt">Gas</text>
+        </g>
 
-      <!-- Botón Chatear -->
-      <rect x="28" y="170" width="134" height="28" rx="5" class="cf-cta" />
-      <text x="95" y="187.5" text-anchor="middle" class="cf-cta-txt">Chatear</text>
+        <!-- Botón Chatear -->
+        <g data-cf="cta">
+          <rect x="28" y="170" width="134" height="28" rx="5" class="cf-cta" />
+          <rect x="-12" y="170" width="38" height="28" class="cf-cta-sheen" clip-path="url(#cf-cta-clip)" data-cf="cta-sheen" />
+          <text x="95" y="187.5" text-anchor="middle" class="cf-cta-txt">Chatear</text>
+        </g>
+      </g>
     </g>
 
     <!-- 02 · CHAT -->
-    <g class="cf-phone">
-      <rect x="249" y="12" width="162" height="204" rx="12" />
-      <rect x="255" y="18" width="150" height="192" rx="8" class="cf-screen" />
-      <rect x="309" y="22" width="42" height="4" rx="2" class="cf-notch" />
-    </g>
-    <g class="cf-ui">
-      <!-- Header -->
-      <rect x="263" y="32" width="134" height="20" rx="3" class="cf-headbar" />
-      <circle cx="274" cy="42" r="5" class="cf-avatar" />
-      <text x="284" y="45" class="cf-name-sm">Martín R.</text>
+    <g data-cf="screen-2">
+      <g class="cf-phone">
+        <rect x="249" y="12" width="162" height="204" rx="12" />
+        <rect x="255" y="18" width="150" height="192" rx="8" class="cf-screen" />
+        <rect x="309" y="22" width="42" height="4" rx="2" class="cf-notch" />
+      </g>
+      <g class="cf-ui">
+        <!-- Header -->
+        <g data-cf="chat-head">
+          <rect x="263" y="32" width="134" height="20" rx="3" class="cf-headbar" />
+          <circle cx="274" cy="42" r="5" class="cf-avatar" />
+          <text x="284" y="45" class="cf-name-sm">Martín R.</text>
+        </g>
 
-      <!-- Burbujas -->
-      <rect x="263" y="59" width="96" height="19" rx="5" class="cf-bubble-in" />
-      <text x="270" y="71.5" class="cf-msg-txt">Tengo pérdida</text>
+        <!-- Burbujas -->
+        <g data-cf="bubble-in">
+          <rect x="263" y="59" width="96" height="19" rx="5" class="cf-bubble-in" />
+          <text x="270" y="71.5" class="cf-msg-txt">Tengo pérdida</text>
+        </g>
 
-      <rect x="297" y="83" width="100" height="19" rx="5" class="cf-bubble-out" />
-      <text x="304" y="95.5" class="cf-msg-txt">Paso hoy o jue</text>
+        <g data-cf="bubble-out">
+          <rect x="297" y="83" width="100" height="19" rx="5" class="cf-bubble-out" />
+          <text x="304" y="95.5" class="cf-msg-txt">Paso hoy o jue</text>
+        </g>
 
-      <!-- Propuesta de visita -->
-      <rect x="263" y="109" width="134" height="58" rx="4" class="cf-prop" />
-      <text x="330" y="123" text-anchor="middle" class="cf-prop-kicker">PROPUESTA DE VISITA</text>
-      <text x="330" y="135" text-anchor="middle" class="cf-prop-date">Jue 15:00</text>
-      <rect x="270" y="142" width="57" height="18" rx="3" class="cf-btn-ok" />
-      <text x="298.5" y="153.5" text-anchor="middle" class="cf-ok-txt">Aceptar</text>
-      <rect x="333" y="142" width="57" height="18" rx="3" class="cf-btn-no" />
-      <text x="361.5" y="153.5" text-anchor="middle" class="cf-no-txt">Rechazar</text>
+        <!-- Propuesta de visita -->
+        <g data-cf="proposal">
+          <rect x="263" y="109" width="134" height="58" rx="4" class="cf-prop" />
+          <text x="330" y="123" text-anchor="middle" class="cf-prop-kicker">PROPUESTA DE VISITA</text>
+          <text x="330" y="135" text-anchor="middle" class="cf-prop-date">Jue 15:00</text>
+          <g data-cf="btn-ok">
+            <rect x="270" y="142" width="57" height="18" rx="3" class="cf-btn-ok" />
+            <text x="298.5" y="153.5" text-anchor="middle" class="cf-ok-txt">Aceptar</text>
+          </g>
+          <g data-cf="btn-no">
+            <rect x="333" y="142" width="57" height="18" rx="3" class="cf-btn-no" />
+            <text x="361.5" y="153.5" text-anchor="middle" class="cf-no-txt">Rechazar</text>
+          </g>
+        </g>
 
-      <!-- Composer bloqueado -->
-      <rect x="263" y="177" width="134" height="21" rx="4" class="cf-locked" />
-      <text x="330" y="190" text-anchor="middle" class="cf-locked-txt">esperando respuesta…</text>
+        <!-- Composer bloqueado -->
+        <g data-cf="composer-locked">
+          <rect x="263" y="177" width="134" height="21" rx="4" class="cf-locked" />
+          <text x="330" y="190" text-anchor="middle" class="cf-locked-txt" data-cf="locked-txt">esperando respuesta…</text>
+        </g>
+      </g>
     </g>
 
     <!-- 03 · VISITA -->
-    <g class="cf-phone">
-      <rect x="484" y="12" width="162" height="204" rx="12" />
-      <rect x="490" y="18" width="150" height="192" rx="8" class="cf-screen" />
-      <rect x="544" y="22" width="42" height="4" rx="2" class="cf-notch" />
-    </g>
-    <g class="cf-ui">
-      <!-- Header -->
-      <text x="499" y="45" class="cf-name-sm">Visita</text>
-      <rect x="556" y="33" width="76" height="16" rx="8" class="cf-ok-pill" />
-      <text x="594" y="43.5" text-anchor="middle" class="cf-ok-txt">CONFIRMADA</text>
+    <g data-cf="screen-3">
+      <g class="cf-phone">
+        <rect x="484" y="12" width="162" height="204" rx="12" />
+        <rect x="490" y="18" width="150" height="192" rx="8" class="cf-screen" />
+        <rect x="544" y="22" width="42" height="4" rx="2" class="cf-notch" />
+      </g>
+      <g class="cf-ui">
+        <!-- Header -->
+        <text x="499" y="45" class="cf-name-sm">Visita</text>
+        <g data-cf="confirm-pill">
+          <rect x="556" y="33" width="76" height="16" rx="8" class="cf-ok-pill" />
+          <text x="594" y="43.5" text-anchor="middle" class="cf-ok-txt">CONFIRMADA</text>
+        </g>
 
-      <!-- Resumen -->
-      <rect x="498" y="57" width="134" height="42" rx="4" class="cf-card" />
-      <text x="506" y="73" class="cf-name-sm">Martín R. · Jue 15:00</text>
-      <text x="506" y="88" class="cf-sub-sm">sólo visible al cliente</text>
+        <!-- Resumen -->
+        <g data-cf="summary-card">
+          <rect x="498" y="57" width="134" height="42" rx="4" class="cf-card" />
+          <text x="506" y="73" class="cf-name-sm">Martín R. · Jue 15:00</text>
+          <text x="506" y="88" class="cf-sub-sm">sólo visible al cliente</text>
+        </g>
 
-      <!-- Caja código -->
-      <rect x="498" y="110" width="134" height="58" rx="4" class="cf-code" />
-      <text x="565" y="126" text-anchor="middle" class="cf-code-kicker">CÓDIGO EN PUERTA</text>
-      <text x="565" y="152" text-anchor="middle" class="cf-code-val">A7K 92P</text>
+        <!-- Caja código -->
+        <g data-cf="code-box">
+          <rect x="498" y="110" width="134" height="58" rx="4" class="cf-code" />
+          <text x="565" y="126" text-anchor="middle" class="cf-code-kicker">CÓDIGO EN PUERTA</text>
+          <text x="565" y="152" text-anchor="middle" class="cf-code-val" clip-path="url(#cf-code-clip)" data-cf="code-val">A7K 92P</text>
+          <rect x="498" y="110" width="134" height="58" rx="4" class="cf-code-hi" data-cf="code-hi" />
+        </g>
 
-      <!-- Pie reseña -->
-      <rect x="498" y="178" width="134" height="21" rx="4" class="cf-review" />
-      <text x="565" y="191" text-anchor="middle" class="cf-review-txt">al verificar → reseña</text>
+        <!-- Pie reseña -->
+        <g data-cf="review-bar">
+          <rect x="498" y="178" width="134" height="21" rx="4" class="cf-review" />
+          <text x="565" y="191" text-anchor="middle" class="cf-review-txt">al verificar → reseña</text>
+        </g>
+      </g>
     </g>
 
     <!-- Flujo entre pantallas -->
     <g class="cf-flow">
-      <path d="M180 114 H244" marker-end="url(#cf-arw)" />
-      <path d="M415 114 H479" marker-end="url(#cf-arw)" />
+      <path d="M180 114 H244" marker-end="url(#cf-arw)" clip-path="url(#cf-flow-clip-1)" />
+      <path d="M180 114 H244" class="cf-flow-stream cf-flow-stream--mark" marker-end="url(#cf-arw-mark)" data-cf="stream-1" />
+      <path d="M415 114 H479" marker-end="url(#cf-arw)" clip-path="url(#cf-flow-clip-2)" />
+      <path d="M415 114 H479" class="cf-flow-stream cf-flow-stream--ok" marker-end="url(#cf-arw-ok)" data-cf="stream-2" />
     </g>
-    <text x="212" y="104" text-anchor="middle" class="cf-flowlabel">chatear</text>
-    <text x="447" y="104" text-anchor="middle" class="cf-flowlabel">acepta</text>
+    <text x="212" y="104" text-anchor="middle" class="cf-flowlabel" data-cf="flowlabel-1">chatear</text>
+    <text x="447" y="104" text-anchor="middle" class="cf-flowlabel" data-cf="flowlabel-2">acepta</text>
 
     <!-- Rótulos inferiores -->
     <g class="cf-label">
-      <text x="95" y="237" text-anchor="middle"><tspan class="cf-label-n">01</tspan> · FICHA</text>
-      <text x="330" y="237" text-anchor="middle"><tspan class="cf-label-n">02</tspan> · CHAT</text>
-      <text x="565" y="237" text-anchor="middle"><tspan class="cf-label-n">03</tspan> · VISITA</text>
+      <text x="95" y="237" text-anchor="middle" data-cf="label-1"><tspan class="cf-label-n">01</tspan> · FICHA</text>
+      <text x="330" y="237" text-anchor="middle" data-cf="label-2"><tspan class="cf-label-n">02</tspan> · CHAT</text>
+      <text x="565" y="237" text-anchor="middle" data-cf="label-3"><tspan class="cf-label-n">03</tspan> · VISITA</text>
     </g>
   </svg>
   <figcaption class="figure__cap">
@@ -380,6 +457,43 @@
     fill: var(--rule);
   }
 
+  .cf-head-mark {
+    fill: var(--mark);
+  }
+
+  .cf-head-ok {
+    fill: var(--ok);
+  }
+
+  .cf-cta-sheen {
+    fill: var(--mark);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cf-flow .cf-flow-stream {
+    stroke-width: 1.8;
+    stroke-dasharray: 5 5;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cf-flow .cf-flow-stream--mark {
+    stroke: var(--mark);
+  }
+
+  .cf-flow .cf-flow-stream--ok {
+    stroke: var(--ok);
+  }
+
+  .cf-code-hi {
+    fill: none;
+    stroke: var(--ok);
+    stroke-width: 1.8;
+    opacity: 0;
+    pointer-events: none;
+  }
+
   .cf-flowlabel {
     font-family: var(--mono);
     font-size: 9.5px;
@@ -398,5 +512,13 @@
 
   .cf-label-n {
     fill: var(--mark);
+  }
+
+  @media print {
+    .cf-cta-sheen,
+    .cf-flow .cf-flow-stream,
+    .cf-code-hi {
+      display: none !important;
+    }
   }
 </style>

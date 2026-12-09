@@ -8,6 +8,7 @@
 <figure
   class="figure fb"
   data-zoomable
+  data-diagram="firebase-sequence"
   tabindex="0"
   role="button"
   aria-label="Ampliar diagrama: Secuencia Firebase Auth y sesión propia"
@@ -41,22 +42,46 @@
       >
         <path d="M0 0 L8 4 L0 8 z" class="fb-head-ok" />
       </marker>
+      <clipPath id="fb-life-clip">
+        <rect data-fb="life-clip" x="130" y="42" width="860" height="124" />
+      </clipPath>
+      <clipPath id="fb-clip-1">
+        <rect data-fb="clip-1" x="150" y="54" width="408" height="16" />
+      </clipPath>
+      <clipPath id="fb-clip-2">
+        <rect data-fb="clip-2" x="148" y="80" width="408" height="16" />
+      </clipPath>
+      <clipPath id="fb-clip-3">
+        <rect data-fb="clip-3" x="150" y="110" width="742" height="16" />
+      </clipPath>
+      <clipPath id="fb-clip-4">
+        <rect data-fb="clip-4" x="148" y="140" width="824" height="16" />
+      </clipPath>
     </defs>
 
     <!-- Columnas / actores -->
     <g class="fb-actors">
-      <rect x="30" y="10" width="230" height="32" rx="3" />
-      <text x="145" y="30" text-anchor="middle">APP MÓVIL / WEB</text>
+      <g class="fb-actor" data-fb="actor-0">
+        <rect x="30" y="10" width="230" height="32" rx="3" />
+        <rect x="30" y="10" width="230" height="3" rx="1" class="fb-actor-hi" data-fb="actor-hi" />
+        <text x="145" y="30" text-anchor="middle">APP MÓVIL / WEB</text>
+      </g>
 
-      <rect x="445" y="10" width="230" height="32" rx="3" class="fb-actor-ext" />
-      <text x="560" y="30" text-anchor="middle">FIREBASE AUTH (GOOGLE)</text>
+      <g class="fb-actor" data-fb="actor-1">
+        <rect x="445" y="10" width="230" height="32" rx="3" class="fb-actor-ext" />
+        <rect x="445" y="10" width="230" height="3" rx="1" class="fb-actor-hi" data-fb="actor-hi" />
+        <text x="560" y="30" text-anchor="middle">FIREBASE AUTH (GOOGLE)</text>
+      </g>
 
-      <rect x="860" y="10" width="230" height="32" rx="3" class="fb-actor-be" />
-      <text x="975" y="30" text-anchor="middle">BACKEND MOFI</text>
+      <g class="fb-actor" data-fb="actor-2" data-dark="true">
+        <rect x="860" y="10" width="230" height="32" rx="3" class="fb-actor-be" />
+        <rect x="860" y="10" width="230" height="3" rx="1" class="fb-actor-hi" data-fb="actor-hi" />
+        <text x="975" y="30" text-anchor="middle" class="fb-actor-be-txt">BACKEND MOFI</text>
+      </g>
     </g>
 
     <!-- Líneas de vida -->
-    <g class="fb-life">
+    <g class="fb-life" clip-path="url(#fb-life-clip)">
       <line x1="145" y1="42" x2="145" y2="162" />
       <line x1="560" y1="42" x2="560" y2="104" />
       <line x1="975" y1="42" x2="975" y2="162" />
@@ -64,32 +89,60 @@
 
     <!-- Mensajes de secuencia -->
     <g class="fb-msg">
-      <path d="M153 62 H552" marker-end="url(#fb-arw)" />
-      <text x="352" y="56" text-anchor="middle">01 · Toca “Continuar con Google” (2 toques)</text>
+      <!-- 1. App -> Firebase Auth -->
+      <g data-fb="step" data-step="1" data-from="0" data-to="1" data-dir="ltr" data-tone="base">
+        <path d="M153 62 H552" marker-end="url(#fb-arw)" clip-path="url(#fb-clip-1)" />
+        <path d="M153 62 H552" class="fb-flow-stream fb-flow-stream--base" marker-end="url(#fb-arw)" data-fb="stream" />
+        <circle cx="145" cy="62" r="3.4" class="fb-node-dot fb-node-dot--base" data-fb="from-dot" />
+        <circle cx="560" cy="62" r="3.4" class="fb-node-dot fb-node-dot--base" data-fb="to-dot" />
+        <text x="352" y="56" text-anchor="middle" data-fb="lbl">01 · Toca “Continuar con Google” (2 toques)</text>
+      </g>
 
-      <path d="M552 88 H153" marker-end="url(#fb-arw)" class="fb-dashed" />
-      <text x="352" y="82" text-anchor="middle">02 · Devuelve ID Token firmado por Google</text>
+      <!-- 2. Firebase Auth -> App -->
+      <g data-fb="step" data-step="2" data-from="1" data-to="0" data-dir="rtl" data-tone="base">
+        <path d="M552 88 H153" marker-end="url(#fb-arw)" class="fb-dashed" clip-path="url(#fb-clip-2)" />
+        <path d="M552 88 H153" class="fb-flow-stream fb-flow-stream--base" marker-end="url(#fb-arw)" data-fb="stream" />
+        <circle cx="560" cy="88" r="3.4" class="fb-node-dot fb-node-dot--base" data-fb="from-dot" />
+        <circle cx="145" cy="88" r="3.4" class="fb-node-dot fb-node-dot--base" data-fb="to-dot" />
+        <text x="352" y="82" text-anchor="middle" data-fb="lbl">02 · Devuelve ID Token firmado por Google</text>
+      </g>
 
-      <path d="M153 118 H886" marker-end="url(#fb-arw)" />
-      <text x="480" y="112" text-anchor="middle">03 · POST /auth/google (ID Token)</text>
+      <!-- 3. App -> Backend MOFI -->
+      <g data-fb="step" data-step="3" data-from="0" data-to="2" data-dir="ltr" data-tone="verify">
+        <path d="M153 118 H886" marker-end="url(#fb-arw)" clip-path="url(#fb-clip-3)" />
+        <path d="M153 118 H886" class="fb-flow-stream fb-flow-stream--base" marker-end="url(#fb-arw)" data-fb="stream" />
+        <circle cx="145" cy="118" r="3.4" class="fb-node-dot fb-node-dot--base" data-fb="from-dot" />
+        <text x="480" y="112" text-anchor="middle" data-fb="lbl">03 · POST /auth/google (ID Token)</text>
+      </g>
 
       <!-- Caja verifyIdToken -->
-      <rect x="892" y="103" width="166" height="24" rx="3" class="fb-verify" />
-      <text x="975" y="119" text-anchor="middle" class="fb-verify-txt">verifyIdToken()</text>
+      <g data-fb="verify">
+        <rect x="892" y="103" width="166" height="24" rx="3" class="fb-verify" />
+        <rect x="892" y="103" width="166" height="24" rx="3" class="fb-verify-hi" data-fb="verify-hi" />
+        <text x="975" y="119" text-anchor="middle" class="fb-verify-txt">verifyIdToken()</text>
+      </g>
 
-      <path d="M967 148 H153" marker-end="url(#fb-arw-ok)" class="fb-line-ok" />
-      <text x="560" y="142" text-anchor="middle" class="fb-txt-ok">
-        04 · Emite JWT propio (30 min) + Refresh Token rotativo
-      </text>
+      <!-- 4. Backend MOFI -> App -->
+      <g data-fb="step" data-step="4" data-from="2" data-to="0" data-dir="rtl" data-tone="ok">
+        <path d="M967 148 H153" marker-end="url(#fb-arw-ok)" class="fb-line-ok" clip-path="url(#fb-clip-4)" />
+        <path d="M967 148 H153" class="fb-flow-stream fb-flow-stream--ok" marker-end="url(#fb-arw-ok)" data-fb="stream" />
+        <circle cx="975" cy="148" r="3.4" class="fb-node-dot fb-node-dot--ok" data-fb="from-dot" />
+        <circle cx="145" cy="148" r="3.4" class="fb-node-dot fb-node-dot--ok" data-fb="to-dot" />
+        <text x="560" y="142" text-anchor="middle" class="fb-txt-ok" data-fb="lbl">
+          04 · Emite JWT propio (30 min) + Refresh Token rotativo
+        </text>
+      </g>
     </g>
 
     <!-- Línea de corte: fin de Firebase -->
     <g class="fb-cut">
-      <line x1="30" y1="176" x2="1090" y2="176" />
-      <rect x="330" y="164" width="460" height="22" rx="3" class="fb-cut-pill" />
-      <text x="560" y="179" text-anchor="middle" class="fb-cut-txt">
-        AQUÍ TERMINA FIREBASE · EL RESTO DE LA APP USA SOLO SESIÓN PROPIA
-      </text>
+      <line x1="30" y1="176" x2="1090" y2="176" data-fb="cut-line" />
+      <g data-fb="cut-pill">
+        <rect x="330" y="164" width="460" height="22" rx="3" class="fb-cut-pill" />
+        <text x="560" y="179" text-anchor="middle" class="fb-cut-txt">
+          AQUÍ TERMINA FIREBASE · EL RESTO DE LA APP USA SOLO SESIÓN PROPIA
+        </text>
+      </g>
     </g>
   </svg>
   <figcaption class="figure__cap">
@@ -131,8 +184,45 @@
     fill: var(--ink);
   }
 
-  .fb-actors .fb-actor-be + text {
+  .fb-actors .fb-actor-be-txt {
     fill: var(--paper-sheet);
+  }
+
+  .fb-actor .fb-actor-hi {
+    fill: var(--rule);
+    stroke: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .fb-msg .fb-flow-stream {
+    fill: none;
+    stroke-width: 2.2;
+    stroke-dasharray: 6 6;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .fb-msg .fb-flow-stream--base {
+    stroke: var(--rule);
+  }
+
+  .fb-msg .fb-flow-stream--ok {
+    stroke: var(--ok);
+  }
+
+  .fb-node-dot {
+    stroke: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .fb-node-dot--base {
+    fill: var(--rule);
+  }
+
+  .fb-node-dot--ok {
+    fill: var(--ok);
   }
 
   .fb-life line {
@@ -182,6 +272,14 @@
     stroke-width: 1.2;
   }
 
+  .fb-verify-hi {
+    fill: none;
+    stroke: var(--cyan);
+    stroke-width: 2.2;
+    opacity: 0;
+    pointer-events: none;
+  }
+
   .fb-msg .fb-verify-txt {
     font-family: var(--mono);
     font-size: 11px;
@@ -207,5 +305,14 @@
     font-weight: 700;
     letter-spacing: 0.06em;
     fill: var(--mark);
+  }
+
+  @media print {
+    .fb-actor .fb-actor-hi,
+    .fb-flow-stream,
+    .fb-node-dot,
+    .fb-verify-hi {
+      display: none !important;
+    }
   }
 </style>

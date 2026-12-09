@@ -8,6 +8,7 @@
 <figure
   class="figure ad"
   data-zoomable
+  data-diagram="arch-diagram"
   tabindex="0"
   role="button"
   aria-label="Ampliar diagrama: Arquitectura del sistema"
@@ -161,6 +162,18 @@
       marker-end="url(#arw-mark)"
     />
 
+    <!-- Flujo animado en flechas (rutas limpias de extremo a extremo, oculto en reposo e impresión) -->
+    <g class="ad-streams">
+      <path d="M142 82 V102 H161 V152" class="ad-stream" marker-end="url(#arw-mark)" data-ad="app-nginx" />
+      <path d="M688 82 V102 H161 V152" class="ad-stream" marker-end="url(#arw-mark)" data-ad="web-nginx" />
+      <path d="M415 82 V102 H161 V152" class="ad-stream" marker-end="url(#arw-mark)" data-ad="admin-nginx" />
+      <path d="M276 198 H366" class="ad-stream" marker-end="url(#arw-mark)" data-ad="nginx-api" />
+      <path d="M440 246 V274 H230 V298" class="ad-stream" marker-end="url(#arw-mark)" data-ad="api-neon" />
+      <path d="M784 198 H862 V141 H962" class="ad-stream" marker-end="url(#arw-mark)" data-ad="api-mp" />
+      <path d="M962 141 H866" class="ad-stream" marker-end="url(#arw-mark)" data-ad="mp-api" />
+      <path d="M640 246 V298" class="ad-stream" marker-end="url(#arw-mark)" data-ad="api-r2" />
+    </g>
+
     <!-- Etiquetas de conexión con fondo limpio -->
     <rect x="190" y="93" width="52" height="16" rx="2" class="ad-pill" />
     <text x="216" y="104" text-anchor="middle" class="ad-link-label">HTTPS</text>
@@ -296,6 +309,21 @@
 
   .ad-head-mark {
     fill: var(--mark);
+  }
+
+  .ad-stream {
+    fill: none;
+    stroke: var(--mark);
+    stroke-width: 2.6;
+    stroke-dasharray: 9 9;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media print {
+    .ad-streams {
+      display: none !important;
+    }
   }
 
   .ad-pill {

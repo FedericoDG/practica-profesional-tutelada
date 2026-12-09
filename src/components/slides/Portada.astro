@@ -38,9 +38,9 @@ const specs = [
       <!-- Marca de agua técnica de compás y ejes de plano -->
       <svg class="hero__draft" viewBox="0 0 360 360" aria-hidden="true">
         <g fill="none" stroke="currentColor">
-          <circle cx="250" cy="110" r="142" stroke-width="0.9" stroke-dasharray="4 5" />
+          <circle cx="250" cy="110" r="142" stroke-width="0.9" stroke-dasharray="4 5" class="hero__draft-ring-outer" />
           <circle cx="250" cy="110" r="96" stroke-width="0.8" />
-          <circle cx="250" cy="110" r="46" stroke-width="0.8" stroke-dasharray="2 4" />
+          <circle cx="250" cy="110" r="46" stroke-width="0.8" stroke-dasharray="2 4" class="hero__draft-ring-inner" />
           <path d="M84 110 H360 M250 0 V274" stroke-width="0.7" />
           <path d="M148 8 L352 212 M352 8 L148 212" stroke-width="0.55" stroke-dasharray="2 6" />
           <circle cx="250" cy="110" r="3" fill="currentColor" />
@@ -179,6 +179,37 @@ const specs = [
     opacity: 0.11;
     pointer-events: none;
     z-index: 0;
+  }
+
+  .hero__draft-ring-outer,
+  .hero__draft-ring-inner {
+    transform-origin: 250px 110px;
+  }
+
+  :global(#portada.is-active) .hero__draft-ring-outer {
+    animation: hero-compass-cw 95s linear infinite;
+  }
+
+  :global(#portada.is-active) .hero__draft-ring-inner {
+    animation: hero-compass-ccw 64s linear infinite;
+  }
+
+  @keyframes hero-compass-cw {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes hero-compass-ccw {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(-360deg);
+    }
   }
 
   .hero__top {
@@ -490,7 +521,19 @@ const specs = [
     }
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    :global(#portada.is-active) .hero__draft-ring-outer,
+    :global(#portada.is-active) .hero__draft-ring-inner {
+      animation: none !important;
+    }
+  }
+
   @media print {
+    :global(#portada.is-active) .hero__draft-ring-outer,
+    :global(#portada.is-active) .hero__draft-ring-inner {
+      animation: none !important;
+    }
+
     .hero__main,
     .hero__side :global(.figure),
     .hero__side :global(.pf) {

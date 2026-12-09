@@ -9,6 +9,7 @@
   <figure
     class="figure sf"
     data-zoomable
+    data-diagram="security-session"
     tabindex="0"
     role="button"
     aria-label="Ampliar esquema: Rotación y revocación de refresh token"
@@ -31,29 +32,61 @@
         >
           <path d="M0 0 L8 4 L0 8 z" class="sf-head" />
         </marker>
+        <marker
+          id="sf1-arw-ok"
+          viewBox="0 0 8 8"
+          refX="7"
+          refY="4"
+          markerWidth="5.5"
+          markerHeight="5.5"
+          orient="auto-start-reverse"
+        >
+          <path d="M0 0 L8 4 L0 8 z" class="sf-head-ok" />
+        </marker>
+        <clipPath id="sf1-clip-0">
+          <rect data-sf1="clip-0" x="152" y="51" width="40" height="16" />
+        </clipPath>
+        <clipPath id="sf1-clip-1">
+          <rect data-sf1="clip-1" x="340" y="51" width="40" height="16" />
+        </clipPath>
+        <clipPath id="sf1-clip-rev">
+          <rect data-sf1="clip-rev" x="260" y="78" width="36" height="24" />
+        </clipPath>
       </defs>
 
       <rect x="8" y="8" width="524" height="108" rx="4" class="sf-panel-bg" />
-      <text x="22" y="27" class="sf-kicker">SESIÓN · JWT CORTO + REFRESH ROTATIVO</text>
+      <text x="22" y="27" class="sf-kicker" data-sf1="kicker">SESIÓN · JWT CORTO + REFRESH ROTATIVO</text>
 
-      <rect x="22" y="40" width="128" height="38" rx="3" class="sf-box" />
-      <text x="86" y="57" text-anchor="middle" class="sf-btitle">Access JWT</text>
-      <text x="86" y="70" text-anchor="middle" class="sf-bsub">Expira 30 min</text>
+      <g data-sf1="stage-0">
+        <rect x="22" y="40" width="128" height="38" rx="3" class="sf-box" />
+        <rect x="22" y="40" width="128" height="3" rx="1" class="sf-hi sf-hi--rule" data-sf1="hi-0" />
+        <text x="86" y="57" text-anchor="middle" class="sf-btitle">Access JWT</text>
+        <text x="86" y="70" text-anchor="middle" class="sf-bsub">Expira 30 min</text>
+      </g>
 
-      <path d="M154 59 H188" marker-end="url(#sf1-arw)" class="sf-line" />
+      <path d="M154 59 H188" marker-end="url(#sf1-arw)" class="sf-line" clip-path="url(#sf1-clip-0)" />
+      <path d="M154 59 H188" marker-end="url(#sf1-arw)" class="sf-stream sf-stream--rule" data-sf1="stream-0" />
 
-      <rect x="194" y="40" width="144" height="38" rx="3" class="sf-box-cyan" />
-      <text x="266" y="57" text-anchor="middle" class="sf-btitle sf-cyan">Refresh rotativo</text>
-      <text x="266" y="70" text-anchor="middle" class="sf-bsub">Almacenado en BD</text>
+      <g data-sf1="stage-1">
+        <rect x="194" y="40" width="144" height="38" rx="3" class="sf-box-cyan" />
+        <rect x="194" y="40" width="144" height="3" rx="1" class="sf-hi sf-hi--cyan" data-sf1="hi-1" />
+        <text x="266" y="57" text-anchor="middle" class="sf-btitle sf-cyan">Refresh rotativo</text>
+        <text x="266" y="70" text-anchor="middle" class="sf-bsub">Almacenado en BD</text>
+      </g>
 
-      <path d="M342 59 H376" marker-end="url(#sf1-arw)" class="sf-line" />
+      <path d="M342 59 H376" marker-end="url(#sf1-arw)" class="sf-line" clip-path="url(#sf1-clip-1)" />
+      <path d="M342 59 H376" marker-end="url(#sf1-arw-ok)" class="sf-stream sf-stream--ok" data-sf1="stream-1" />
 
-      <rect x="382" y="40" width="136" height="38" rx="3" class="sf-box-ok" />
-      <text x="450" y="57" text-anchor="middle" class="sf-btitle sf-ok">Nuevo par emitido</text>
-      <text x="450" y="70" text-anchor="middle" class="sf-bsub">Uso único</text>
+      <g data-sf1="stage-2">
+        <rect x="382" y="40" width="136" height="38" rx="3" class="sf-box-ok" />
+        <rect x="382" y="40" width="136" height="3" rx="1" class="sf-hi sf-hi--ok" data-sf1="hi-2" />
+        <text x="450" y="57" text-anchor="middle" class="sf-btitle sf-ok">Nuevo par emitido</text>
+        <text x="450" y="70" text-anchor="middle" class="sf-bsub">Uso único</text>
+      </g>
 
-      <path d="M266 78 V97 H292" class="sf-revoke" />
-      <text x="298" y="101" class="sf-revoke-txt">✕ Anterior revocado al instante</text>
+      <path d="M266 78 V97 H292" class="sf-revoke" clip-path="url(#sf1-clip-rev)" />
+      <path d="M266 78 V97 H292" class="sf-stream sf-stream--mark" data-sf1="stream-rev" />
+      <text x="298" y="101" class="sf-revoke-txt" data-sf1="revoke-txt">✕ Anterior revocado al instante</text>
     </svg>
     <figcaption class="figure__cap">
       Sesión · rotación y revocación de refresh token
@@ -63,6 +96,7 @@
   <figure
     class="figure sf"
     data-zoomable
+    data-diagram="security-hmac"
     tabindex="0"
     role="button"
     aria-label="Ampliar esquema: Hash HMAC-SHA256 del DNI"
@@ -85,28 +119,56 @@
         >
           <path d="M0 0 L8 4 L0 8 z" class="sf-head" />
         </marker>
+        <marker
+          id="sf2-arw-ok"
+          viewBox="0 0 8 8"
+          refX="7"
+          refY="4"
+          markerWidth="5.5"
+          markerHeight="5.5"
+          orient="auto-start-reverse"
+        >
+          <path d="M0 0 L8 4 L0 8 z" class="sf-head-ok" />
+        </marker>
+        <clipPath id="sf2-clip-0">
+          <rect data-sf2="clip-0" x="138" y="51" width="40" height="16" />
+        </clipPath>
+        <clipPath id="sf2-clip-1">
+          <rect data-sf2="clip-1" x="348" y="51" width="40" height="16" />
+        </clipPath>
       </defs>
 
       <rect x="8" y="8" width="524" height="108" rx="4" class="sf-panel-bg" />
-      <text x="22" y="27" class="sf-kicker">ANTI-ABUSO · UN DNI, UNA PRUEBA SIN TEXTO PLANO</text>
+      <text x="22" y="27" class="sf-kicker" data-sf2="kicker">ANTI-ABUSO · UN DNI, UNA PRUEBA SIN TEXTO PLANO</text>
 
-      <rect x="22" y="40" width="114" height="38" rx="3" class="sf-box" />
-      <text x="79" y="57" text-anchor="middle" class="sf-btitle">DNI ingresado</text>
-      <text x="79" y="70" text-anchor="middle" class="sf-bsub">No se persiste</text>
+      <g data-sf2="stage-0">
+        <rect x="22" y="40" width="114" height="38" rx="3" class="sf-box" />
+        <rect x="22" y="40" width="114" height="3" rx="1" class="sf-hi sf-hi--rule" data-sf2="hi-0" />
+        <text x="79" y="57" text-anchor="middle" class="sf-btitle">DNI ingresado</text>
+        <text x="79" y="70" text-anchor="middle" class="sf-bsub">No se persiste</text>
+      </g>
 
-      <path d="M140 59 H174" marker-end="url(#sf2-arw)" class="sf-line" />
+      <path d="M140 59 H174" marker-end="url(#sf2-arw)" class="sf-line" clip-path="url(#sf2-clip-0)" />
+      <path d="M140 59 H174" marker-end="url(#sf2-arw)" class="sf-stream sf-stream--rule" data-sf2="stream-0" />
 
-      <rect x="180" y="40" width="166" height="38" rx="3" class="sf-box-mark" />
-      <text x="263" y="57" text-anchor="middle" class="sf-btitle sf-mark">HMAC-SHA256</text>
-      <text x="263" y="70" text-anchor="middle" class="sf-bsub">+ DNI_HASH_SECRET</text>
+      <g data-sf2="stage-1">
+        <rect x="180" y="40" width="166" height="38" rx="3" class="sf-box-mark" />
+        <rect x="180" y="40" width="166" height="3" rx="1" class="sf-hi sf-hi--mark" data-sf2="hi-1" />
+        <text x="263" y="57" text-anchor="middle" class="sf-btitle sf-mark">HMAC-SHA256</text>
+        <text x="263" y="70" text-anchor="middle" class="sf-bsub">+ DNI_HASH_SECRET</text>
+      </g>
 
-      <path d="M350 59 H384" marker-end="url(#sf2-arw)" class="sf-line" />
+      <path d="M350 59 H384" marker-end="url(#sf2-arw)" class="sf-line" clip-path="url(#sf2-clip-1)" />
+      <path d="M350 59 H384" marker-end="url(#sf2-arw-ok)" class="sf-stream sf-stream--ok" data-sf2="stream-1" />
 
-      <rect x="390" y="40" width="128" height="38" rx="3" class="sf-box-ok" />
-      <text x="454" y="57" text-anchor="middle" class="sf-btitle sf-ok">Huella única</text>
-      <text x="454" y="70" text-anchor="middle" class="sf-bsub">Irreversible en BD</text>
+      <g data-sf2="stage-2">
+        <rect x="390" y="40" width="128" height="38" rx="3" class="sf-box-ok" />
+        <rect x="390" y="40" width="128" height="3" rx="1" class="sf-hi sf-hi--ok" data-sf2="hi-2" />
+        <text x="454" y="57" text-anchor="middle" class="sf-btitle sf-ok">Huella única</text>
+        <text x="454" y="70" text-anchor="middle" class="sf-bsub">Irreversible en BD</text>
+      </g>
 
-      <text x="22" y="102" class="sf-note">
+      <text x="22" y="102" class="sf-note" data-sf2="note">
         ✓ Detecta doble prueba gratuita sin almacenar el DNI en texto plano
       </text>
     </svg>
@@ -202,6 +264,52 @@
     fill: var(--rule);
   }
 
+  .sf-head-ok {
+    fill: var(--ok);
+  }
+
+  .sf-hi {
+    stroke: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .sf-hi--rule {
+    fill: var(--rule);
+  }
+
+  .sf-hi--cyan {
+    fill: var(--cyan);
+  }
+
+  .sf-hi--mark {
+    fill: var(--mark);
+  }
+
+  .sf-hi--ok {
+    fill: var(--ok);
+  }
+
+  .sf-stream {
+    fill: none;
+    stroke-width: 1.8;
+    stroke-dasharray: 4 4;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .sf-stream--rule {
+    stroke: var(--rule);
+  }
+
+  .sf-stream--ok {
+    stroke: var(--ok);
+  }
+
+  .sf-stream--mark {
+    stroke: var(--mark);
+  }
+
   .sf-revoke {
     fill: none;
     stroke: var(--mark-line);
@@ -221,5 +329,12 @@
     font-size: 9.2px;
     font-weight: 600;
     fill: var(--ok);
+  }
+
+  @media print {
+    .sf-hi,
+    .sf-stream {
+      display: none !important;
+    }
   }
 </style>

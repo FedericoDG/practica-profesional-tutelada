@@ -8,6 +8,7 @@
 <figure
   class="figure cr"
   data-zoomable
+  data-diagram="cron-schedule"
   tabindex="0"
   role="button"
   aria-label="Ampliar esquema: Cadencia de las once tareas programadas"
@@ -19,70 +20,108 @@
     aria-label="Once tareas programadas agrupadas en tres frecuencias: Cada minuto (Alertas push en hora local con guardia nocturna 20:00 a 08:00); Horario y diario (Visitas sin cerrar, Recordatorio de reseña, Fin de prueba, Suscripciones, Ratings); y Mantenimiento (Tokens vencidos, Chats cerrados, Perfiles inactivos, Categorías, Limpieza). Abajo una regla indica que todas son idempotentes."
   >
     <!-- Columna 1: CADA MINUTO -->
-    <g class="cr-col">
+    <g class="cr-col" data-cr="col-1">
       <rect x="8" y="8" width="320" height="122" rx="4" class="cr-box cr-box-mark" />
       <rect x="8" y="8" width="320" height="24" rx="4" class="cr-head-mark" />
       <rect x="8" y="24" width="320" height="8" class="cr-head-mark" />
       <text x="20" y="24" class="cr-head-txt">CADA MINUTO · TIEMPO REAL</text>
+      <circle cx="314" cy="20" r="2.6" class="cr-head-dot" data-cr="head-dot-1" />
 
-      <rect x="20" y="42" width="296" height="44" rx="3" class="cr-chip cr-chip-mark" />
-      <text x="32" y="60" class="cr-chip-title">01 · Alertas push programadas</text>
-      <text x="32" y="76" class="cr-chip-sub">Hora local AR · marca ultimoDisparoPara</text>
+      <g data-cr="chip">
+        <rect x="20" y="42" width="296" height="44" rx="3" class="cr-chip cr-chip-mark" />
+        <text x="32" y="60" class="cr-chip-title">01 · Alertas push programadas</text>
+        <text x="32" y="76" class="cr-chip-sub">Hora local AR · marca ultimoDisparoPara</text>
+        <circle cx="304" cy="56" r="2.3" class="cr-task-dot cr-task-dot--mark" data-cr="dot-1" />
+      </g>
 
-      <rect x="20" y="94" width="296" height="26" rx="3" class="cr-badge" />
-      <text x="168" y="111" text-anchor="middle" class="cr-badge-txt">
-        Guardia nocturna 20:00–08:00 configurable en BD
-      </text>
+      <g data-cr="chip">
+        <rect x="20" y="94" width="296" height="26" rx="3" class="cr-badge" />
+        <text x="168" y="111" text-anchor="middle" class="cr-badge-txt">
+          Guardia nocturna 20:00–08:00 configurable en BD
+        </text>
+      </g>
     </g>
 
     <!-- Columna 2: HORARIO / DIARIO -->
-    <g class="cr-col">
+    <g class="cr-col" data-cr="col-2">
       <rect x="342" y="8" width="382" height="122" rx="4" class="cr-box cr-box-cyan" />
       <rect x="342" y="8" width="382" height="24" rx="4" class="cr-head-cyan" />
       <rect x="342" y="24" width="382" height="8" class="cr-head-cyan" />
       <text x="354" y="24" class="cr-head-txt">HORARIO / DIARIO · CICLO DE NEGOCIO (5)</text>
+      <circle cx="710" cy="20" r="2.6" class="cr-head-dot" data-cr="head-dot-2" />
 
-      <rect x="354" y="42" width="174" height="24" rx="3" class="cr-chip" />
-      <text x="364" y="58" class="cr-chip-lbl">02 · Visitas sin cerrar</text>
+      <g data-cr="chip">
+        <rect x="354" y="42" width="174" height="24" rx="3" class="cr-chip" />
+        <text x="364" y="58" class="cr-chip-lbl">02 · Visitas sin cerrar</text>
+        <circle cx="518" cy="54" r="2.3" class="cr-task-dot cr-task-dot--cyan" data-cr="dot-2" />
+      </g>
 
-      <rect x="538" y="42" width="174" height="24" rx="3" class="cr-chip" />
-      <text x="548" y="58" class="cr-chip-lbl">03 · Recordatorio reseña</text>
+      <g data-cr="chip">
+        <rect x="538" y="42" width="174" height="24" rx="3" class="cr-chip" />
+        <text x="548" y="58" class="cr-chip-lbl">03 · Recordatorio reseña</text>
+        <circle cx="702" cy="54" r="2.3" class="cr-task-dot cr-task-dot--cyan" data-cr="dot-2" />
+      </g>
 
-      <rect x="354" y="71" width="174" height="24" rx="3" class="cr-chip" />
-      <text x="364" y="87" class="cr-chip-lbl">04 · Fin de prueba</text>
+      <g data-cr="chip">
+        <rect x="354" y="71" width="174" height="24" rx="3" class="cr-chip" />
+        <text x="364" y="87" class="cr-chip-lbl">04 · Fin de prueba</text>
+        <circle cx="518" cy="83" r="2.3" class="cr-task-dot cr-task-dot--cyan" data-cr="dot-2" />
+      </g>
 
-      <rect x="538" y="71" width="174" height="24" rx="3" class="cr-chip" />
-      <text x="548" y="87" class="cr-chip-lbl">05 · Suscripciones</text>
+      <g data-cr="chip">
+        <rect x="538" y="71" width="174" height="24" rx="3" class="cr-chip" />
+        <text x="548" y="87" class="cr-chip-lbl">05 · Suscripciones</text>
+        <circle cx="702" cy="83" r="2.3" class="cr-task-dot cr-task-dot--cyan" data-cr="dot-2" />
+      </g>
 
-      <rect x="354" y="100" width="358" height="22" rx="3" class="cr-chip" />
-      <text x="364" y="115" class="cr-chip-lbl">06 · Recálculo de ratings y promedios</text>
+      <g data-cr="chip">
+        <rect x="354" y="100" width="358" height="22" rx="3" class="cr-chip" />
+        <text x="364" y="115" class="cr-chip-lbl">06 · Recálculo de ratings y promedios</text>
+        <circle cx="702" cy="111" r="2.3" class="cr-task-dot cr-task-dot--cyan" data-cr="dot-2" />
+      </g>
     </g>
 
     <!-- Columna 3: MANTENIMIENTO -->
-    <g class="cr-col">
+    <g class="cr-col" data-cr="col-3">
       <rect x="738" y="8" width="374" height="122" rx="4" class="cr-box" />
       <rect x="738" y="8" width="374" height="24" rx="4" class="cr-head-rule" />
       <rect x="738" y="24" width="374" height="8" class="cr-head-rule" />
       <text x="750" y="24" class="cr-head-txt">MANTENIMIENTO · HIGIENE DE DATOS (5)</text>
+      <circle cx="1098" cy="20" r="2.6" class="cr-head-dot" data-cr="head-dot-3" />
 
-      <rect x="750" y="42" width="170" height="24" rx="3" class="cr-chip" />
-      <text x="760" y="58" class="cr-chip-lbl">07 · Tokens vencidos</text>
+      <g data-cr="chip">
+        <rect x="750" y="42" width="170" height="24" rx="3" class="cr-chip" />
+        <text x="760" y="58" class="cr-chip-lbl">07 · Tokens vencidos</text>
+        <circle cx="910" cy="54" r="2.3" class="cr-task-dot cr-task-dot--rule" data-cr="dot-3" />
+      </g>
 
-      <rect x="930" y="42" width="170" height="24" rx="3" class="cr-chip" />
-      <text x="940" y="58" class="cr-chip-lbl">08 · Chats cerrados</text>
+      <g data-cr="chip">
+        <rect x="930" y="42" width="170" height="24" rx="3" class="cr-chip" />
+        <text x="940" y="58" class="cr-chip-lbl">08 · Chats cerrados</text>
+        <circle cx="1090" cy="54" r="2.3" class="cr-task-dot cr-task-dot--rule" data-cr="dot-3" />
+      </g>
 
-      <rect x="750" y="71" width="170" height="24" rx="3" class="cr-chip" />
-      <text x="760" y="87" class="cr-chip-lbl">09 · Perfiles inactivos</text>
+      <g data-cr="chip">
+        <rect x="750" y="71" width="170" height="24" rx="3" class="cr-chip" />
+        <text x="760" y="87" class="cr-chip-lbl">09 · Perfiles inactivos</text>
+        <circle cx="910" cy="83" r="2.3" class="cr-task-dot cr-task-dot--rule" data-cr="dot-3" />
+      </g>
 
-      <rect x="930" y="71" width="170" height="24" rx="3" class="cr-chip" />
-      <text x="940" y="87" class="cr-chip-lbl">10 · Categorías</text>
+      <g data-cr="chip">
+        <rect x="930" y="71" width="170" height="24" rx="3" class="cr-chip" />
+        <text x="940" y="87" class="cr-chip-lbl">10 · Categorías</text>
+        <circle cx="1090" cy="83" r="2.3" class="cr-task-dot cr-task-dot--rule" data-cr="dot-3" />
+      </g>
 
-      <rect x="750" y="100" width="350" height="22" rx="3" class="cr-chip" />
-      <text x="760" y="115" class="cr-chip-lbl">11 · Limpieza general y huérfanos</text>
+      <g data-cr="chip">
+        <rect x="750" y="100" width="350" height="22" rx="3" class="cr-chip" />
+        <text x="760" y="115" class="cr-chip-lbl">11 · Limpieza general y huérfanos</text>
+        <circle cx="1090" cy="111" r="2.3" class="cr-task-dot cr-task-dot--rule" data-cr="dot-3" />
+      </g>
     </g>
 
     <!-- Regla inferior de idempotencia -->
-    <g class="cr-rule">
+    <g class="cr-rule" data-cr="idem">
       <rect x="8" y="140" width="1104" height="28" rx="3" class="cr-idem-box" />
       <text x="560" y="158" text-anchor="middle" class="cr-idem-txt">
         ✓ GARANTÍA DE IDEMPOTENCIA · SI CUALQUIER TAREA CORRE DOS VECES, EL SEGUNDO INTENTO NO DUPLICA NI VUELVE A NOTIFICAR
@@ -193,5 +232,35 @@
     font-weight: 700;
     letter-spacing: 0.06em;
     fill: var(--ok);
+  }
+
+  .cr-head-dot {
+    fill: var(--paper-sheet);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cr-task-dot {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cr-task-dot--mark {
+    fill: var(--mark);
+  }
+
+  .cr-task-dot--cyan {
+    fill: var(--cyan);
+  }
+
+  .cr-task-dot--rule {
+    fill: var(--rule);
+  }
+
+  @media print {
+    .cr-head-dot,
+    .cr-task-dot {
+      display: none !important;
+    }
   }
 </style>

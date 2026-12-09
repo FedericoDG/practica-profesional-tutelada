@@ -8,6 +8,7 @@
 <figure
   class="figure vs"
   data-zoomable
+  data-diagram="visita-states"
   tabindex="0"
   role="button"
   aria-label="Ampliar diagrama: Estados de la visita"
@@ -31,71 +32,111 @@
       <marker id="vs-d" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M0 0 L8 4 L0 8 z" class="vs-head-cron" />
       </marker>
+      <clipPath id="vs-clip-acepta">
+        <rect data-vs="clip-acepta" x="192" y="47" width="82" height="20" />
+      </clipPath>
+      <clipPath id="vs-clip-verifica">
+        <rect data-vs="clip-verifica" x="445" y="47" width="82" height="20" />
+      </clipPath>
+      <clipPath id="vs-clip-rechaza">
+        <rect data-vs="clip-rechaza" x="97" y="88" width="20" height="110" />
+      </clipPath>
+      <clipPath id="vs-clip-retira">
+        <rect data-vs="clip-retira" x="160" y="88" width="150" height="114" />
+      </clipPath>
+      <clipPath id="vs-clip-cancela">
+        <rect data-vs="clip-cancela" x="350" y="88" width="20" height="110" />
+      </clipPath>
+      <clipPath id="vs-clip-vence">
+        <rect data-vs="clip-vence" x="414" y="88" width="152" height="114" />
+      </clipPath>
     </defs>
 
     <!-- Transiciones (debajo de las cajas y con fondo limpio en etiquetas) -->
     <!-- PENDIENTE -> CONFIRMADA (cliente, sólido) -->
-    <path d="M194 57 H269" class="vs-edge-cli" marker-end="url(#vs-a)" />
-    <text x="233" y="47" text-anchor="middle" class="vs-lbl-cli">acepta</text>
+    <path d="M194 57 H269" class="vs-edge-cli" marker-end="url(#vs-a)" clip-path="url(#vs-clip-acepta)" />
+    <path d="M194 57 H269" class="vs-flow-stream vs-flow-stream--cli" marker-end="url(#vs-a)" data-vs="stream-acepta" />
+    <text x="233" y="47" text-anchor="middle" class="vs-lbl-cli" data-vs="lbl-acepta">acepta</text>
 
     <!-- CONFIRMADA -> REALIZADA (profesional, guiones) -->
-    <path d="M447 57 H522" class="vs-edge-pro" marker-end="url(#vs-b)" />
-    <text x="486" y="47" text-anchor="middle" class="vs-lbl-pro">verifica</text>
+    <path d="M447 57 H522" class="vs-edge-pro" marker-end="url(#vs-b)" clip-path="url(#vs-clip-verifica)" />
+    <path d="M447 57 H522" class="vs-flow-stream vs-flow-stream--pro" marker-end="url(#vs-b)" data-vs="stream-verifica" />
+    <text x="486" y="47" text-anchor="middle" class="vs-lbl-pro" data-vs="lbl-verifica">verifica</text>
 
     <!-- PENDIENTE -> RECHAZADA (cliente, sólido) -->
-    <path d="M107 90 V194" class="vs-edge-cli" marker-end="url(#vs-a)" />
-    <text x="116" y="146" class="vs-lbl-cli">rechaza</text>
+    <path d="M107 90 V194" class="vs-edge-cli" marker-end="url(#vs-a)" clip-path="url(#vs-clip-rechaza)" />
+    <path d="M107 90 V194" class="vs-flow-stream vs-flow-stream--cli" marker-end="url(#vs-a)" data-vs="stream-rechaza" />
+    <text x="116" y="146" class="vs-lbl-cli" data-vs="lbl-rechaza">rechaza</text>
 
     <!-- PENDIENTE -> CANCELADA (profesional, guiones) -->
-    <path d="M168 90 C 190 148, 250 162, 302 195" class="vs-edge-pro" marker-end="url(#vs-b)" />
-    <rect x="203" y="131" width="54" height="16" rx="2" class="vs-pill" />
-    <text x="230" y="142.5" text-anchor="middle" class="vs-lbl-pro">retira</text>
+    <path d="M168 90 C 190 148, 250 162, 302 195" class="vs-edge-pro" marker-end="url(#vs-b)" clip-path="url(#vs-clip-retira)" />
+    <path d="M168 90 C 190 148, 250 162, 302 195" class="vs-flow-stream vs-flow-stream--pro" marker-end="url(#vs-b)" data-vs="stream-retira" />
+    <g data-vs="lbl-retira">
+      <rect x="203" y="131" width="54" height="16" rx="2" class="vs-pill" />
+      <text x="230" y="142.5" text-anchor="middle" class="vs-lbl-pro">retira</text>
+    </g>
 
     <!-- CONFIRMADA -> CANCELADA (ambos, raya-punto) -->
-    <path d="M360 90 V194" class="vs-edge-both" marker-end="url(#vs-c)" />
-    <text x="369" y="146" class="vs-lbl-both">cancela</text>
+    <path d="M360 90 V194" class="vs-edge-both" marker-end="url(#vs-c)" clip-path="url(#vs-clip-cancela)" />
+    <path d="M360 90 V194" class="vs-flow-stream vs-flow-stream--both" marker-end="url(#vs-c)" data-vs="stream-cancela" />
+    <text x="369" y="146" class="vs-lbl-both" data-vs="lbl-cancela">cancela</text>
 
     <!-- CONFIRMADA -> NO REALIZADA (cron, punteado, anclado a CONFIRMADA) -->
-    <path d="M422 90 C 446 148, 506 162, 558 195" class="vs-edge-cron" marker-end="url(#vs-d)" />
-    <rect x="454" y="131" width="84" height="16" rx="2" class="vs-pill" />
-    <text x="496" y="142.5" text-anchor="middle" class="vs-lbl-cron">vence (24 h)</text>
+    <path d="M422 90 C 446 148, 506 162, 558 195" class="vs-edge-cron" marker-end="url(#vs-d)" clip-path="url(#vs-clip-vence)" />
+    <path d="M422 90 C 446 148, 506 162, 558 195" class="vs-flow-stream vs-flow-stream--cron" marker-end="url(#vs-d)" data-vs="stream-vence" />
+    <g data-vs="lbl-vence">
+      <rect x="454" y="131" width="84" height="16" rx="2" class="vs-pill" />
+      <text x="496" y="142.5" text-anchor="middle" class="vs-lbl-cron">vence (24 h)</text>
+    </g>
 
     <!-- Estados · Fila superior (camino feliz) -->
-    <g class="vs-state">
+    <g class="vs-node" data-vs="state-pendiente">
       <rect x="20" y="24" width="174" height="66" rx="3" class="vs-box" />
+      <text x="107" y="51" text-anchor="middle" class="vs-name-txt">PENDIENTE</text>
+      <text x="107" y="71" text-anchor="middle" class="vs-sub-txt">el profesional propuso</text>
+      <circle cx="182" cy="36" r="3" class="vs-led vs-led--ink" data-vs="led-pendiente" />
+    </g>
+
+    <g class="vs-node" data-vs="state-confirmada">
       <rect x="273" y="24" width="174" height="66" rx="3" class="vs-box-conf" />
+      <text x="360" y="51" text-anchor="middle" class="vs-name-txt">CONFIRMADA</text>
+      <text x="360" y="71" text-anchor="middle" class="vs-sub-txt">hay código</text>
+      <circle cx="435" cy="36" r="3" class="vs-led vs-led--cyan" data-vs="led-confirmada" />
+    </g>
+
+    <g class="vs-node" data-vs="state-realizada">
       <rect x="526" y="24" width="174" height="66" rx="3" class="vs-box-ok" />
+      <text x="613" y="51" text-anchor="middle" class="vs-name-txt vs-name-ok">REALIZADA</text>
+      <text x="613" y="71" text-anchor="middle" class="vs-sub-txt">código verificado</text>
+      <circle cx="688" cy="36" r="3" class="vs-led vs-led--ok" data-vs="led-realizada" />
     </g>
 
     <!-- Estados · Fila inferior (salidas sin obra) -->
-    <g class="vs-state">
+    <g class="vs-node" data-vs="state-rechazada">
       <rect x="20" y="198" width="174" height="62" rx="3" class="vs-box-soft" />
+      <text x="107" y="224" text-anchor="middle" class="vs-name-txt">RECHAZADA</text>
+      <text x="107" y="244" text-anchor="middle" class="vs-sub-txt">el cliente dijo no</text>
+      <circle cx="182" cy="210" r="3" class="vs-led vs-led--ink" data-vs="led-rechazada" />
+    </g>
+
+    <g class="vs-node" data-vs="state-cancelada">
       <rect x="273" y="198" width="174" height="62" rx="3" class="vs-box-soft" />
+      <text x="360" y="224" text-anchor="middle" class="vs-name-txt">CANCELADA</text>
+      <text x="360" y="244" text-anchor="middle" class="vs-sub-txt">se cayó el acuerdo</text>
+      <circle cx="435" cy="210" r="3" class="vs-led vs-led--ink" data-vs="led-cancelada" />
+    </g>
+
+    <g class="vs-node" data-vs="state-no-realizada">
       <rect x="526" y="198" width="174" height="62" rx="3" class="vs-box-warn" />
-    </g>
-
-    <g class="vs-name">
-      <text x="107" y="51" text-anchor="middle">PENDIENTE</text>
-      <text x="360" y="51" text-anchor="middle">CONFIRMADA</text>
-      <text x="613" y="51" text-anchor="middle" class="vs-name-ok">REALIZADA</text>
-      <text x="107" y="224" text-anchor="middle">RECHAZADA</text>
-      <text x="360" y="224" text-anchor="middle">CANCELADA</text>
-      <text x="613" y="224" text-anchor="middle" class="vs-name-warn">NO REALIZADA</text>
-    </g>
-
-    <g class="vs-sub">
-      <text x="107" y="71" text-anchor="middle">el profesional propuso</text>
-      <text x="360" y="71" text-anchor="middle">hay código</text>
-      <text x="613" y="71" text-anchor="middle">código verificado</text>
-      <text x="107" y="244" text-anchor="middle">el cliente dijo no</text>
-      <text x="360" y="244" text-anchor="middle">se cayó el acuerdo</text>
-      <text x="613" y="244" text-anchor="middle">24 h sin cerrar</text>
+      <text x="613" y="224" text-anchor="middle" class="vs-name-txt vs-name-warn">NO REALIZADA</text>
+      <text x="613" y="244" text-anchor="middle" class="vs-sub-txt">24 h sin cerrar</text>
+      <circle cx="688" cy="210" r="3" class="vs-led vs-led--mark" data-vs="led-no-realizada" />
     </g>
 
     <!-- Separador y leyenda -->
-    <line x1="20" y1="284" x2="700" y2="284" class="vs-div" />
+    <line x1="20" y1="284" x2="700" y2="284" class="vs-div" data-vs="div" />
 
-    <g class="vs-legend">
+    <g class="vs-legend" data-vs="legend">
       <path d="M20 310 H58" class="vs-edge-cli" marker-end="url(#vs-a)" />
       <text x="66" y="313.5">cliente</text>
 
@@ -108,8 +149,10 @@
       <path d="M434 310 H472" class="vs-edge-cron" marker-end="url(#vs-d)" />
       <text x="480" y="313.5">cron</text>
 
-      <rect x="572" y="298" width="128" height="22" rx="3" class="vs-note-pill" />
-      <text x="636" y="312.5" text-anchor="middle" class="vs-note-txt">409 SI CAMBIÓ</text>
+      <g data-vs="badge-409">
+        <rect x="572" y="298" width="128" height="22" rx="3" class="vs-note-pill" />
+        <text x="636" y="312.5" text-anchor="middle" class="vs-note-txt">409 SI CAMBIÓ</text>
+      </g>
     </g>
   </svg>
   <figcaption class="figure__cap">
@@ -158,7 +201,7 @@
     stroke-dasharray: 4 3;
   }
 
-  .vs-name text {
+  .vs-name-txt {
     font-family: var(--sans);
     font-size: 13px;
     font-weight: 700;
@@ -166,19 +209,64 @@
     fill: var(--ink);
   }
 
-  .vs-name .vs-name-ok {
+  .vs-name-txt.vs-name-ok {
     fill: var(--ok);
   }
 
-  .vs-name .vs-name-warn {
+  .vs-name-txt.vs-name-warn {
     fill: var(--mark);
   }
 
-  .vs-sub text {
+  .vs-sub-txt {
     font-family: var(--mono);
     font-size: 9.5px;
     letter-spacing: 0.02em;
     fill: var(--ink-mid);
+  }
+
+  .vs-flow-stream {
+    fill: none;
+    stroke-width: 1.8;
+    stroke-dasharray: 5 5;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .vs-flow-stream--cli {
+    stroke: var(--ink);
+  }
+
+  .vs-flow-stream--pro {
+    stroke: var(--cyan);
+  }
+
+  .vs-flow-stream--both {
+    stroke: var(--ink-mid);
+  }
+
+  .vs-flow-stream--cron {
+    stroke: var(--mark);
+  }
+
+  .vs-led {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .vs-led--ink {
+    fill: var(--ink);
+  }
+
+  .vs-led--cyan {
+    fill: var(--cyan);
+  }
+
+  .vs-led--ok {
+    fill: var(--ok);
+  }
+
+  .vs-led--mark {
+    fill: var(--mark);
   }
 
   .vs-edge-cli {
@@ -280,5 +368,12 @@
     font-weight: 700;
     letter-spacing: 0.06em;
     fill: var(--mark);
+  }
+
+  @media print {
+    .vs-flow-stream,
+    .vs-led {
+      display: none !important;
+    }
   }
 </style>

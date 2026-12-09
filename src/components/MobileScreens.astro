@@ -8,6 +8,7 @@
 <figure
   class="figure ap"
   data-zoomable
+  data-diagram="mobile-screens"
   tabindex="0"
   role="button"
   aria-label="Ampliar diagrama: Pantallas · buscar, conversar, agendar"
@@ -30,127 +31,206 @@
       >
         <path d="M0 0 L8 4 L0 8 z" class="ap-head" />
       </marker>
+      <marker
+        id="ap-arw-mark"
+        viewBox="0 0 8 8"
+        refX="7"
+        refY="4"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto-start-reverse"
+      >
+        <path d="M0 0 L8 4 L0 8 z" class="ap-head-mark" />
+      </marker>
+      <marker
+        id="ap-arw-ok"
+        viewBox="0 0 8 8"
+        refX="7"
+        refY="4"
+        markerWidth="6"
+        markerHeight="6"
+        orient="auto-start-reverse"
+      >
+        <path d="M0 0 L8 4 L0 8 z" class="ap-head-ok" />
+      </marker>
+      <clipPath id="ap-search-clip">
+        <rect data-ap="search-clip" x="44" y="34" width="84" height="18" />
+      </clipPath>
+      <clipPath id="ap-flow-clip-1">
+        <rect data-ap="flow-clip-1" x="142" y="102" width="36" height="20" />
+      </clipPath>
+      <clipPath id="ap-flow-clip-2">
+        <rect data-ap="flow-clip-2" x="304" y="102" width="36" height="20" />
+      </clipPath>
     </defs>
 
     <!-- Pantalla 01 · BUSCAR -->
-    <g class="ap-phone">
-      <rect x="16" y="14" width="124" height="196" rx="12" />
-      <rect x="21" y="19" width="114" height="186" rx="8" class="ap-screen" />
-      <rect x="61" y="23" width="34" height="4" rx="2" class="ap-notch" />
+    <g data-ap="screen-1">
+      <g class="ap-phone">
+        <rect x="16" y="14" width="124" height="196" rx="12" />
+        <rect x="21" y="19" width="114" height="186" rx="8" class="ap-screen" />
+        <rect x="61" y="23" width="34" height="4" rx="2" class="ap-notch" />
+      </g>
+      <g class="ap-ui">
+        <!-- Barra de búsqueda -->
+        <g data-ap="search-bar">
+          <rect x="27" y="34" width="102" height="18" rx="4" class="ap-bar" />
+          <circle cx="36" cy="43" r="3.2" class="ap-ico-rule" />
+          <path d="M38.5 45.5 L41 48" class="ap-ico-rule" />
+          <text x="45" y="45.5" class="ap-ui-txt" clip-path="url(#ap-search-clip)">Plomero · 5 km</text>
+        </g>
+
+        <!-- Grilla 2x2 de oficios -->
+        <g data-ap="tile" data-ap-tile="plomeria">
+          <rect x="27" y="59" width="48" height="48" rx="4" class="ap-tile-mark" />
+          <!-- Ícono llave inglesa -->
+          <circle cx="51" cy="76" r="5" class="ap-ico-mark" />
+          <path d="M51 81 V91" class="ap-ico-mark" />
+          <text x="51" y="101" text-anchor="middle" class="ap-tile-txt-mark">Plomería</text>
+        </g>
+        <circle cx="51" cy="83" r="14" class="ap-tap-ring" data-ap="tap-ring-1" />
+
+        <g data-ap="tile">
+          <rect x="81" y="59" width="48" height="48" rx="4" class="ap-tile" />
+          <!-- Ícono rayo -->
+          <path d="M107 71 L101 80 H106 L103 89 L110 79 H105 Z" class="ap-ico-rule" />
+          <text x="105" y="101" text-anchor="middle" class="ap-tile-txt">Electric.</text>
+        </g>
+
+        <g data-ap="tile">
+          <rect x="27" y="113" width="48" height="48" rx="4" class="ap-tile" />
+          <!-- Ícono llama / gas -->
+          <path d="M51 124 C55 129 55 135 51 138 C47 135 47 129 51 124 Z" class="ap-ico-rule" />
+          <text x="51" y="155" text-anchor="middle" class="ap-tile-txt">Gas</text>
+        </g>
+
+        <g data-ap="tile">
+          <rect x="81" y="113" width="48" height="48" rx="4" class="ap-tile" />
+          <!-- Ícono rodillo -->
+          <rect x="97" y="126" width="14" height="6" rx="1.5" class="ap-ico-rule" />
+          <path d="M111 129 H114 V134 H105 V140" class="ap-ico-rule" />
+          <text x="105" y="155" text-anchor="middle" class="ap-tile-txt">Pintura</text>
+        </g>
+
+        <!-- Barra inferior -->
+        <g data-ap="nav-bar">
+          <rect x="27" y="180" width="102" height="18" rx="4" class="ap-nav" />
+          <circle cx="44" cy="189" r="3" class="ap-dot-active" />
+          <circle cx="67" cy="189" r="2.5" class="ap-dot" />
+          <circle cx="89" cy="189" r="2.5" class="ap-dot" />
+          <circle cx="112" cy="189" r="2.5" class="ap-dot" />
+        </g>
+      </g>
     </g>
-    <g class="ap-ui">
-      <!-- Barra de búsqueda -->
-      <rect x="27" y="34" width="102" height="18" rx="4" class="ap-bar" />
-      <circle cx="36" cy="43" r="3.2" class="ap-ico-rule" />
-      <path d="M38.5 45.5 L41 48" class="ap-ico-rule" />
-      <text x="45" y="45.5" class="ap-ui-txt">Plomero · 5 km</text>
 
-      <!-- Grilla 2x2 de oficios -->
-      <rect x="27" y="59" width="48" height="48" rx="4" class="ap-tile-mark" />
-      <!-- Ícono llave inglesa -->
-      <circle cx="51" cy="76" r="5" class="ap-ico-mark" />
-      <path d="M51 81 V91" class="ap-ico-mark" />
-      <text x="51" y="101" text-anchor="middle" class="ap-tile-txt-mark">Plomería</text>
-
-      <rect x="81" y="59" width="48" height="48" rx="4" class="ap-tile" />
-      <!-- Ícono rayo -->
-      <path d="M107 71 L101 80 H106 L103 89 L110 79 H105 Z" class="ap-ico-rule" />
-      <text x="105" y="101" text-anchor="middle" class="ap-tile-txt">Electric.</text>
-
-      <rect x="27" y="113" width="48" height="48" rx="4" class="ap-tile" />
-      <!-- Ícono llama / gas -->
-      <path d="M51 124 C55 129 55 135 51 138 C47 135 47 129 51 124 Z" class="ap-ico-rule" />
-      <text x="51" y="155" text-anchor="middle" class="ap-tile-txt">Gas</text>
-
-      <rect x="81" y="113" width="48" height="48" rx="4" class="ap-tile" />
-      <!-- Ícono rodillo -->
-      <rect x="97" y="126" width="14" height="6" rx="1.5" class="ap-ico-rule" />
-      <path d="M111 129 H114 V134 H105 V140" class="ap-ico-rule" />
-      <text x="105" y="155" text-anchor="middle" class="ap-tile-txt">Pintura</text>
-
-      <!-- Barra inferior -->
-      <rect x="27" y="180" width="102" height="18" rx="4" class="ap-nav" />
-      <circle cx="44" cy="189" r="3" class="ap-dot-active" />
-      <circle cx="67" cy="189" r="2.5" class="ap-dot" />
-      <circle cx="89" cy="189" r="2.5" class="ap-dot" />
-      <circle cx="112" cy="189" r="2.5" class="ap-dot" />
+    <!-- Flecha 01 -> 02 -->
+    <g class="ap-flow" data-ap="flow-1">
+      <path d="M144 112 H174" marker-end="url(#ap-arw)" clip-path="url(#ap-flow-clip-1)" />
+      <path d="M144 112 H174" class="ap-flow-stream ap-flow-stream--mark" marker-end="url(#ap-arw-mark)" data-ap="stream-1" />
     </g>
 
     <!-- Pantalla 02 · CONVERSAR -->
-    <g class="ap-phone">
-      <rect x="178" y="14" width="124" height="196" rx="12" />
-      <rect x="183" y="19" width="114" height="186" rx="8" class="ap-screen" />
-      <rect x="223" y="23" width="34" height="4" rx="2" class="ap-notch" />
+    <g data-ap="screen-2">
+      <g class="ap-phone">
+        <rect x="178" y="14" width="124" height="196" rx="12" />
+        <rect x="183" y="19" width="114" height="186" rx="8" class="ap-screen" />
+        <rect x="223" y="23" width="34" height="4" rx="2" class="ap-notch" />
+      </g>
+      <g class="ap-ui">
+        <!-- Header contacto -->
+        <g data-ap="chat-head">
+          <rect x="189" y="32" width="102" height="18" rx="3" class="ap-headbar" />
+          <circle cx="198" cy="41" r="4.5" class="ap-ico-rule" />
+          <text x="206" y="43.5" class="ap-ui-bold">Carlos M.</text>
+          <circle cx="282" cy="41" r="4.5" class="ap-ok-badge" />
+          <path d="M279.8 41 L281.4 42.6 L284.4 39.4" class="ap-ok-check" data-ap="verified-check" />
+        </g>
+
+        <!-- Burbujas -->
+        <g data-ap="bubble-in">
+          <rect x="189" y="57" width="66" height="18" rx="5" class="ap-bubble-in" />
+          <path d="M195 64 h44 M195 69 h30" class="ap-hint" />
+        </g>
+
+        <g data-ap="bubble-out">
+          <rect x="223" y="80" width="68" height="18" rx="5" class="ap-bubble-out" />
+          <path d="M229 87 h46 M229 92 h32" class="ap-hint-rule" />
+        </g>
+
+        <!-- Tarjeta propuesta de sistema -->
+        <g data-ap="proposal-card">
+          <rect x="189" y="105" width="102" height="54" rx="4" class="ap-prop-card" />
+          <text x="240" y="118" text-anchor="middle" class="ap-prop-kicker">PROPUESTA · JUE 15H</text>
+          <path d="M197 125 h86" class="ap-prop-rule" />
+          <g data-ap="btn-ok">
+            <rect x="195" y="133" width="43" height="18" rx="3" class="ap-btn-ok" />
+            <text x="216.5" y="144.5" text-anchor="middle" class="ap-btn-ok-txt">Aceptar</text>
+          </g>
+          <g data-ap="btn-no">
+            <rect x="242" y="133" width="43" height="18" rx="3" class="ap-btn-no" />
+            <text x="263.5" y="144.5" text-anchor="middle" class="ap-btn-no-txt">Rechazar</text>
+          </g>
+          <circle cx="216.5" cy="142" r="12" class="ap-tap-ring ap-tap-ring--ok" data-ap="tap-ring-2" />
+        </g>
+
+        <!-- Barra de entrada -->
+        <g data-ap="chat-input">
+          <rect x="189" y="180" width="80" height="18" rx="9" class="ap-bar" />
+          <path d="M197 189 h42" class="ap-hint" />
+          <circle cx="281" cy="189" r="8" class="ap-send" />
+          <path d="M278 189 H284 M282 186.5 L284.5 189 L282 191.5" class="ap-send-arw" />
+        </g>
+      </g>
     </g>
-    <g class="ap-ui">
-      <!-- Header contacto -->
-      <rect x="189" y="32" width="102" height="18" rx="3" class="ap-headbar" />
-      <circle cx="198" cy="41" r="4.5" class="ap-ico-rule" />
-      <text x="206" y="43.5" class="ap-ui-bold">Carlos M.</text>
-      <circle cx="282" cy="41" r="4.5" class="ap-ok-badge" />
-      <path d="M279.8 41 L281.4 42.6 L284.4 39.4" class="ap-ok-check" />
 
-      <!-- Burbujas -->
-      <rect x="189" y="57" width="66" height="18" rx="5" class="ap-bubble-in" />
-      <path d="M195 64 h44 M195 69 h30" class="ap-hint" />
-
-      <rect x="223" y="80" width="68" height="18" rx="5" class="ap-bubble-out" />
-      <path d="M229 87 h46 M229 92 h32" class="ap-hint-rule" />
-
-      <!-- Tarjeta propuesta de sistema -->
-      <rect x="189" y="105" width="102" height="54" rx="4" class="ap-prop-card" />
-      <text x="240" y="118" text-anchor="middle" class="ap-prop-kicker">PROPUESTA · JUE 15H</text>
-      <path d="M197 125 h86" class="ap-prop-rule" />
-      <rect x="195" y="133" width="43" height="18" rx="3" class="ap-btn-ok" />
-      <text x="216.5" y="144.5" text-anchor="middle" class="ap-btn-ok-txt">Aceptar</text>
-      <rect x="242" y="133" width="43" height="18" rx="3" class="ap-btn-no" />
-      <text x="263.5" y="144.5" text-anchor="middle" class="ap-btn-no-txt">Rechazar</text>
-
-      <!-- Barra de entrada -->
-      <rect x="189" y="180" width="80" height="18" rx="9" class="ap-bar" />
-      <path d="M197 189 h42" class="ap-hint" />
-      <circle cx="281" cy="189" r="8" class="ap-send" />
-      <path d="M278 189 H284 M282 186.5 L284.5 189 L282 191.5" class="ap-send-arw" />
+    <!-- Flecha 02 -> 03 -->
+    <g class="ap-flow" data-ap="flow-2">
+      <path d="M306 112 H336" marker-end="url(#ap-arw)" clip-path="url(#ap-flow-clip-2)" />
+      <path d="M306 112 H336" class="ap-flow-stream ap-flow-stream--ok" marker-end="url(#ap-arw-ok)" data-ap="stream-2" />
     </g>
 
     <!-- Pantalla 03 · AGENDAR -->
-    <g class="ap-phone">
-      <rect x="340" y="14" width="124" height="196" rx="12" />
-      <rect x="345" y="19" width="114" height="186" rx="8" class="ap-screen" />
-      <rect x="385" y="23" width="34" height="4" rx="2" class="ap-notch" />
-    </g>
-    <g class="ap-ui">
-      <!-- Header confirmada -->
-      <text x="352" y="44" class="ap-ui-bold">Visita</text>
-      <rect x="394" y="34" width="60" height="14" rx="7" class="ap-ok-pill" />
-      <text x="424" y="43.5" text-anchor="middle" class="ap-ok-pill-txt">CONFIRMADA</text>
+    <g data-ap="screen-3">
+      <g class="ap-phone">
+        <rect x="340" y="14" width="124" height="196" rx="12" />
+        <rect x="345" y="19" width="114" height="186" rx="8" class="ap-screen" />
+        <rect x="385" y="23" width="34" height="4" rx="2" class="ap-notch" />
+      </g>
+      <g class="ap-ui">
+        <!-- Header confirmada -->
+        <text x="352" y="44" class="ap-ui-bold">Visita</text>
+        <g data-ap="confirm-pill">
+          <rect x="394" y="34" width="60" height="14" rx="7" class="ap-ok-pill" />
+          <text x="424" y="43.5" text-anchor="middle" class="ap-ok-pill-txt">CONFIRMADA</text>
+        </g>
 
-      <!-- Ficha de visita -->
-      <rect x="351" y="55" width="102" height="42" rx="4" class="ap-tile" />
-      <text x="358" y="69" class="ap-ui-bold">Jue 15:00 · 2,1 km</text>
-      <path d="M358 76 h76 M358 84 h52" class="ap-hint" />
+        <!-- Ficha de visita -->
+        <g data-ap="visit-card">
+          <rect x="351" y="55" width="102" height="42" rx="4" class="ap-tile" />
+          <text x="358" y="69" class="ap-ui-bold">Jue 15:00 · 2,1 km</text>
+          <path d="M358 76 h76 M358 84 h52" class="ap-hint" />
+        </g>
 
-      <!-- Caja código en puerta -->
-      <rect x="351" y="106" width="102" height="54" rx="4" class="ap-code-box" />
-      <text x="402" y="121" text-anchor="middle" class="ap-code-kicker">CÓDIGO EN PUERTA</text>
-      <text x="402" y="146" text-anchor="middle" class="ap-code-val">A7K · 92P</text>
+        <!-- Caja código en puerta -->
+        <g data-ap="code-box">
+          <rect x="351" y="106" width="102" height="54" rx="4" class="ap-code-box" />
+          <text x="402" y="121" text-anchor="middle" class="ap-code-kicker">CÓDIGO EN PUERTA</text>
+          <text x="402" y="146" text-anchor="middle" class="ap-code-val" data-ap="code-val" data-final="A7K · 92P">A7K · 92P</text>
+        </g>
 
-      <!-- Pie habilita reseña -->
-      <rect x="351" y="176" width="102" height="22" rx="4" class="ap-review-bar" />
-      <text x="402" y="190" text-anchor="middle" class="ap-review-txt">Habilita reseña ★</text>
-    </g>
-
-    <!-- Flechas entre pantallas -->
-    <g class="ap-flow">
-      <path d="M144 112 H174" marker-end="url(#ap-arw)" />
-      <path d="M306 112 H336" marker-end="url(#ap-arw)" />
+        <!-- Pie habilita reseña -->
+        <g data-ap="review-bar">
+          <rect x="351" y="176" width="102" height="22" rx="4" class="ap-review-bar" />
+          <text x="402" y="190" text-anchor="middle" class="ap-review-txt">Habilita reseña ★</text>
+        </g>
+      </g>
     </g>
 
     <!-- Rótulos inferiores -->
     <g class="ap-label">
-      <text x="78" y="234" text-anchor="middle"><tspan class="ap-label-n">01</tspan> · BUSCAR</text>
-      <text x="240" y="234" text-anchor="middle"><tspan class="ap-label-n">02</tspan> · CONVERSAR</text>
-      <text x="402" y="234" text-anchor="middle"><tspan class="ap-label-n">03</tspan> · AGENDAR</text>
+      <text x="78" y="234" text-anchor="middle" data-ap="label-1"><tspan class="ap-label-n">01</tspan> · BUSCAR</text>
+      <text x="240" y="234" text-anchor="middle" data-ap="label-2"><tspan class="ap-label-n">02</tspan> · CONVERSAR</text>
+      <text x="402" y="234" text-anchor="middle" data-ap="label-3"><tspan class="ap-label-n">03</tspan> · AGENDAR</text>
     </g>
   </svg>
   <figcaption class="figure__cap">
@@ -423,6 +503,29 @@
     fill: var(--rule);
   }
 
+  .ap-head-mark {
+    fill: var(--mark);
+  }
+
+  .ap-head-ok {
+    fill: var(--ok);
+  }
+
+  .ap-flow .ap-flow-stream {
+    stroke-width: 1.8;
+    stroke-dasharray: 5 5;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .ap-flow .ap-flow-stream--mark {
+    stroke: var(--mark);
+  }
+
+  .ap-flow .ap-flow-stream--ok {
+    stroke: var(--ok);
+  }
+
   .ap-label text {
     font-family: var(--mono);
     font-size: 10px;
@@ -433,5 +536,24 @@
 
   .ap-label-n {
     fill: var(--mark);
+  }
+
+  .ap-tap-ring {
+    fill: none;
+    stroke: var(--mark);
+    stroke-width: 1.4;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .ap-tap-ring--ok {
+    stroke: var(--ok);
+  }
+
+  @media print {
+    .ap-tap-ring,
+    .ap-flow .ap-flow-stream {
+      display: none !important;
+    }
   }
 </style>

@@ -7,6 +7,7 @@
 <figure
   class="figure dm"
   data-zoomable
+  data-diagram="data-model"
   tabindex="0"
   role="button"
   aria-label="Ampliar diagrama: Modelo de datos"
@@ -54,16 +55,21 @@
     </g>
 
     <!-- PerfilProveedor (PostGIS) -->
-    <g class="dm-entity dm-entity--postgis">
+    <g class="dm-entity dm-entity--postgis" data-dm="pro-card">
       <rect x="304" y="16" width="228" height="102" rx="2" />
       <rect x="304" y="16" width="228" height="30" rx="2" class="dm-hdr-cyan" />
       <line x1="304" y1="46" x2="532" y2="46" class="dm-sep-cyan" />
       <text x="316" y="36" class="dm-name">Profesional</text>
-      <rect x="466" y="23" width="56" height="16" rx="2" class="dm-tag" />
-      <text x="494" y="34" text-anchor="middle" class="dm-tag-txt">POSTGIS</text>
+      <g data-dm="postgis-tag">
+        <rect x="466" y="23" width="56" height="16" rx="2" class="dm-tag" />
+        <text x="494" y="34" text-anchor="middle" class="dm-tag-txt">POSTGIS</text>
+      </g>
+      <rect x="310" y="54" width="216" height="17" rx="2" class="dm-key-hi" data-dm="key-hi" />
       <text x="316" y="66" class="dm-field-key">ubicacion · geography</text>
       <text x="316" y="84" class="dm-field">radioAccionKm · dniEstado</text>
       <text x="316" y="102" class="dm-field">rating · activo · disponible</text>
+      <rect x="304" y="16" width="228" height="102" rx="3" class="dm-pro-halo" data-dm="pro-halo" />
+      <rect x="304" y="16" width="228" height="102" rx="2" class="dm-pro-trace" data-dm="pro-trace" />
     </g>
 
     <!-- Suscripción -->
@@ -198,6 +204,29 @@
     stroke: none;
   }
 
+  .dm-entity--postgis .dm-key-hi {
+    fill: color-mix(in srgb, var(--cyan) 14%, transparent);
+    stroke: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .dm-entity--postgis .dm-pro-halo {
+    fill: none;
+    stroke: var(--cyan);
+    stroke-width: 1.6;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .dm-entity--postgis .dm-pro-trace {
+    fill: none;
+    stroke: var(--cyan);
+    stroke-width: 2.6;
+    opacity: 0;
+    pointer-events: none;
+  }
+
   .dm-tag-txt {
     font-family: var(--mono);
     font-size: 8.5px;
@@ -252,5 +281,13 @@
     fill: var(--paper-sheet);
     stroke: var(--rule-faint);
     stroke-width: 0.8;
+  }
+
+  @media print {
+    .dm-entity--postgis .dm-key-hi,
+    .dm-entity--postgis .dm-pro-halo,
+    .dm-entity--postgis .dm-pro-trace {
+      display: none !important;
+    }
   }
 </style>
