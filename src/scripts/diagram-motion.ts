@@ -146,8 +146,9 @@ function addCodeDecode(
 
 /**
  * Storyboard choreography for Slide 01 (`MobileScreens.astro`):
- * Phase 1 (entrance): 01 BUSCAR -> tap Plomeria -> arrow -> 02 CONVERSAR -> tap Aceptar -> arrow -> 03 AGENDAR + code decode.
- * Phase 2 (idle loop): subtle repeating heartbeat along the 3-screen flow without hiding any content.
+ * Phase 1 (entrance): 01 BUSCAR -> tap Plomeria -> 02 ELEGIR (map + nearby pros) -> tap pin / Chatear ->
+ * 03 CONVERSAR -> tap Aceptar -> 04 AGENDAR + code decode.
+ * Phase 2 (idle loop): subtle repeating heartbeat along the 4-screen flow without hiding any content.
  */
 function animateMobileScreens(
   svg: SVGSVGElement,
@@ -159,9 +160,11 @@ function animateMobileScreens(
   const screen1 = q<SVGGElement>('[data-ap="screen-1"]');
   const screen2 = q<SVGGElement>('[data-ap="screen-2"]');
   const screen3 = q<SVGGElement>('[data-ap="screen-3"]');
+  const screen4 = q<SVGGElement>('[data-ap="screen-4"]');
   const label1 = q<SVGTextElement>('[data-ap="label-1"]');
   const label2 = q<SVGTextElement>('[data-ap="label-2"]');
   const label3 = q<SVGTextElement>('[data-ap="label-3"]');
+  const label4 = q<SVGTextElement>('[data-ap="label-4"]');
 
   const searchBar = q<SVGGElement>('[data-ap="search-bar"]');
   const searchClip = q<SVGRectElement>('[data-ap="search-clip"]');
@@ -173,6 +176,18 @@ function animateMobileScreens(
   const flowClip1 = q<SVGRectElement>('[data-ap="flow-clip-1"]');
   const stream1 = q<SVGPathElement>('[data-ap="stream-1"]');
 
+  const mapHead = q<SVGGElement>('[data-ap="map-head"]');
+  const mapArea = q<SVGGElement>('[data-ap="map-area"]');
+  const mapUser = q<SVGCircleElement>('[data-ap="map-user"]');
+  const mapPins = qa<SVGCircleElement>('[data-ap="map-pin"]');
+  const mapPinSelected = q<SVGGElement>('[data-ap="map-pin-selected"]');
+  const tapRingMap = q<SVGCircleElement>('[data-ap="tap-ring-map"]');
+  const mapCard = q<SVGGElement>('[data-ap="map-card"]');
+  const btnChat = q<SVGGElement>('[data-ap="btn-chat"]');
+
+  const flowClip2 = q<SVGRectElement>('[data-ap="flow-clip-2"]');
+  const stream2 = q<SVGPathElement>('[data-ap="stream-2"]');
+
   const chatHead = q<SVGGElement>('[data-ap="chat-head"]');
   const verifiedCheck = q<SVGPathElement>('[data-ap="verified-check"]');
   const bubbleIn = q<SVGGElement>('[data-ap="bubble-in"]');
@@ -182,8 +197,8 @@ function animateMobileScreens(
   const chatInput = q<SVGGElement>('[data-ap="chat-input"]');
   const tapRing2 = q<SVGCircleElement>('[data-ap="tap-ring-2"]');
 
-  const flowClip2 = q<SVGRectElement>('[data-ap="flow-clip-2"]');
-  const stream2 = q<SVGPathElement>('[data-ap="stream-2"]');
+  const flowClip3 = q<SVGRectElement>('[data-ap="flow-clip-3"]');
+  const stream3 = q<SVGPathElement>('[data-ap="stream-3"]');
 
   const confirmPill = q<SVGGElement>('[data-ap="confirm-pill"]');
   const visitCard = q<SVGGElement>('[data-ap="visit-card"]');
@@ -192,13 +207,21 @@ function animateMobileScreens(
   const reviewBar = q<SVGGElement>('[data-ap="review-bar"]');
   const finalCode = codeVal?.getAttribute('data-final') || 'A7K · 92P';
 
+  const overlays = new Set<Element>(
+    [tapRing1, tapRingMap, tapRing2, stream1, stream2, stream3].filter(
+      (el): el is NonNullable<typeof el> => el !== null,
+    ),
+  );
+
   const allAnimated = [
     screen1,
     screen2,
     screen3,
+    screen4,
     label1,
     label2,
     label3,
+    label4,
     searchBar,
     searchClip,
     ...tiles,
@@ -206,6 +229,16 @@ function animateMobileScreens(
     tapRing1,
     flowClip1,
     stream1,
+    mapHead,
+    mapArea,
+    mapUser,
+    ...mapPins,
+    mapPinSelected,
+    tapRingMap,
+    mapCard,
+    btnChat,
+    flowClip2,
+    stream2,
     chatHead,
     verifiedCheck,
     bubbleIn,
@@ -214,8 +247,8 @@ function animateMobileScreens(
     btnOk,
     chatInput,
     tapRing2,
-    flowClip2,
-    stream2,
+    flowClip3,
+    stream3,
     confirmPill,
     visitCard,
     codeBox,
@@ -228,16 +261,19 @@ function animateMobileScreens(
   let idleDelayCall: gsap.core.Tween | null = null;
 
   function resetEffects() {
-    if (tapRing1) gsap.set(tapRing1, { opacity: 0, scale: 1, svgOrigin: '51 83' });
-    if (tapRing2) gsap.set(tapRing2, { opacity: 0, scale: 1, svgOrigin: '216.5 142' });
+    if (tapRing1) gsap.set(tapRing1, { opacity: 0, scale: 1, svgOrigin: '43 83' });
+    if (tapRingMap) gsap.set(tapRingMap, { opacity: 0, scale: 1, svgOrigin: '242 82' });
+    if (tapRing2) gsap.set(tapRing2, { opacity: 0, scale: 1, svgOrigin: '350.5 142' });
     resetFlowStream(stream1);
     resetFlowStream(stream2);
+    resetFlowStream(stream3);
   }
 
   function restoreClipsAndText() {
     if (searchClip) searchClip.setAttribute('width', '84');
-    if (flowClip1) flowClip1.setAttribute('width', '36');
-    if (flowClip2) flowClip2.setAttribute('width', '36');
+    if (flowClip1) flowClip1.setAttribute('width', '26');
+    if (flowClip2) flowClip2.setAttribute('width', '26');
+    if (flowClip3) flowClip3.setAttribute('width', '26');
     if (codeVal) codeVal.textContent = finalCode;
   }
 
@@ -269,105 +305,147 @@ function animateMobileScreens(
       idleDelayCall = null;
       const tl = gsap.timeline({
         repeat: -1,
-        repeatDelay: 3.4,
+        repeatDelay: 3.6,
         onRepeat: resetEffects,
       });
       idleTl = tl;
 
-      // 1. Tap on Plomeria tile
+      // 1. Tap on Plomeria tile (Screen 01)
       if (plomeria) {
         tl.to(
           plomeria,
-          { scale: 0.94, duration: 0.1, svgOrigin: '51 83', ease: 'power2.in' },
+          { scale: 0.94, duration: 0.1, svgOrigin: '43 83', ease: 'power2.in' },
           0,
         ).to(
           plomeria,
-          { scale: 1, duration: 0.2, svgOrigin: '51 83', ease: 'back.out(2)' },
+          { scale: 1, duration: 0.2, svgOrigin: '43 83', ease: 'back.out(2)' },
           0.1,
         );
       }
       if (tapRing1) {
         tl.fromTo(
           tapRing1,
-          { scale: 0.35, opacity: 0.85, svgOrigin: '51 83' },
-          { scale: 1.55, opacity: 0, duration: 0.5, svgOrigin: '51 83', ease: 'power2.out' },
+          { scale: 0.35, opacity: 0.85, svgOrigin: '43 83' },
+          { scale: 1.55, opacity: 0, duration: 0.5, svgOrigin: '43 83', ease: 'power2.out' },
           0.04,
         );
       }
 
       // 2. Flowing dashes along arrow 01 -> 02
-      addFlowArrowPulse(tl, stream1, 0.26, 0.68);
+      addFlowArrowPulse(tl, stream1, 0.26, 0.62);
 
-      // 3. Tap on Aceptar inside proposal card
+      // 3. Tap selected map pin -> lift card & tap Chatear (Screen 02)
+      if (mapPinSelected) {
+        tl.to(
+          mapPinSelected,
+          { scale: 1.22, duration: 0.14, svgOrigin: '242 82', ease: 'power2.out' },
+          0.74,
+        ).to(
+          mapPinSelected,
+          { scale: 1, duration: 0.24, svgOrigin: '242 82', ease: 'back.out(2)' },
+          0.88,
+        );
+      }
+      if (tapRingMap) {
+        tl.fromTo(
+          tapRingMap,
+          { scale: 0.4, opacity: 0.85, svgOrigin: '242 82' },
+          { scale: 1.6, opacity: 0, duration: 0.48, svgOrigin: '242 82', ease: 'power2.out' },
+          0.76,
+        );
+      }
+      if (mapCard) {
+        tl.to(mapCard, { y: -1.5, duration: 0.16, ease: 'power2.out' }, 0.88).to(
+          mapCard,
+          { y: 0, duration: 0.24, ease: 'power2.inOut' },
+          1.08,
+        );
+      }
+      if (btnChat) {
+        tl.to(
+          btnChat,
+          { scale: 0.94, duration: 0.09, svgOrigin: '222 189.5', ease: 'power2.in' },
+          0.96,
+        ).to(
+          btnChat,
+          { scale: 1, duration: 0.18, svgOrigin: '222 189.5', ease: 'back.out(2)' },
+          1.05,
+        );
+      }
+
+      // 4. Cyan flowing dashes along arrow 02 -> 03
+      addFlowArrowPulse(tl, stream2, 1.12, 0.62);
+
+      // 5. Tap on Aceptar inside proposal card (Screen 03)
       if (proposalCard) {
-        tl.to(proposalCard, { y: -1.5, duration: 0.16, ease: 'power2.out' }, 0.84).to(
+        tl.to(proposalCard, { y: -1.5, duration: 0.16, ease: 'power2.out' }, 1.62).to(
           proposalCard,
           { y: 0, duration: 0.24, ease: 'power2.inOut' },
-          1.0,
+          1.78,
         );
       }
       if (btnOk) {
         tl.to(
           btnOk,
-          { scale: 0.92, duration: 0.1, svgOrigin: '216.5 142', ease: 'power2.in' },
-          0.88,
+          { scale: 0.92, duration: 0.1, svgOrigin: '350.5 142', ease: 'power2.in' },
+          1.66,
         ).to(
           btnOk,
-          { scale: 1, duration: 0.2, svgOrigin: '216.5 142', ease: 'back.out(2)' },
-          0.98,
+          { scale: 1, duration: 0.2, svgOrigin: '350.5 142', ease: 'back.out(2)' },
+          1.76,
         );
       }
       if (tapRing2) {
         tl.fromTo(
           tapRing2,
-          { scale: 0.35, opacity: 0.85, svgOrigin: '216.5 142' },
+          { scale: 0.35, opacity: 0.85, svgOrigin: '350.5 142' },
           {
             scale: 1.5,
             opacity: 0,
             duration: 0.48,
-            svgOrigin: '216.5 142',
+            svgOrigin: '350.5 142',
             ease: 'power2.out',
           },
-          0.9,
+          1.68,
         );
       }
 
-      // 4. Green flowing dashes along arrow 02 -> 03
-      addFlowArrowPulse(tl, stream2, 1.18, 0.68);
+      // 6. Green flowing dashes along arrow 03 -> 04
+      addFlowArrowPulse(tl, stream3, 1.94, 0.62);
 
-      // 5. Confirmation & door code emphasis on Screen 03
+      // 7. Confirmation & door code emphasis on Screen 04
       if (confirmPill) {
         tl.fromTo(
           confirmPill,
-          { scale: 1, svgOrigin: '424 41' },
-          { scale: 1.08, duration: 0.14, svgOrigin: '424 41', ease: 'power2.out' },
-          1.74,
+          { scale: 1, svgOrigin: '548 41' },
+          { scale: 1.08, duration: 0.14, svgOrigin: '548 41', ease: 'power2.out' },
+          2.46,
         ).to(
           confirmPill,
-          { scale: 1, duration: 0.24, svgOrigin: '424 41', ease: 'power2.inOut' },
-          1.88,
+          { scale: 1, duration: 0.24, svgOrigin: '548 41', ease: 'power2.inOut' },
+          2.6,
         );
       }
       if (codeBox) {
         tl.to(
           codeBox,
-          { scale: 1.025, duration: 0.16, svgOrigin: '402 133', ease: 'power2.out' },
-          1.82,
+          { scale: 1.025, duration: 0.16, svgOrigin: '526 133', ease: 'power2.out' },
+          2.54,
         ).to(
           codeBox,
-          { scale: 1, duration: 0.26, svgOrigin: '402 133', ease: 'power2.inOut' },
-          1.98,
+          { scale: 1, duration: 0.26, svgOrigin: '526 133', ease: 'power2.inOut' },
+          2.7,
         );
       }
       if (reviewBar) {
         tl.to(
           reviewBar,
-          { scale: 1.025, duration: 0.16, svgOrigin: '402 187', ease: 'power2.out' },
-          1.9,
+          { scale: 1.025, duration: 0.16, svgOrigin: '526 187', ease: 'power2.out' },
+          2.62,
         ).to(
           reviewBar,
-          { scale: 1, duration: 0.26, svgOrigin: '402 187', ease: 'power2.inOut' },
-          2.06,
+          { scale: 1, duration: 0.26, svgOrigin: '526 187', ease: 'power2.inOut' },
+          2.78,
         );
       }
     });
@@ -388,9 +466,7 @@ function animateMobileScreens(
     onComplete: () => {
       if (introTl === tl) introTl = null;
       gsap.set(
-        allAnimated.filter(
-          (el) => el !== tapRing1 && el !== tapRing2 && el !== stream1 && el !== stream2,
-        ),
+        allAnimated.filter((el) => !overlays.has(el)),
         { clearProps: 'transform,opacity,strokeDashoffset,strokeDasharray' },
       );
       restoreClipsAndText();
@@ -460,34 +536,34 @@ function animateMobileScreens(
   if (plomeria) {
     tl.to(
       plomeria,
-      { scale: 0.93, duration: 0.09, svgOrigin: '51 83', ease: 'power2.in' },
+      { scale: 0.93, duration: 0.09, svgOrigin: '43 83', ease: 'power2.in' },
       0.56,
     ).to(
       plomeria,
-      { scale: 1, duration: 0.18, svgOrigin: '51 83', ease: 'back.out(2)' },
+      { scale: 1, duration: 0.18, svgOrigin: '43 83', ease: 'back.out(2)' },
       0.65,
     );
   }
   if (tapRing1) {
     tl.fromTo(
       tapRing1,
-      { scale: 0.35, opacity: 0.9, svgOrigin: '51 83' },
-      { scale: 1.55, opacity: 0, duration: 0.42, svgOrigin: '51 83', ease: 'power2.out' },
+      { scale: 0.35, opacity: 0.9, svgOrigin: '43 83' },
+      { scale: 1.55, opacity: 0, duration: 0.42, svgOrigin: '43 83', ease: 'power2.out' },
       0.58,
     );
   }
-  addFlowArrowEntrance(tl, flowClip1, 36, stream1, 0.68, {
-    wipeDuration: 0.3,
-    streamDuration: 0.5,
+  addFlowArrowEntrance(tl, flowClip1, 26, stream1, 0.68, {
+    wipeDuration: 0.28,
+    streamDuration: 0.46,
   });
 
-  // --- Stage 2: Screen 02 (CONVERSAR) ---
+  // --- Stage 2: Screen 02 (ELEGIR · Mapa de profesionales) ---
   if (screen2) {
     tl.fromTo(
       screen2,
       { y: 8, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out' },
-      0.86,
+      0.84,
     );
   }
   if (label2) {
@@ -495,7 +571,102 @@ function animateMobileScreens(
       label2,
       { y: 5, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.24, ease: 'power2.out' },
+      0.9,
+    );
+  }
+  if (mapHead) {
+    tl.fromTo(
+      mapHead,
+      { opacity: 0 },
+      { opacity: 1, duration: 0.2, ease: 'power2.out' },
       0.92,
+    );
+  }
+  if (mapArea) {
+    tl.fromTo(
+      mapArea,
+      { opacity: 0 },
+      { opacity: 1, duration: 0.22, ease: 'power2.out' },
+      0.96,
+    );
+  }
+  if (mapUser) {
+    tl.fromTo(
+      mapUser,
+      { scale: 0, opacity: 0, svgOrigin: '222 102' },
+      { scale: 1, opacity: 1, duration: 0.22, svgOrigin: '222 102', ease: 'back.out(2)' },
+      1.04,
+    );
+  }
+  if (mapPins.length) {
+    tl.fromTo(
+      mapPins,
+      { scale: 0, opacity: 0, transformOrigin: '50% 50%' },
+      {
+        scale: 1,
+        opacity: 1,
+        duration: 0.22,
+        stagger: 0.06,
+        ease: 'back.out(2)',
+      },
+      1.1,
+    );
+  }
+  if (mapPinSelected) {
+    tl.fromTo(
+      mapPinSelected,
+      { scale: 0, opacity: 0, svgOrigin: '242 82' },
+      { scale: 1, opacity: 1, duration: 0.24, svgOrigin: '242 82', ease: 'back.out(2.2)' },
+      1.2,
+    );
+  }
+  if (tapRingMap) {
+    tl.fromTo(
+      tapRingMap,
+      { scale: 0.35, opacity: 0.9, svgOrigin: '242 82' },
+      { scale: 1.6, opacity: 0, duration: 0.42, svgOrigin: '242 82', ease: 'power2.out' },
+      1.32,
+    );
+  }
+  if (mapCard) {
+    tl.fromTo(
+      mapCard,
+      { y: 6, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.24, ease: 'power2.out' },
+      1.36,
+    );
+  }
+  if (btnChat) {
+    tl.to(
+      btnChat,
+      { scale: 0.94, duration: 0.09, svgOrigin: '222 189.5', ease: 'power2.in' },
+      1.52,
+    ).to(
+      btnChat,
+      { scale: 1, duration: 0.16, svgOrigin: '222 189.5', ease: 'back.out(2)' },
+      1.61,
+    );
+  }
+  addFlowArrowEntrance(tl, flowClip2, 26, stream2, 1.62, {
+    wipeDuration: 0.28,
+    streamDuration: 0.46,
+  });
+
+  // --- Stage 3: Screen 03 (CONVERSAR) ---
+  if (screen3) {
+    tl.fromTo(
+      screen3,
+      { y: 8, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out' },
+      1.78,
+    );
+  }
+  if (label3) {
+    tl.fromTo(
+      label3,
+      { y: 5, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.24, ease: 'power2.out' },
+      1.84,
     );
   }
   if (chatHead) {
@@ -503,7 +674,7 @@ function animateMobileScreens(
       chatHead,
       { opacity: 0 },
       { opacity: 1, duration: 0.2, ease: 'power2.out' },
-      0.94,
+      1.86,
     );
   }
   if (verifiedCheck) {
@@ -512,7 +683,7 @@ function animateMobileScreens(
       verifiedCheck,
       { strokeDasharray: len, strokeDashoffset: len },
       { strokeDashoffset: 0, duration: 0.24, ease: 'power2.out' },
-      1.04,
+      1.96,
     );
   }
   if (bubbleIn) {
@@ -520,7 +691,7 @@ function animateMobileScreens(
       bubbleIn,
       { x: -7, opacity: 0 },
       { x: 0, opacity: 1, duration: 0.22, ease: 'power2.out' },
-      1.06,
+      1.98,
     );
   }
   if (bubbleOut) {
@@ -528,7 +699,7 @@ function animateMobileScreens(
       bubbleOut,
       { x: 7, opacity: 0 },
       { x: 0, opacity: 1, duration: 0.22, ease: 'power2.out' },
-      1.18,
+      2.1,
     );
   }
   if (proposalCard) {
@@ -536,7 +707,7 @@ function animateMobileScreens(
       proposalCard,
       { y: 6, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.26, ease: 'power2.out' },
-      1.3,
+      2.22,
     );
   }
   if (chatInput) {
@@ -544,64 +715,64 @@ function animateMobileScreens(
       chatInput,
       { opacity: 0 },
       { opacity: 1, duration: 0.2, ease: 'power2.out' },
-      1.34,
+      2.26,
     );
   }
 
-  // Tap Aceptar -> Arrow 02 -> 03
+  // Tap Aceptar -> Arrow 03 -> 04
   if (btnOk) {
     tl.to(
       btnOk,
-      { scale: 0.92, duration: 0.09, svgOrigin: '216.5 142', ease: 'power2.in' },
-      1.58,
+      { scale: 0.92, duration: 0.09, svgOrigin: '350.5 142', ease: 'power2.in' },
+      2.5,
     ).to(
       btnOk,
-      { scale: 1, duration: 0.18, svgOrigin: '216.5 142', ease: 'back.out(2)' },
-      1.67,
+      { scale: 1, duration: 0.18, svgOrigin: '350.5 142', ease: 'back.out(2)' },
+      2.59,
     );
   }
   if (tapRing2) {
     tl.fromTo(
       tapRing2,
-      { scale: 0.35, opacity: 0.9, svgOrigin: '216.5 142' },
+      { scale: 0.35, opacity: 0.9, svgOrigin: '350.5 142' },
       {
         scale: 1.5,
         opacity: 0,
         duration: 0.42,
-        svgOrigin: '216.5 142',
+        svgOrigin: '350.5 142',
         ease: 'power2.out',
       },
-      1.6,
+      2.52,
     );
   }
-  addFlowArrowEntrance(tl, flowClip2, 36, stream2, 1.7, {
-    wipeDuration: 0.3,
-    streamDuration: 0.5,
+  addFlowArrowEntrance(tl, flowClip3, 26, stream3, 2.62, {
+    wipeDuration: 0.28,
+    streamDuration: 0.46,
   });
 
-  // --- Stage 3: Screen 03 (AGENDAR) ---
-  if (screen3) {
+  // --- Stage 4: Screen 04 (AGENDAR) ---
+  if (screen4) {
     tl.fromTo(
-      screen3,
+      screen4,
       { y: 8, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out' },
-      1.88,
+      2.78,
     );
   }
-  if (label3) {
+  if (label4) {
     tl.fromTo(
-      label3,
+      label4,
       { y: 5, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.24, ease: 'power2.out' },
-      1.94,
+      2.84,
     );
   }
   if (confirmPill) {
     tl.fromTo(
       confirmPill,
-      { scale: 1.2, opacity: 0, svgOrigin: '424 41' },
-      { scale: 1, opacity: 1, duration: 0.26, svgOrigin: '424 41', ease: 'back.out(2.2)' },
-      2.02,
+      { scale: 1.2, opacity: 0, svgOrigin: '548 41' },
+      { scale: 1, opacity: 1, duration: 0.26, svgOrigin: '548 41', ease: 'back.out(2.2)' },
+      2.92,
     );
   }
   if (visitCard) {
@@ -609,7 +780,7 @@ function animateMobileScreens(
       visitCard,
       { y: 5, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.24, ease: 'power2.out' },
-      2.08,
+      2.98,
     );
   }
   if (codeBox) {
@@ -617,18 +788,18 @@ function animateMobileScreens(
       codeBox,
       { y: 6, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.26, ease: 'power2.out' },
-      2.16,
+      3.06,
     );
   }
   if (codeVal) {
-    addCodeDecode(tl, codeVal, finalCode, 2.22, 0.46);
+    addCodeDecode(tl, codeVal, finalCode, 3.12, 0.46);
   }
   if (reviewBar) {
     tl.fromTo(
       reviewBar,
       { y: 5, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.24, ease: 'power2.out' },
-      2.48,
+      3.38,
     );
   }
 
@@ -2645,10 +2816,6 @@ function animateComerciosMap(
     if (idleTl) {
       idleTl.kill();
       idleTl = null;
-    }
-    if (radiusTween) {
-      radiusTween.kill();
-      radiusTween = null;
     }
     if (allAnimated.length) {
       gsap.killTweensOf(allAnimated);
