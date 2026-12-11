@@ -163,7 +163,7 @@ export function initDiagramLightbox(
     modal.setAttribute('aria-hidden', 'true');
     modal.setAttribute('inert', '');
     gsap.set([modal, stage], { clearProps: 'transform,opacity,visibility' });
-    canvas.classList.remove('lightbox__canvas--with-extra');
+    canvas.classList.remove('lightbox__canvas--with-extra', 'lightbox__canvas--code');
     canvas.replaceChildren();
     const returnTo = sourceFigure;
     sourceFigure = null;
@@ -226,7 +226,10 @@ export function initDiagramLightbox(
   function open(figureEl: HTMLElement) {
     if (!modal || !stage || !canvas) return;
     const origSvg = figureEl.querySelector<SVGSVGElement>('svg');
-    if (!origSvg) return;
+    const origContent = origSvg
+      ? null
+      : figureEl.querySelector<HTMLElement>('[data-zoom-content]');
+    if (!origSvg && !origContent) return;
 
     if (activeTl) {
       activeTl.kill();
@@ -242,10 +245,15 @@ export function initDiagramLightbox(
     sourceFigure = figureEl;
 
     const fromRect = figureEl.getBoundingClientRect();
-    const clonedSvg = cloneSvgSafe(origSvg);
+    const clonedSvg = origSvg ? cloneSvgSafe(origSvg) : null;
+    const clonedContent = origContent
+      ? (origContent.cloneNode(true) as HTMLElement)
+      : null;
     const diagramName = figureEl.getAttribute('data-diagram');
-    const hasCustom = Boolean(diagramName && hasCustomDiagramMotion(figureEl));
-    if (hasCustom && diagramName) {
+    const hasCustom = Boolean(
+      clonedSvg && diagramName && hasCustomDiagramMotion(figureEl),
+    );
+    if (clonedSvg && hasCustom && diagramName) {
       resetDiagramSvg(clonedSvg, diagramName);
     }
     const extras = Array.from(figureEl.querySelectorAll<HTMLElement>('[data-zoom-extra]')).map(
@@ -260,10 +268,15 @@ export function initDiagramLightbox(
 
     const wrapper = document.createElement('div');
     wrapper.className = 'lightbox__inner';
-    wrapper.append(clonedSvg, ...extras);
+    if (clonedSvg) {
+      wrapper.append(clonedSvg, ...extras);
+    } else if (clonedContent) {
+      wrapper.append(clonedContent, ...extras);
+    }
     innerEl = wrapper;
 
     canvas.classList.toggle('lightbox__canvas--with-extra', extras.length > 0);
+    canvas.classList.toggle('lightbox__canvas--code', Boolean(clonedContent));
     canvas.replaceChildren(wrapper);
 
     modal.classList.add('is-open');
@@ -286,15 +299,20 @@ export function initDiagramLightbox(
     const scale =
       toRect.width > 0 ? Math.max(0.25, Math.min(fromRect.width / toRect.width, 0.95)) : 0.6;
 
-    const svgGroups = hasCustom
-      ? []
-      : Array.from(clonedSvg.querySelectorAll<SVGGElement>(':scope > g'));
+    const svgGroups =
+      clonedSvg && !hasCustom
+        ? Array.from(clonedSvg.querySelectorAll<SVGGElement>(':scope > g'))
+        : [];
+    const codeLines = clonedContent
+      ? Array.from(clonedContent.querySelectorAll<HTMLElement>('.ce__line'))
+      : [];
 
-    gsap.killTweensOf([modal, stage, ...svgGroups]);
+    gsap.killTweensOf([modal, stage, ...svgGroups, ...codeLines]);
     const tl = gsap.timeline({
       onComplete: () => {
         gsap.set(stage, { clearProps: 'transform' });
         if (svgGroups.length) gsap.set(svgGroups, { clearProps: 'transform,opacity' });
+        if (codeLines.length) gsap.set(codeLines, { clearProps: 'transform,opacity' });
         if (activeTl === tl) activeTl = null;
       },
     });
@@ -336,7 +354,22 @@ export function initDiagramLightbox(
       );
     }
 
-    if (hasCustom && diagramName) {
+    if (codeLines.length) {
+      tl.fromTo(
+        codeLines,
+        { x: -6, opacity: 0 },
+        {
+          x: 0,
+          opacity: 1,
+          duration: 0.26,
+          stagger: 0.04,
+          ease: 'power2.out',
+        },
+        0.16,
+      );
+    }
+
+    if (clonedSvg && hasCustom && diagramName) {
       activeDiagram = mountDiagramMotion(clonedSvg, diagramName, {
         mode: 'lightbox',
         instant: false,

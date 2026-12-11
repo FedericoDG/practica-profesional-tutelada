@@ -1,0 +1,44 @@
+---
+/**
+ * Bloque de código con estética de editor técnico y soporte para lightbox ampliable.
+ */
+interface CodeLine {
+  html: string;
+  active?: boolean;
+}
+
+interface Props {
+  file: string;
+  lang: string;
+  title: string;
+  lines: CodeLine[];
+  compact?: boolean;
+}
+
+const { file, lang, title, lines, compact = false } = Astro.props;
+---
+
+<figure
+  class:list={['ce', { 'ce--compact': compact }]}
+  data-zoomable
+  data-zoom-title={title}
+  tabindex="0"
+  role="button"
+  aria-label={`Ampliar bloque de código: ${title}`}
+>
+  <span class="zoom-hint" aria-hidden="true">⤢ Ampliar</span>
+  <div class="ce__window" data-zoom-content>
+    <div class="ce__bar" aria-hidden="true">
+      <div class="ce__dots">
+        <span class="ce__dot ce__dot--r"></span>
+        <span class="ce__dot ce__dot--y"></span>
+        <span class="ce__dot ce__dot--g"></span>
+      </div>
+      <span class="ce__tab">{file}</span>
+      <span class="ce__lang">{lang}</span>
+    </div>
+    <pre class="ce__body"><code>{lines.map((line, i) => (
+      <span class:list={['ce__line', { 'ce__line--hl': line.active }]}><span class="ce__ln" aria-hidden="true">{i + 1}</span><span class="ce__code" set:html={line.html} /></span>
+    ))}</code></pre>
+  </div>
+</figure>

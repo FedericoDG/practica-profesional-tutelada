@@ -2,7 +2,31 @@
 import Slide from '../Slide.astro';
 import DataModel from '../DataModel.astro';
 import ComplexityFigure from '../ComplexityFigure.astro';
+import CodeEditor from '../CodeEditor.astro';
 import { kickerNumber } from '../../data/slides';
+
+const sqlLines = [
+  {
+    html: '<span class="tok-kw">SELECT</span> <span class="tok-op">…</span>',
+  },
+  {
+    html: '<span class="tok-kw">FROM</span> <span class="tok-str">"Profesional"</span>',
+  },
+  {
+    html: '<span class="tok-kw">WHERE</span> <span class="tok-id">activo</span> <span class="tok-op">=</span> <span class="tok-num">true</span>',
+  },
+  {
+    html: '  <span class="tok-kw">AND</span> <span class="tok-id">disponible</span> <span class="tok-op">=</span> <span class="tok-num">true</span>',
+  },
+  {
+    active: true,
+    html: '  <span class="tok-kw">AND</span> <span class="tok-fn">ST_DWithin</span><span class="tok-op">(</span><span class="tok-id">ubicacion</span><span class="tok-op">,</span> <span class="tok-id">punto</span><span class="tok-op">,</span> <span class="tok-str">"radioAccionKm"</span> <span class="tok-op">*</span> <span class="tok-num">1000</span><span class="tok-op">)</span>',
+  },
+  {
+    active: true,
+    html: '<span class="tok-kw">ORDER BY</span> <span class="tok-fn">ST_Distance</span><span class="tok-op">(</span><span class="tok-id">ubicacion</span><span class="tok-op">,</span> <span class="tok-id">punto</span><span class="tok-op">),</span> <span class="tok-id">rating</span>',
+  },
+];
 ---
 
 <Slide id="datos" matter="Modelo de datos · PostGIS">
@@ -15,12 +39,13 @@ import { kickerNumber } from '../../data/slides';
 
   <div class="datos-bottom cols">
     <div class="datos-sql">
-      <pre class="code"><code>SELECT …
-FROM "Profesional"
-WHERE activo = true
-  AND disponible = true
-  AND <b>ST_DWithin</b>(ubicacion, punto, "radioAccionKm" * 1000)
-ORDER BY <b>ST_Distance</b>(ubicacion, punto), rating</code></pre>
+      <CodeEditor
+        compact
+        file="queries/buscar-profesionales.sql"
+        lang="PostgreSQL · PostGIS"
+        title="Consulta PostGIS · ST_DWithin + ST_Distance"
+        lines={sqlLines}
+      />
 
       <dl class="datos-fns">
         <div>
@@ -49,16 +74,6 @@ ORDER BY <b>ST_Distance</b>(ubicacion, punto), rating</code></pre>
     flex-direction: column;
     gap: 0.35rem;
     min-width: 0;
-  }
-
-  .datos-sql .code {
-    padding: 0.45rem 0.6rem;
-    font-size: 0.62rem;
-    line-height: 1.48;
-  }
-
-  .datos-sql .code code {
-    font-family: inherit;
   }
 
   .datos-fns {

@@ -1002,6 +1002,202 @@ strong {
   font-style: normal;
 }
 
+/* Bloque tipo editor de código técnico (ampliable en lightbox) */
+.ce {
+  margin: 0;
+  min-width: 0;
+  border: 1px solid var(--rule);
+  background: var(--ink);
+  box-shadow: 3px 3px 0 rgba(28, 71, 110, 0.14);
+}
+
+.ce:hover,
+.ce:focus-visible {
+  border-color: var(--rule);
+  box-shadow: 5px 5px 0 rgba(28, 71, 110, 0.22);
+}
+
+.ce .zoom-hint {
+  top: auto;
+  bottom: 0.42rem;
+  right: 0.45rem;
+  background: var(--paper-sheet);
+  color: var(--ink);
+}
+
+.ce__window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--ink);
+  color: #f4f2ea;
+}
+
+.ce__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.36rem 0.62rem;
+  background: #091624;
+  border-bottom: 1px solid rgba(103, 232, 249, 0.16);
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  line-height: 1;
+}
+
+.ce__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  flex: 0 0 auto;
+}
+
+.ce__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+}
+
+.ce__dot--r {
+  background: #e06c5a;
+}
+
+.ce__dot--y {
+  background: #e5b869;
+}
+
+.ce__dot--g {
+  background: #4fb891;
+}
+
+.ce__tab {
+  color: #f4f2ea;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ce__lang {
+  margin-left: auto;
+  flex: 0 0 auto;
+  padding: 0.14rem 0.36rem;
+  border: 1px solid rgba(103, 232, 249, 0.28);
+  background: rgba(11, 108, 130, 0.22);
+  color: #67e8f9;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ce__body {
+  margin: 0;
+  padding: 0.5rem 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.62;
+  overflow-x: auto;
+  tab-size: 2;
+}
+
+.ce__body code {
+  display: grid;
+  font-family: inherit;
+}
+
+.ce__line {
+  display: grid;
+  grid-template-columns: 2.1rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: 0 0.68rem 0 0;
+  border-left: 2.5px solid transparent;
+}
+
+.ce__line--hl {
+  background: rgba(103, 232, 249, 0.08);
+  border-left-color: var(--mark-line);
+}
+
+.ce__ln {
+  padding-right: 0.65rem;
+  text-align: right;
+  font-size: 0.64rem;
+  color: rgba(244, 242, 234, 0.36);
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.ce__line--hl .ce__ln {
+  color: #fb923c;
+}
+
+.ce__code {
+  white-space: pre;
+}
+
+.ce--compact .ce__bar {
+  padding: 0.24rem 0.52rem;
+  font-size: 0.58rem;
+}
+
+.ce--compact .ce__dot {
+  width: 6px;
+  height: 6px;
+}
+
+.ce--compact .ce__lang {
+  font-size: 0.54rem;
+  padding: 0.1rem 0.3rem;
+}
+
+.ce--compact .ce__body {
+  padding: 0.34rem 0;
+  font-size: 0.61rem;
+  line-height: 1.42;
+}
+
+.ce--compact .ce__line {
+  grid-template-columns: 1.8rem minmax(0, 1fr);
+  padding-right: 0.55rem;
+}
+
+.ce--compact .ce__ln {
+  padding-right: 0.52rem;
+  font-size: 0.56rem;
+}
+
+.tok-kw {
+  color: #93c5fd;
+  font-weight: 600;
+}
+
+.tok-fn {
+  color: #fb923c;
+  font-weight: 700;
+}
+
+.tok-str {
+  color: #6ee7b7;
+}
+
+.tok-type {
+  color: #67e8f9;
+}
+
+.tok-num {
+  color: #fcd34d;
+}
+
+.tok-op {
+  color: rgba(251, 250, 244, 0.6);
+}
+
+.tok-id {
+  color: #f4f2ea;
+}
+
 /* Lista con guiones de plano */
 .list {
   list-style: none;
@@ -1736,6 +1932,45 @@ strong {
   padding-top: 0.65rem;
 }
 
+.lightbox__canvas--code .ce__window {
+  width: min(960px, 86vw);
+  height: auto;
+  border: 1px solid var(--rule);
+  box-shadow: 6px 6px 0 rgba(28, 71, 110, 0.18);
+}
+
+.lightbox__canvas--code .ce__bar {
+  padding: 0.55rem 0.9rem;
+  font-size: 0.84rem;
+}
+
+.lightbox__canvas--code .ce__dot {
+  width: 9px;
+  height: 9px;
+}
+
+.lightbox__canvas--code .ce__lang {
+  font-size: 0.72rem;
+  padding: 0.18rem 0.45rem;
+}
+
+.lightbox__canvas--code .ce__body {
+  padding: 0.85rem 0;
+  font-size: clamp(0.95rem, 1.55vw, 1.32rem);
+  line-height: 1.65;
+}
+
+.lightbox__canvas--code .ce__line {
+  grid-template-columns: 3.1rem minmax(0, 1fr);
+  padding-right: 1.1rem;
+  border-left-width: 3px;
+}
+
+.lightbox__canvas--code .ce__ln {
+  padding-right: 1rem;
+  font-size: 0.85em;
+}
+
 /* ---------------- Herramientas de defensa (Láser, Cronómetro, Ayuda, Overview) ---------------- */
 
 body.has-laser {
@@ -2330,12 +2565,14 @@ body.has-laser {
   .card,
   .stat,
   .step,
-  .figure {
+  .figure,
+  .ce {
     break-inside: avoid;
   }
 
   .card,
   .figure,
+  .ce,
   .tablewrap,
   .stats,
   .flow,
@@ -2344,5 +2581,54 @@ body.has-laser {
   .chip,
   .summary-strip {
     box-shadow: none;
+  }
+
+  .ce,
+  .ce__window {
+    background: var(--paper-sheet);
+    color: var(--ink);
+  }
+
+  .ce__bar {
+    background: var(--paper-sunk);
+    border-bottom-color: var(--rule-soft);
+  }
+
+  .ce__tab,
+  .tok-id {
+    color: var(--ink);
+  }
+
+  .ce__lang {
+    background: var(--paper-sheet);
+    border-color: var(--rule-soft);
+    color: var(--rule);
+  }
+
+  .ce__ln,
+  .tok-op {
+    color: var(--ink-soft);
+  }
+
+  .ce__line--hl {
+    background: color-mix(in srgb, var(--mark) 8%, var(--paper-sheet));
+  }
+
+  .ce__line--hl .ce__ln,
+  .tok-fn {
+    color: var(--mark);
+  }
+
+  .tok-kw {
+    color: var(--rule);
+  }
+
+  .tok-str,
+  .tok-num {
+    color: var(--ok);
+  }
+
+  .tok-type {
+    color: var(--cyan);
   }
 }

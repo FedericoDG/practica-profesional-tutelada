@@ -1,7 +1,31 @@
 ---
 import Slide from '../Slide.astro';
 import ApiPipeline from '../ApiPipeline.astro';
+import CodeEditor from '../CodeEditor.astro';
 import { kickerNumber } from '../../data/slides';
+
+const routeLines = [
+  {
+    html: '<span class="tok-id">router</span><span class="tok-op">.</span><span class="tok-kw">patch</span><span class="tok-op">(</span>',
+  },
+  {
+    html: '  <span class="tok-str">\'/me/perfil\'</span><span class="tok-op">,</span>',
+  },
+  {
+    active: true,
+    html: '  <span class="tok-fn">authenticate</span><span class="tok-op">,</span>',
+  },
+  {
+    active: true,
+    html: '  <span class="tok-fn">validate</span><span class="tok-op">(</span><span class="tok-type">ActualizarPerfilSchema</span><span class="tok-op">),</span>',
+  },
+  {
+    html: '  <span class="tok-id">ctrl</span><span class="tok-op">.</span><span class="tok-id">actualizarPerfil</span><span class="tok-op">,</span>',
+  },
+  {
+    html: '<span class="tok-op">);</span>',
+  },
+];
 ---
 
 <Slide id="capas" matter="Capas de la API">
@@ -18,18 +42,12 @@ import { kickerNumber } from '../../data/slides';
   <ApiPipeline />
 
   <div class="split cols">
-    <div class="codeblock">
-      <div class="codeblock__head">
-        <span>features/usuario/usuario.routes.ts</span>
-        <span class="codeblock__lang">Express 5</span>
-      </div>
-      <pre class="code">router.patch(
-  '/me/perfil',
-  <b>authenticate</b>,
-  <b>validate</b>(ActualizarPerfilSchema),
-  ctrl.actualizarPerfil,
-);</pre>
-    </div>
+    <CodeEditor
+      file="features/usuario/usuario.routes.ts"
+      lang="Express 5 · TS"
+      title="Ruta Express 5 · features/usuario/usuario.routes.ts"
+      lines={routeLines}
+    />
 
     <div class="stack">
       <div class="card">
@@ -48,43 +66,3 @@ import { kickerNumber } from '../../data/slides';
     </div>
   </div>
 </Slide>
-
-<style>
-  .codeblock {
-    border: 1px solid rgba(28, 71, 110, 0.38);
-    box-shadow: 3px 3px 0 rgba(28, 71, 110, 0.08);
-    min-width: 0;
-  }
-
-  .codeblock__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.28rem 0.58rem;
-    background: var(--ink);
-    color: var(--paper-sheet);
-    font-family: var(--mono);
-    font-size: 0.64rem;
-    letter-spacing: 0.06em;
-  }
-
-  .codeblock__lang {
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--paper-sunk);
-    opacity: 0.85;
-  }
-
-  .codeblock .code {
-    border: 0;
-    border-left: 3px solid var(--mark-line);
-    box-shadow: none;
-  }
-
-  @media print {
-    .codeblock {
-      box-shadow: none;
-    }
-  }
-</style>
