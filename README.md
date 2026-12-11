@@ -133,7 +133,6 @@ src/
     *.astro               # diagramas y pantallas en SVG
 public/                   # archivos servidos tal cual
 scripts/shoot.mjs         # verificación visual headless
-odd/tasks/mofi-deck.md    # documento de la feature: specs, tareas y bitácora
 ```
 
 ### Agregar o reordenar láminas
@@ -169,10 +168,3 @@ llevan el sello **Idea del equipo**.
 
 Los autores, la versión y la plataforma se configuran en `src/data/slides.ts`
 (`project`).
-
-## Documentación del trabajo
-
-`odd/tasks/mofi-deck.md` es el documento de la feature: los requisitos citados
-textualmente (`## Specs`), el plan de trabajo (`## Tasks`) y la bitácora de
-decisiones y correcciones (`## Log`). Sirve para reconstruir por qué cada lámina
-dice lo que dice.
