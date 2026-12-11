@@ -8,9 +8,9 @@ import { kickerNumber } from '../../data/slides';
     <p class="kicker">Idea del equipo · {kickerNumber('negocio')}</p>
     <h2 class="pull">Modelo de negocio: suscripción mensual con categorías adicionales.</h2>
     <p class="lede">
-      El profesional paga una suscripción fija por estar visible —no una
-      comisión por cliente—: un plan base con categorías incluidas y un extra
-      escalable por rubro adicional, todo configurable desde el panel.
+      El profesional paga una suscripción fija por estar visible: un plan base
+      con categorías incluidas y un extra escalable por rubro adicional, todo
+      configurable desde el panel de administración.
     </p>
   </div>
 
@@ -35,11 +35,11 @@ import { kickerNumber } from '../../data/slides';
             </tr>
             <tr>
               <td>Total</td>
-              <td><span class="mono-cell">monto = montoBase + cantidad de extras × montoExtra</span>, recalculado en el servidor.</td>
+              <td><span class="mono-cell">monto = monto base + cantidad de cat. extra × monto cat. extra</span>, recalculado en el servidor.</td>
             </tr>
             <tr>
               <td>Período de prueba</td>
-              <td>Días de prueba gestionados localmente (duración configurable en el panel); al vencer, la visibilidad se apaga sola.</td>
+              <td>Los días de prueba los controla nuestro backend (no MercadoPago) y su duración se ajusta en el panel; si vence sin suscripción, el perfil deja de mostrarse automáticamente.</td>
             </tr>
             <tr>
               <td>Cambio de categorías</td>
@@ -47,7 +47,7 @@ import { kickerNumber } from '../../data/slides';
             </tr>
             <tr>
               <td>Configuración</td>
-              <td>Cupo incluido, precio base, precio de extras y días de prueba viven en la base y se ajustan desde el panel, sin deploy.</td>
+              <td>Cupo incluido, precio base, precio de extras y días de prueba viven en la base y se ajustan desde el panel.</td>
             </tr>
           </tbody>
         </table>
@@ -68,13 +68,14 @@ import { kickerNumber } from '../../data/slides';
       </div>
 
       <div class="card">
-        <p class="card__kicker">Lo que medimos</p>
-        <h3 class="card__title">Indicadores clave como contrato</h3>
+        <p class="card__kicker">Métricas del negocio</p>
+        <h3 class="card__title">Indicadores automáticos en el panel</h3>
         <p class="card__text">
-          Ingreso mensual recurrente, ingreso promedio por profesional y
-          proyección salen de contadores, no de contar filas a mano.
+          El panel calcula en tiempo real el ingreso mensual recurrente (MRR),
+          el ingreso promedio por profesional y la proyección mensual, sin
+          planillas manuales.
         </p>
-        <p class="card__meta">Se miden y se explican</p>
+        <p class="card__meta">Datos en vivo desde el backend</p>
       </div>
 
       <div class="card card--sunk">

@@ -9,7 +9,7 @@ import { kickerNumber } from '../../data/slides';
     <p class="kicker">Decisión de producto · {kickerNumber('tiendas')} · el conflicto</p>
     <h2 class="pull">El obstáculo comercial: las reglas de App Store y Google Play.</h2>
     <p class="lede">
-      Al intentar cobrar la suscripción con MercadoPago dentro de la app
+      Al intentar cobrar la suscripción con MercadoPago dentro de la aplicación
       chocamos con las políticas de ambas tiendas: en Argentina no permiten pagos
       externos dentro de la aplicación.
     </p>
@@ -26,13 +26,13 @@ import { kickerNumber } from '../../data/slides';
       </thead>
       <tbody>
         <tr>
-          <td>Apple · 3.1.1</td>
-          <td>Desbloquear funciones dentro de la app exige usar su compra integrada.</td>
+          <td>App Store</td>
+          <td>Desbloquear funciones dentro de la aplicación exige usar su compra integrada.</td>
           <td class="mono-cell">30 % · 15 % hasta USD 1 M/año · 15 % en suscripciones desde el mes 13</td>
         </tr>
         <tr>
-          <td>Google Play</td>
-          <td>La facturación de Play es obligatoria para bienes y servicios digitales.</td>
+          <td>Google Play Store</td>
+          <td>La facturación de Play Store es obligatoria para bienes y servicios digitales.</td>
           <td class="mono-cell">15 % hasta USD 1 M/año · 30 % arriba · 15 % en suscripciones</td>
         </tr>
       </tbody>
@@ -43,11 +43,11 @@ import { kickerNumber } from '../../data/slides';
     <TiendasChart />
 
     <div class="card">
-      <p class="card__kicker">La grieta que sí existe</p>
+      <p class="card__kicker">La salida permitida</p>
       <ul class="list">
-        <li>Apple 3.1.3 permite <strong>comunicar afuera de la app</strong> cómo pagar.</li>
-        <li>En EE. UU. desde 2025 (Epic) se permiten links externos. <strong>En Argentina, no.</strong></li>
-        <li>El revisor mira la app; el mail y la web quedan fuera de su alcance.</li>
+        <li>Sin botones ni enlaces de cobro dentro de la aplicación móvil.</li>
+        <li>El alta y el pago ocurren en <strong>nuestro sitio web</strong>, con aviso previo por correo electrónico.</li>
+        <li>La app solo refleja el estado de la suscripción, cumpliendo las políticas de ambas tiendas.</li>
       </ul>
     </div>
   </div>
