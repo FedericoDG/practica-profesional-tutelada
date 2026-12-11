@@ -21,8 +21,10 @@
   --rule: #1c476e;
   --rule-soft: rgba(28, 71, 110, 0.3);
   --rule-faint: rgba(28, 71, 110, 0.14);
-  --grid-minor: rgba(28, 71, 110, 0.075);
-  --grid-major: rgba(28, 71, 110, 0.16);
+  --ruler-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='7' viewBox='0 0 80 7'%3E%3Cpath d='M40.5 0v7' stroke='%231c476e' stroke-opacity='0.38' stroke-width='1' shape-rendering='crispEdges'/%3E%3Cpath d='M8.5 0v3M24.5 0v3M56.5 0v3M72.5 0v3' stroke='%231c476e' stroke-opacity='0.20' stroke-width='1' shape-rendering='crispEdges'/%3E%3C/svg%3E");
+  --ruler-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='7' viewBox='0 0 80 7'%3E%3Cpath d='M40.5 0v7' stroke='%231c476e' stroke-opacity='0.38' stroke-width='1' shape-rendering='crispEdges'/%3E%3Cpath d='M8.5 4v3M24.5 4v3M56.5 4v3M72.5 4v3' stroke='%231c476e' stroke-opacity='0.20' stroke-width='1' shape-rendering='crispEdges'/%3E%3C/svg%3E");
+  --ruler-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='80' viewBox='0 0 7 80'%3E%3Cpath d='M0 40.5h7' stroke='%231c476e' stroke-opacity='0.38' stroke-width='1' shape-rendering='crispEdges'/%3E%3Cpath d='M0 8.5h3M0 24.5h3M0 56.5h3M0 72.5h3' stroke='%231c476e' stroke-opacity='0.20' stroke-width='1' shape-rendering='crispEdges'/%3E%3C/svg%3E");
+  --ruler-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='80' viewBox='0 0 7 80'%3E%3Cpath d='M0 40.5h7' stroke='%231c476e' stroke-opacity='0.38' stroke-width='1' shape-rendering='crispEdges'/%3E%3Cpath d='M4 8.5h3M4 24.5h3M4 56.5h3M4 72.5h3' stroke='%231c476e' stroke-opacity='0.20' stroke-width='1' shape-rendering='crispEdges'/%3E%3C/svg%3E");
 
   /* Lapiz de obra */
   --mark: #a2390f;
@@ -77,17 +79,6 @@ body {
   line-height: 1.5;
   color: var(--ink);
   background-color: var(--paper);
-  background-image:
-    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px);
-  background-size:
-    12px 12px,
-    12px 12px,
-    60px 60px,
-    60px 60px;
-  background-attachment: fixed;
 }
 
 ::selection {
@@ -175,19 +166,35 @@ svg {
   padding-bottom: calc(var(--pad-sheet) + 4px);
   border: 1.5px solid var(--rule);
   background-color: var(--paper-sheet);
-  background-image:
-    linear-gradient(to right, rgba(28, 71, 110, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(28, 71, 110, 0.05) 1px, transparent 1px);
-  background-size: 16px 16px;
   overflow: hidden;
 }
 
-/* Segundo filete interior: margen de dibujo. */
+/* Segundo filete interior: margen de dibujo + escalímetro perimetral. */
 .sheet::before {
   content: "";
   position: absolute;
   inset: 5px;
   border: 1px solid var(--rule-faint);
+  background-image:
+    var(--ruler-top),
+    var(--ruler-bottom),
+    var(--ruler-left),
+    var(--ruler-right);
+  background-position:
+    center top,
+    center bottom,
+    left center,
+    right center;
+  background-size:
+    80px 7px,
+    80px 7px,
+    7px 80px,
+    7px 80px;
+  background-repeat:
+    repeat-x,
+    repeat-x,
+    repeat-y,
+    repeat-y;
   pointer-events: none;
 }
 
@@ -1775,10 +1782,6 @@ strong {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   background: var(--paper-sheet);
-  background-image:
-    linear-gradient(to right, rgba(28, 71, 110, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(28, 71, 110, 0.05) 1px, transparent 1px);
-  background-size: 16px 16px;
   border: 2px solid var(--rule);
   box-shadow: 0 28px 72px rgba(14, 33, 53, 0.28);
   overflow: hidden;
