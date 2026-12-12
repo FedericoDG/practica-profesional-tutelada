@@ -4,13 +4,13 @@ import CobroSequence from '../CobroSequence.astro';
 import { kickerNumber } from '../../data/slides';
 ---
 
-<Slide id="cobro" matter="Cobrar fuera de la app">
+<Slide id="cobro" matter="Cobrar fuera de la aplicación">
   <div class="stack">
     <p class="kicker">Idea del equipo · {kickerNumber('cobro')}</p>
-    <h2 class="pull">La solución: cobro externo en web y estado sincronizado en la app.</h2>
+    <h2 class="pull">La solución: cobro externo en web y estado sincronizado en la aplicación.</h2>
     <p class="lede">
-      Como no se puede cobrar dentro de la app, separamos responsabilidades: el
-      sitio web procesa la suscripción con MercadoPago y la app únicamente
+      Como no se puede cobrar dentro de la aplicación, separamos responsabilidades: el
+      sitio web procesa la suscripción con Mercado Pago y la aplicación únicamente
       muestra si el perfil está activo.
     </p>
   </div>
@@ -21,10 +21,10 @@ import { kickerNumber } from '../../data/slides';
     <div class="stack">
       <div class="card">
         <p class="card__kicker">Separación de canales</p>
-        <h3 class="card__title">Cero checkout en la app</h3>
+        <h3 class="card__title">Cero pasarela dentro de la aplicación</h3>
         <p class="card__text">
           La aplicación no muestra precios, botones ni enlaces de pago: el
-          acceso a la web llega por correo y la app solo refleja el estado.
+          acceso a la web llega por correo y la aplicación solo refleja el estado.
         </p>
       </div>
 
@@ -42,7 +42,7 @@ import { kickerNumber } from '../../data/slides';
         <h3 class="card__title">Comisión mucho menor</h3>
         <p class="card__text">
           Se evita el 15–30 % de Apple y Google. Solo se paga la comisión de
-          Mercado Pago (3,5 % aproximadamente).
+          Mercado Pago: alrededor del 5 % con IVA, según el plazo de acreditación.
         </p>
       </div>
     </div>

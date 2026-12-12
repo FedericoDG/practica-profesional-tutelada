@@ -70,6 +70,41 @@ export function createDeckMotion(
   const total = slidesEls.length || 1;
   const diagrams = createSlideDiagramManager(reduceMotion);
 
+  // ---------------- Compás de plano: se traza al entrar ----------------
+  // La portada y el cierre comparten la marca de agua geométrica: se dibuja
+  // igual en las dos, con el trazo de la pluma y los rótulos al final.
+  function drawDraft(slideEl: HTMLElement) {
+    if (reduceMotion.matches) return;
+    const svg = slideEl.querySelector<SVGSVGElement>('svg.hero__draft, svg.close-draft');
+    if (!svg) return;
+    const shapes = Array.from(svg.querySelectorAll<SVGGeometryElement>('circle, path'));
+    shapes.forEach((shape, i) => {
+      if (typeof shape.getTotalLength !== 'function') return;
+      const len = shape.getTotalLength();
+      if (!len) return;
+      gsap.fromTo(
+        shape,
+        { strokeDasharray: len, strokeDashoffset: len },
+        {
+          strokeDashoffset: 0,
+          duration: 0.9,
+          delay: 0.1 + i * 0.1,
+          ease: 'power2.inOut',
+          // Vuelve al dasharray del atributo: el anillo queda punteado como estaba.
+          onComplete: () => gsap.set(shape, { clearProps: 'strokeDasharray,strokeDashoffset' }),
+        },
+      );
+    });
+    const labels = Array.from(svg.querySelectorAll('text'));
+    if (labels.length) {
+      gsap.fromTo(
+        labels,
+        { autoAlpha: 0 },
+        { autoAlpha: 1, duration: 0.45, delay: 0.7, stagger: 0.07 },
+      );
+    }
+  }
+
   reduceMotion.addEventListener('change', (event) => {
     if (event.matches) diagrams.stopAll();
   });
@@ -139,7 +174,7 @@ export function createDeckMotion(
       }
 
       if (fromIndex === null && !opts?.instant && !reduceMotion.matches) {
-        const { badge, intro, blocks, svgGroups } =
+        const { badge, intro, blocks, rows, svgGroups } =
           collectAnimatedParts(nextEl);
         const tl = gsap.timeline({
           onComplete: () => {
@@ -207,6 +242,22 @@ export function createDeckMotion(
             0.12,
           );
         }
+        // Filas de tabla: entran después de su contenedor, como renglones que se asientan.
+        if (rows.length) {
+          tl.fromTo(
+            rows,
+            { y: 6, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.28,
+              stagger: { amount: 0.22 },
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+            },
+            0.16,
+          );
+        }
         diagrams.startForSlide(nextEl, { instant: false, delay: 0.24 });
       } else {
         diagrams.startForSlide(nextEl, { instant: true });
@@ -255,6 +306,7 @@ export function createDeckMotion(
     if (nextInner.length) gsap.killTweensOf(nextInner);
 
     nextEl.classList.add('is-active');
+    drawDraft(nextEl);
     gsap.set(nextEl, { zIndex: 3 });
 
     const tl = gsap.timeline({
@@ -391,6 +443,9 @@ export function createDeckMotion(
 
     diagrams.startForSlide(nextEl, { instant: false, delay: 0.34 });
   }
+
+  // La primera lámina se muestra sin transición: el compás se traza igual.
+  if (slidesEls[0]) drawDraft(slidesEls[0]);
 
   return { transition };
 }

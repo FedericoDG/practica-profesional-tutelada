@@ -10,13 +10,13 @@
   data-diagram="cobro-sequence"
   tabindex="0"
   role="button"
-  aria-label="Ampliar diagrama: Secuencia del cobro fuera de la app"
+  aria-label="Ampliar diagrama: Secuencia del cobro fuera de la aplicación"
 >
   <span class="zoom-hint" aria-hidden="true">⤢ Ampliar</span>
   <svg
     viewBox="0 0 720 380"
     role="img"
-    aria-label="Secuencia del cobro en siete pasos: 1 el profesional abre el link del mail en el Sitio Astro, 2 el sitio inicia la suscripción en el Backend, 3 el Backend crea el PreApproval en MercadoPago, 4 el profesional paga en el checkout de MercadoPago, 5 MercadoPago envía webhook con secreto al Backend, 6 el Backend re-verifica el pago contra MercadoPago y 7 el Backend emite el estado por socket a la App."
+    aria-label="Secuencia del cobro en siete pasos: 1 el profesional abre el link del mail en el Sitio Astro, 2 el sitio inicia la suscripción en el Backend, 3 el Backend crea el PreApproval en Mercado Pago, 4 el profesional paga en la pasarela de Mercado Pago, 5 Mercado Pago envía webhook con secreto al Backend, 6 el Backend re-verifica el pago contra Mercado Pago y 7 el Backend emite el estado por socket a la Aplicación."
   >
     <defs>
       <marker id="cs-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -80,7 +80,7 @@
     <g class="cs-actor" data-cs="actor-2">
       <rect x="302" y="14" width="120" height="36" rx="3" />
       <rect x="302" y="14" width="120" height="3" rx="1" class="cs-actor-hi" data-cs="actor-hi" />
-      <text x="362" y="36" text-anchor="middle" class="cs-actor-txt">MercadoPago</text>
+      <text x="362" y="36" text-anchor="middle" class="cs-actor-txt">Mercado Pago</text>
     </g>
     <g class="cs-actor" data-cs="actor-3">
       <rect x="446" y="14" width="120" height="36" rx="3" class="cs-actor-core" />
@@ -90,7 +90,7 @@
     <g class="cs-actor" data-cs="actor-4">
       <rect x="590" y="14" width="120" height="36" rx="3" class="cs-actor-app" />
       <rect x="590" y="14" width="120" height="3" rx="1" class="cs-actor-hi" data-cs="actor-hi" />
-      <text x="650" y="36" text-anchor="middle" class="cs-actor-txt">App</text>
+      <text x="650" y="36" text-anchor="middle" class="cs-actor-txt">Aplicación</text>
     </g>
 
     <!-- 1. Profesional -> Sitio Astro -->
@@ -117,7 +117,7 @@
       </g>
     </g>
 
-    <!-- 3. Backend -> MercadoPago -->
+    <!-- 3. Backend -> Mercado Pago -->
     <g data-cs="step" data-step="3" data-from="3" data-to="2" data-dir="rtl" data-tone="base">
       <path d="M506 160 H366" class="cs-msg" marker-end="url(#cs-a)" clip-path="url(#cs-clip-3)" />
       <path d="M506 160 H366" class="cs-flow-stream cs-flow-stream--base" marker-end="url(#cs-a)" data-cs="stream" />
@@ -129,7 +129,7 @@
       </g>
     </g>
 
-    <!-- 4. Profesional -> MercadoPago (de izquierda a derecha) -->
+    <!-- 4. Profesional -> Mercado Pago (de izquierda a derecha) -->
     <g data-cs="step" data-step="4" data-from="0" data-to="2" data-dir="ltr" data-tone="pay">
       <path d="M74 198 H358" class="cs-msg-pay" marker-end="url(#cs-c)" clip-path="url(#cs-clip-4)" />
       <path d="M74 198 H358" class="cs-flow-stream cs-flow-stream--pay" marker-end="url(#cs-c)" data-cs="stream" />
@@ -137,11 +137,11 @@
       <circle cx="362" cy="198" r="3.2" class="cs-node-dot cs-node-dot--pay" data-cs="to-dot" />
       <g data-cs="lbl">
         <rect x="148" y="178" width="140" height="16" rx="2" class="cs-pill" />
-        <text x="218" y="189.5" text-anchor="middle" class="cs-lbl-pay">4 · paga en checkout</text>
+        <text x="218" y="189.5" text-anchor="middle" class="cs-lbl-pay">4 · paga en la web</text>
       </g>
     </g>
 
-    <!-- 5. MercadoPago -> Backend -->
+    <!-- 5. Mercado Pago -> Backend -->
     <g data-cs="step" data-step="5" data-from="2" data-to="3" data-dir="ltr" data-tone="base">
       <path d="M362 236 H502" class="cs-msg" marker-end="url(#cs-a)" clip-path="url(#cs-clip-5)" />
       <path d="M362 236 H502" class="cs-flow-stream cs-flow-stream--base" marker-end="url(#cs-a)" data-cs="stream" />
@@ -153,7 +153,7 @@
       </g>
     </g>
 
-    <!-- 6. Backend -> MercadoPago (re-verificación) -->
+    <!-- 6. Backend -> Mercado Pago (re-verificación) -->
     <g data-cs="step" data-step="6" data-from="3" data-to="2" data-dir="rtl" data-tone="mark">
       <path d="M506 274 H366" class="cs-msg-mark" marker-end="url(#cs-b)" clip-path="url(#cs-clip-6)" />
       <path d="M506 274 H366" class="cs-flow-stream cs-flow-stream--mark" marker-end="url(#cs-b)" data-cs="stream" />
@@ -179,11 +179,11 @@
 
     <!-- Notas al pie -->
     <line x1="14" y1="340" x2="706" y2="340" class="cs-rule" data-cs="foot-rule" />
-    <text x="14" y="362" class="cs-note" data-cs="note-app">la app no cobra: sólo muestra el estado</text>
+    <text x="14" y="362" class="cs-note" data-cs="note-app">la aplicación no cobra: sólo muestra el estado</text>
     <text x="706" y="362" text-anchor="end" class="cs-note-mark" data-cs="note-webhook">el webhook solo avisa: el estado se valida contra MP</text>
   </svg>
   <figcaption class="figure__cap">
-    Profesional · sitio · MercadoPago · backend · app
+    Profesional · sitio · Mercado Pago · backend · aplicación
   </figcaption>
 </figure>
 
@@ -207,7 +207,7 @@
     stroke-width: 1.7;
   }
 
-  .cs-actor .cs-actor-app {
+  .cs-actor .cs-actor-aplicación {
     fill: var(--paper-sunk);
     stroke: var(--rule-soft);
     stroke-dasharray: 4 3;

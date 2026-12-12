@@ -7,7 +7,7 @@ import HaversineFigure from '../HaversineFigure.astro';
 
 <Slide id="haversine" matter="El primer intento: Haversine">
   <div class="stack">
-    <p class="kicker">Decisión técnica · {kickerNumber('haversine')} · descartada</p>
+    <p class="kicker">Decisión técnica · {kickerNumber('haversine')}</p>
     <h2 class="pull">El primer intento de geolocalización: la fórmula del semiverseno (Haversine).</h2>
     <p class="lede">
       Para responder qué profesionales cubren la ubicación de un cliente, nuestra
@@ -24,7 +24,7 @@ import HaversineFigure from '../HaversineFigure.astro';
         <p class="card__kicker">Por qué lo descartamos</p>
         <ul class="list">
           <li>No usa índice: hay que <strong>traer los perfiles</strong> y descartar en memoria.</li>
-          <li>La misma regla escrita en API y en app se desincroniza.</li>
+          <li>La misma regla escrita en API y en aplicación se desincroniza.</li>
           <li>Ordenar y paginar exige calcular todas las distancias antes.</li>
           <li>Esfera ideal: se rompe en el antimeridiano y en los polos.</li>
         </ul>
@@ -44,7 +44,7 @@ import HaversineFigure from '../HaversineFigure.astro';
     <HaversineFigure />
   </div>
 
-  <p class="note">
+  <p class="note note--anchor">
     Haversine no era el problema: era <strong>dónde</strong> se ejecutaba.
   </p>
 </Slide>

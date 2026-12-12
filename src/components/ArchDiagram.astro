@@ -17,7 +17,7 @@
   <svg
     viewBox="0 0 1200 410"
     role="img"
-    aria-label="Esquema de arquitectura: app móvil, panel admin y web entran por HTTPS hacia Nginx dentro del VPS con Docker Compose, que pasa el tráfico a la API Express + Socket.IO. La API conecta con PostgreSQL + PostGIS en Neon, Cloudflare R2 para media, y los servicios externos Firebase, MercadoPago (con webhooks bidireccionales), Maps + Vision, Brevo y RufiAR (SMS)."
+    aria-label="Esquema de arquitectura: aplicación móvil, panel admin y web entran por HTTPS hacia Nginx dentro del VPS con Docker Compose, que pasa el tráfico a la API Express + Socket.IO. La API conecta con PostgreSQL + PostGIS en Neon, Cloudflare R2 para media, y los servicios externos Firebase, Mercado Pago (con webhooks bidireccionales), Maps + Vision, Brevo y RufiAR (SMS)."
   >
     <defs>
       <marker
@@ -54,14 +54,14 @@
       <rect x="566" y="18" width="4" height="64" class="ad-accent" />
     </g>
     <g class="ad-title">
-      <text x="36" y="44">APP MÓVIL · FLUTTER</text>
+      <text x="36" y="44">APLICACIÓN MÓVIL · FLUTTER</text>
       <text x="309" y="44">PANEL ADMIN · NEXT 16</text>
       <text x="582" y="44">WEB · ASTRO (ESTÁTICA)</text>
     </g>
     <g class="ad-sub">
       <text x="36" y="64">cliente + profesional</text>
-      <text x="309" y="64">14 pestañas · sólo admin</text>
-      <text x="582" y="64">proveedores · cuenta · cobro</text>
+      <text x="309" y="64">14 pantallas · sólo admin</text>
+      <text x="582" y="64">profesionales · cuenta · cobro</text>
     </g>
 
     <!-- Contenedor VPS -->
@@ -83,7 +83,7 @@
     <rect x="370" y="150" width="414" height="96" rx="2" class="ad-core" />
     <text x="388" y="177" class="ad-title-txt">API · EXPRESS 5 + SOCKET.IO</text>
     <g class="ad-sub">
-      <text x="388" y="202">15 routers · 4 capas</text>
+      <text x="388" y="202">15 routers · 5 capas</text>
       <text x="388" y="221">11 crons · JWT + refresh</text>
       <text x="598" y="202">rooms chat:&lt;id&gt;</text>
       <text x="598" y="221">Prisma ORM</text>
@@ -154,7 +154,7 @@
       <path d="M862 348 H962" marker-end="url(#arw)" />
     </g>
 
-    <!-- Rama bidireccional MercadoPago (webhooks) -->
+    <!-- Rama bidireccional Mercado Pago (webhooks) -->
     <path
       d="M866 141 H962"
       class="ad-link-mark"

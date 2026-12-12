@@ -24,7 +24,7 @@ export const slides: SlideMeta[] = [
   { id: 'confianza', title: 'Confianza y moderación', kind: 'producto' },
   { id: 'negocio', title: 'Suscripción base + extras', kind: 'idea' },
   { id: 'tiendas', title: 'El problema de las tiendas', kind: 'producto' },
-  { id: 'cobro', title: 'Cobrar fuera de la app', kind: 'idea' },
+  { id: 'cobro', title: 'Cobrar fuera de la aplicación', kind: 'idea' },
   { id: 'comercios', title: 'Comercios en el mapa', kind: 'idea' },
   { id: 'operacion', title: 'Operación y panel', kind: 'producto' },
   { id: 'stack', title: 'Stack y decisiones', kind: 'tecnica' },

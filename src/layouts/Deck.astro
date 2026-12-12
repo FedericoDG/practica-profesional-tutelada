@@ -23,7 +23,7 @@ const drawerGroups = [
     <title>MOFI · Presentación — Práctica Profesional Tutelada (ULP)</title>
     <meta
       name="description"
-      content="Presentación de MOFI, Mercado de Oficios: decisiones técnicas y de producto de una app real para conseguir profesionales que resuelvan problemas del hogar. Práctica Profesional Tutelada, Tecnicatura Universitaria en Desarrollo de Software, Universidad de La Punta."
+      content="Presentación de MOFI, Mercado de Oficios: decisiones técnicas y de producto de una aplicación real para conseguir profesionales que resuelvan problemas del hogar. Práctica Profesional Tutelada, Tecnicatura Universitaria en Desarrollo de Software, Universidad de La Punta."
     />
     <meta name="theme-color" content="#f4f2ea" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -271,6 +271,7 @@ const drawerGroups = [
       import { createDeckMotion } from '../scripts/deck-motion';
       import { initDiagramLightbox } from '../scripts/diagram-lightbox';
       import { initPresenterTools } from '../scripts/presenter-tools';
+      import { initFocusTrap } from '../scripts/focus-trap';
 
       const deck = document.querySelector<HTMLElement>('[data-deck]');
       const slidesEls = Array.from(document.querySelectorAll<HTMLElement>('[data-slide]'));
@@ -285,6 +286,7 @@ const drawerGroups = [
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const motion = createDeckMotion(slidesEls, bar, reduceMotion);
       const lightbox = initDiagramLightbox(reduceMotion);
+      initFocusTrap();
       const presenter = initPresenterTools({
         reduceMotion,
         onJump: (target) => go(target),

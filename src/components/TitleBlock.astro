@@ -11,37 +11,11 @@ const { n, total, title } = Astro.props;
 const pad = (v: number) => String(v).padStart(2, '0');
 ---
 
-<div class="tb" role="group" aria-label="Datos de la diapositiva">
-  <div class="tb__cell">
-    <span class="tb__k">Proyecto</span>
-    <span class="tb__v tb__v--strong">{project.name} · {project.longName}</span>
-  </div>
-  <div class="tb__cell">
-    <span class="tb__k">Diapositiva</span>
-    <span class="tb__v">{pad(n)} / {pad(total)}</span>
-  </div>
-  <div class="tb__cell">
-    <span class="tb__k">Plataforma</span>
-    <span class="tb__v">{project.platform}</span>
-  </div>
-  <div class="tb__cell">
-    <span class="tb__k">Versión</span>
-    <span class="tb__v">{project.version}</span>
-  </div>
-  <div class="tb__cell">
-    <span class="tb__k">Contenido</span>
-    <span class="tb__v">{title}</span>
-  </div>
-  <div class="tb__cell">
-    <span class="tb__k">Cátedra</span>
-    <span class="tb__v">{project.chair}</span>
-  </div>
-  <div class="tb__cell">
-    <span class="tb__k">Carrera</span>
-    <span class="tb__v">TUDS · Universidad de La Punta</span>
-  </div>
-  <div class="tb__cell">
-    <span class="tb__k">Autores</span>
-    <span class="tb__v">{project.authors}</span>
-  </div>
+<div class="tb-line" role="group" aria-label="Datos de la diapositiva">
+  <span class="tb-line__proj">{project.name} · {project.longName}</span>
+  <span class="tb-line__sep" aria-hidden="true">/</span>
+  <span class="tb-line__title">{title}</span>
+  <span class="tb-line__spacer" aria-hidden="true"></span>
+  <span class="tb-line__meta">TUDS · ULP · {project.authors}</span>
+  <span class="tb-line__num">{pad(n)} / {pad(total)}</span>
 </div>

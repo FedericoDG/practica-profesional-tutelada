@@ -3296,7 +3296,7 @@ function animateCronSchedule(
  * Keeps all boxes, text, and zones completely still and traces one clean unbroken
  * end-to-end route at a time using high-contrast dashes scaled to the 1200x410 viewBox:
  * 1) App Movil -> Nginx -> API -> PostgreSQL
- * 2) Web Astro -> Nginx -> API <-> MercadoPago
+ * 2) Web Astro -> Nginx -> API <-> Mercado Pago
  * 3) Panel Admin -> Nginx -> API -> Cloudflare R2
  */
 function animateArchDiagram(
@@ -3368,7 +3368,7 @@ function animateArchDiagram(
     addFlowArrowPulse(tl, nginxApi, t + 0.72, 0.85, ARCH_OFFSET);
     addFlowArrowPulse(tl, apiNeon, t + 1.35, 1.15, ARCH_OFFSET);
 
-    // Route 2: Web Astro -> Nginx -> API <-> MercadoPago
+    // Route 2: Web Astro -> Nginx -> API <-> Mercado Pago
     t = t + 1.35 + 1.15 + pause;
     addFlowArrowPulse(tl, webNginx, t, 1.25, ARCH_OFFSET);
     addFlowArrowPulse(tl, nginxApi, t + 0.95, 0.85, ARCH_OFFSET);
