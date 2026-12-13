@@ -12,31 +12,83 @@ import ArchDiagram from '../ArchDiagram.astro';
 
   <ArchDiagram />
 
-  <div class="cols cols-4">
-    <div class="card">
-      <p class="card__kicker">Regla 01</p>
-      <p class="card__text">
-        El móvil <strong>nunca</strong> habla con la base: sólo conoce la API.
-      </p>
-    </div>
-    <div class="card">
-      <p class="card__kicker">Regla 02</p>
-      <p class="card__text">
-        Nginx termina TLS y es el único puerto abierto.
-      </p>
-    </div>
-    <div class="card">
-      <p class="card__kicker">Regla 03</p>
-      <p class="card__text">
-        El panel no es público: cookie <span class="mono-code">httpOnly</span> y proxy
-        propio.
-      </p>
-    </div>
-    <div class="card">
-      <p class="card__kicker">Regla 04</p>
-      <p class="card__text">
-        Los webhooks se <strong>re-verifican</strong> contra la API del proveedor.
-      </p>
-    </div>
+  <div class="cols arch-services">
+    <article class="card">
+      <p class="card__kicker">Google Maps</p>
+      <p class="card__text">Mapa, cercanía y comercios en la app.</p>
+      <p class="card__meta">10.000 llamadas gratis / SKU</p>
+    </article>
+
+    <article class="card">
+      <p class="card__kicker">Cloud Vision</p>
+      <p class="card__text">SafeSearch en cada foto; si falla, rechaza la subida.</p>
+      <p class="card__meta">1.000 análisis / mes</p>
+    </article>
+
+    <article class="card">
+      <p class="card__kicker">Brevo</p>
+      <p class="card__text">Correos de alta, vencimiento y perfil sin dominio propio.</p>
+      <p class="card__meta">300 mails / día</p>
+    </article>
+
+    <article class="card">
+      <p class="card__kicker">RufiAR · SMS</p>
+      <p class="card__text">Código de verificación al teléfono con límites anti-abuso.</p>
+      <p class="card__meta">Vence en 5 min · tope diario</p>
+    </article>
+
+    <article class="card">
+      <p class="card__kicker">Cloudflare R2</p>
+      <p class="card__text">Avatares, galerías y fotos de chat compatible con S3.</p>
+      <p class="card__meta">10 GB gratis · sin egreso</p>
+    </article>
   </div>
+
+  <p class="note note--ink">
+    <strong>Integración desacoplada:</strong> cada proveedor vive detrás de un
+    módulo propio con límites gratuitos claros y degradación controlada si no
+    responde.
+  </p>
 </Slide>
+
+<style>
+  .arch-services {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.55rem;
+    align-items: stretch;
+  }
+
+  .arch-services .card {
+    padding: 0.48rem 0.56rem;
+    gap: 0.2rem;
+  }
+
+  .arch-services .card__text {
+    font-size: 0.78rem;
+    line-height: 1.32;
+  }
+
+  .arch-services .card__meta {
+    margin-top: auto;
+  }
+
+  @media (max-width: 1024px) {
+    .arch-services {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .arch-services .card:last-child {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .arch-services {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .arch-services .card:last-child {
+      grid-column: span 1;
+    }
+  }
+</style>

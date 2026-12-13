@@ -53,7 +53,8 @@ import { kickerNumber } from '../../data/slides';
   </div>
 
   <p class="note">
-    <strong>La sesión es nuestra, no de Firebase</strong>: si mañana cambiamos de
-    proveedor, las cuentas siguen. Y ni el login ni el push se cobran por uso.
+    <strong>La sesión es nuestra, no de Firebase:</strong> el backend emite
+    tokens de 30 min con refresh rotativo, cifra el DNI en bucket privado y
+    valida cada alta en el panel. Si cambiamos de proveedor, las cuentas siguen.
   </p>
 </Slide>

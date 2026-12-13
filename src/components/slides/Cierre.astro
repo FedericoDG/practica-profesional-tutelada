@@ -2,7 +2,10 @@
 import Slide from '../Slide.astro';
 import DeliveredSystem from '../DeliveredSystem.astro';
 import ProjectFicha from '../ProjectFicha.astro';
-import { project } from '../../data/slides';
+import { kickerNumber, project, slideNumber, totalSlides } from '../../data/slides';
+
+const cierreNum = String(slideNumber('cierre')).padStart(2, '0');
+const totalStr = String(totalSlides).padStart(2, '0');
 
 const decisions = [
   {
@@ -40,7 +43,7 @@ const decisions = [
           <path d="M196 96 L216 116 L258 72" stroke-width="1.6" />
         </g>
         <g fill="currentColor" font-family="var(--mono)" font-size="8.5" letter-spacing="1.4">
-          <text x="232" y="18">24/24</text>
+          <text x="232" y="18">{cierreNum}/{totalStr}</text>
           <text x="102" y="92">FIN</text>
         </g>
       </svg>
@@ -48,17 +51,17 @@ const decisions = [
       <div class="close-top">
         <span class="close-pill">
           <span class="close-pill__dot" aria-hidden="true"></span>
-          Cierre · 02
+          Cierre · {kickerNumber('cierre')}
         </span>
         <span class="close-rule" aria-hidden="true"></span>
-        <span class="close-rev">Lámina 24 · v{project.version}</span>
+        <span class="close-rev">Lámina {cierreNum} · v{project.version}</span>
       </div>
 
       <div class="close-headline">
         <div class="close-cota" aria-hidden="true">
           <span>Z</span>
           <i></i>
-          <span>24</span>
+          <span>{cierreNum}</span>
         </div>
         <div class="close-headline__body">
           <h2 class="pull close-pull">
