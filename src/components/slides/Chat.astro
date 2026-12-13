@@ -9,9 +9,8 @@ import { kickerNumber } from '../../data/slides';
     <p class="kicker">Decisión de producto · {kickerNumber('chat')}</p>
     <h2 class="pull">El chat como punto de acuerdo: conversar, proponer y confirmar.</h2>
     <p class="lede">
-      Cada par cliente–profesional tiene una única conversación: desde ahí
-      acuerdan el trabajo, el profesional propone la visita y el cliente la
-      confirma para generar el código.
+      Todo pasa en el chat: el acuerdo, la propuesta de visita y el código que
+      la cierra. Un solo hilo por par, sin excepciones.
     </p>
   </div>
 
@@ -35,19 +34,19 @@ import { kickerNumber } from '../../data/slides';
 
     <div class="stack">
       <div class="card">
-        <p class="card__kicker">Cómo se abre</p>
+        <p class="card__kicker">Cómo se inicia</p>
         <ul class="list">
           <li>Desde el perfil del profesional: se toca un botón y se abre una ventana de chat.</li>
           <li>Un hilo por par: el segundo toque retoma el mismo chat.</li>
-          <li>Perfil inactivo: 409, no hay consulta nueva.</li>
+          <li>Perfil inactivo: no se puede iniciar ni retomar una conversación.</li>
         </ul>
       </div>
 
       <div class="card card--sunk">
-        <p class="card__kicker">El estado manda</p>
+        <p class="card__kicker">Qué pasa con cada propuesta</p>
         <ul class="list">
-          <li><strong>Pendiente:</strong> el cliente acepta o rechaza; el campo de escritura se bloquea.</li>
-          <li><strong>Confirmada:</strong> nace el código; al verificarse, la reseña abre por 3 días.</li>
+          <li><strong>Propuesta pendiente:</strong> se pausa el chat hasta que el cliente la acepte o rechace.</li>
+          <li><strong>Visita confirmada:</strong> se genera el código en puerta; al validarlo en el lugar, se habilita la reseña por 3 días.</li>
         </ul>
       </div>
 

@@ -1,5 +1,6 @@
 ---
 import Slide from '../Slide.astro';
+import ProblemCircuit from '../ProblemCircuit.astro';
 ---
 
 <Slide id="problema" matter="El problema">
@@ -48,17 +49,11 @@ import Slide from '../Slide.astro';
     </article>
   </div>
 
-  <div class="stack stack--tight">
-    <p class="kicker kicker--ink">Qué decidimos medir</p>
-    <div class="chips">
-      <span class="chip chip--ink">Identidad verificada</span>
-      <span class="chip chip--ink">Visita efectivamente realizada</span>
-      <span class="chip chip--ink">Reseña que no se puede reescribir</span>
-    </div>
-    <p class="note">
-      La aplicación no arregla la informalidad del oficio ni regula precios. Resuelve la
-      parte que sí depende de software: <strong>que exista una prueba de lo que
-      pasó</strong> entre dos personas que no se conocen.
-    </p>
-  </div>
+  <ProblemCircuit />
+
+  <p class="note note--anchor">
+    La aplicación no arregla la informalidad del oficio ni regula precios. Resuelve la
+    parte que sí depende de software: <strong>que exista una prueba de lo que
+    pasó</strong> entre dos personas que no se conocen.
+  </p>
 </Slide>

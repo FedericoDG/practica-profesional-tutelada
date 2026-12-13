@@ -1,5 +1,6 @@
 ---
 import Slide from '../Slide.astro';
+import RolesBridge from '../RolesBridge.astro';
 ---
 
 <Slide id="propuesta" matter="Qué construimos">
@@ -20,8 +21,8 @@ import Slide from '../Slide.astro';
       <ul class="list">
         <li>Busca por <strong>categoría</strong> y por <strong>cercanía</strong>.</li>
         <li>Abre un chat 1:1 con el profesional.</li>
-        <li>Acepta una visita y entrega un código en el lugar.</li>
-        <li>Califica la visita, una sola vez.</li>
+        <li>Acepta una propuesta de visita y entrega un código una vez realizada.</li>
+        <li>Califica la visita y deja una reseña.</li>
       </ul>
       <p class="card__meta">No paga: el trabajo se acuerda en el chat</p>
     </article>
@@ -30,8 +31,8 @@ import Slide from '../Slide.astro';
       <p class="card__kicker">Rol 02</p>
       <h3 class="card__title">Profesional</h3>
       <ul class="list">
-        <li>Se verifica con <strong>DNI</strong> y declaración jurada.</li>
-        <li>Define categorías, galería y radio de acción.</li>
+        <li>Se verifica con <strong>DNI</strong> y acepta una declaración jurada.</li>
+        <li>Define sus categorías y radio de acción.</li>
         <li>Mantiene una suscripción para aparecer en búsquedas.</li>
         <li>Propone la visita y la cierra con el código del cliente.</li>
       </ul>
@@ -50,6 +51,8 @@ import Slide from '../Slide.astro';
     </article>
   </div>
 
+  <RolesBridge />
+
   <div class="stack stack--tight">
     <p class="kicker kicker--ink">Tres piezas, un sistema</p>
     <div class="piezas">
@@ -64,14 +67,14 @@ import Slide from '../Slide.astro';
         <span class="pieza__n">02</span>
         <div class="pieza__body">
           <strong>Sitio web</strong>
-          <span>Suscripción y cobro fuera de las tiendas.</span>
+          <span>Landing promocional y cobro de la suscripción.</span>
         </div>
       </div>
       <div class="pieza">
         <span class="pieza__n">03</span>
         <div class="pieza__body">
           <strong>Panel admin</strong>
-          <span>DNI, comercios, reportes y operación.</span>
+          <span>DNI, suscripciones, reportes y operación.</span>
         </div>
       </div>
     </div>

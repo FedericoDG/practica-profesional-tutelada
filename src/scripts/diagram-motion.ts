@@ -261,19 +261,19 @@ function animateMobileScreens(
   let idleDelayCall: gsap.core.Tween | null = null;
 
   function resetEffects() {
-    if (tapRing1) gsap.set(tapRing1, { opacity: 0, scale: 1, svgOrigin: '43 83' });
-    if (tapRingMap) gsap.set(tapRingMap, { opacity: 0, scale: 1, svgOrigin: '242 82' });
-    if (tapRing2) gsap.set(tapRing2, { opacity: 0, scale: 1, svgOrigin: '350.5 142' });
-    resetFlowStream(stream1);
-    resetFlowStream(stream2);
-    resetFlowStream(stream3);
+    if (tapRing1) gsap.set(tapRing1, { opacity: 0, scale: 1, transformOrigin: '50% 50%' });
+    if (tapRingMap) gsap.set(tapRingMap, { opacity: 0, scale: 1, transformOrigin: '50% 50%' });
+    if (tapRing2) gsap.set(tapRing2, { opacity: 0, scale: 1, transformOrigin: '50% 50%' });
+    resetFlowStream(stream1, 36);
+    resetFlowStream(stream2, 72);
+    resetFlowStream(stream3, 36);
   }
 
   function restoreClipsAndText() {
     if (searchClip) searchClip.setAttribute('width', '84');
-    if (flowClip1) flowClip1.setAttribute('width', '26');
-    if (flowClip2) flowClip2.setAttribute('width', '26');
-    if (flowClip3) flowClip3.setAttribute('width', '26');
+    if (flowClip1) flowClip1.setAttribute('width', '58');
+    if (flowClip2) flowClip2.setAttribute('height', '42');
+    if (flowClip3) flowClip3.setAttribute('width', '58');
     if (codeVal) codeVal.textContent = finalCode;
   }
 
@@ -314,43 +314,43 @@ function animateMobileScreens(
       if (plomeria) {
         tl.to(
           plomeria,
-          { scale: 0.94, duration: 0.1, svgOrigin: '43 83', ease: 'power2.in' },
+          { scale: 0.94, duration: 0.1, transformOrigin: '50% 50%', ease: 'power2.in' },
           0,
         ).to(
           plomeria,
-          { scale: 1, duration: 0.2, svgOrigin: '43 83', ease: 'back.out(2)' },
+          { scale: 1, duration: 0.2, transformOrigin: '50% 50%', ease: 'back.out(2)' },
           0.1,
         );
       }
       if (tapRing1) {
         tl.fromTo(
           tapRing1,
-          { scale: 0.35, opacity: 0.85, svgOrigin: '43 83' },
-          { scale: 1.55, opacity: 0, duration: 0.5, svgOrigin: '43 83', ease: 'power2.out' },
+          { scale: 0.35, opacity: 0.85, transformOrigin: '50% 50%' },
+          { scale: 1.55, opacity: 0, duration: 0.5, transformOrigin: '50% 50%', ease: 'power2.out' },
           0.04,
         );
       }
 
       // 2. Flowing dashes along arrow 01 -> 02
-      addFlowArrowPulse(tl, stream1, 0.26, 0.62);
+      addFlowArrowPulse(tl, stream1, 0.26, 0.62, 36);
 
       // 3. Tap selected map pin -> lift card & tap Chatear (Screen 02)
       if (mapPinSelected) {
         tl.to(
           mapPinSelected,
-          { scale: 1.22, duration: 0.14, svgOrigin: '242 82', ease: 'power2.out' },
+          { scale: 1.22, duration: 0.14, transformOrigin: '50% 50%', ease: 'power2.out' },
           0.74,
         ).to(
           mapPinSelected,
-          { scale: 1, duration: 0.24, svgOrigin: '242 82', ease: 'back.out(2)' },
+          { scale: 1, duration: 0.24, transformOrigin: '50% 50%', ease: 'back.out(2)' },
           0.88,
         );
       }
       if (tapRingMap) {
         tl.fromTo(
           tapRingMap,
-          { scale: 0.4, opacity: 0.85, svgOrigin: '242 82' },
-          { scale: 1.6, opacity: 0, duration: 0.48, svgOrigin: '242 82', ease: 'power2.out' },
+          { scale: 0.4, opacity: 0.85, transformOrigin: '50% 50%' },
+          { scale: 1.6, opacity: 0, duration: 0.48, transformOrigin: '50% 50%', ease: 'power2.out' },
           0.76,
         );
       }
@@ -364,17 +364,17 @@ function animateMobileScreens(
       if (btnChat) {
         tl.to(
           btnChat,
-          { scale: 0.94, duration: 0.09, svgOrigin: '222 189.5', ease: 'power2.in' },
+          { scale: 0.94, duration: 0.09, transformOrigin: '50% 50%', ease: 'power2.in' },
           0.96,
         ).to(
           btnChat,
-          { scale: 1, duration: 0.18, svgOrigin: '222 189.5', ease: 'back.out(2)' },
+          { scale: 1, duration: 0.18, transformOrigin: '50% 50%', ease: 'back.out(2)' },
           1.05,
         );
       }
 
       // 4. Cyan flowing dashes along arrow 02 -> 03
-      addFlowArrowPulse(tl, stream2, 1.12, 0.62);
+      addFlowArrowPulse(tl, stream2, 1.12, 0.85, 72);
 
       // 5. Tap on Aceptar inside proposal card (Screen 03)
       if (proposalCard) {
@@ -387,23 +387,23 @@ function animateMobileScreens(
       if (btnOk) {
         tl.to(
           btnOk,
-          { scale: 0.92, duration: 0.1, svgOrigin: '350.5 142', ease: 'power2.in' },
+          { scale: 0.92, duration: 0.1, transformOrigin: '50% 50%', ease: 'power2.in' },
           1.66,
         ).to(
           btnOk,
-          { scale: 1, duration: 0.2, svgOrigin: '350.5 142', ease: 'back.out(2)' },
+          { scale: 1, duration: 0.2, transformOrigin: '50% 50%', ease: 'back.out(2)' },
           1.76,
         );
       }
       if (tapRing2) {
         tl.fromTo(
           tapRing2,
-          { scale: 0.35, opacity: 0.85, svgOrigin: '350.5 142' },
+          { scale: 0.35, opacity: 0.85, transformOrigin: '50% 50%' },
           {
             scale: 1.5,
             opacity: 0,
             duration: 0.48,
-            svgOrigin: '350.5 142',
+            transformOrigin: '50% 50%',
             ease: 'power2.out',
           },
           1.68,
@@ -411,40 +411,40 @@ function animateMobileScreens(
       }
 
       // 6. Green flowing dashes along arrow 03 -> 04
-      addFlowArrowPulse(tl, stream3, 1.94, 0.62);
+      addFlowArrowPulse(tl, stream3, 1.94, 0.62, 36);
 
       // 7. Confirmation & door code emphasis on Screen 04
       if (confirmPill) {
         tl.fromTo(
           confirmPill,
-          { scale: 1, svgOrigin: '548 41' },
-          { scale: 1.08, duration: 0.14, svgOrigin: '548 41', ease: 'power2.out' },
+          { scale: 1, transformOrigin: '50% 50%' },
+          { scale: 1.08, duration: 0.14, transformOrigin: '50% 50%', ease: 'power2.out' },
           2.46,
         ).to(
           confirmPill,
-          { scale: 1, duration: 0.24, svgOrigin: '548 41', ease: 'power2.inOut' },
+          { scale: 1, duration: 0.24, transformOrigin: '50% 50%', ease: 'power2.inOut' },
           2.6,
         );
       }
       if (codeBox) {
         tl.to(
           codeBox,
-          { scale: 1.025, duration: 0.16, svgOrigin: '526 133', ease: 'power2.out' },
+          { scale: 1.025, duration: 0.16, transformOrigin: '50% 50%', ease: 'power2.out' },
           2.54,
         ).to(
           codeBox,
-          { scale: 1, duration: 0.26, svgOrigin: '526 133', ease: 'power2.inOut' },
+          { scale: 1, duration: 0.26, transformOrigin: '50% 50%', ease: 'power2.inOut' },
           2.7,
         );
       }
       if (reviewBar) {
         tl.to(
           reviewBar,
-          { scale: 1.025, duration: 0.16, svgOrigin: '526 187', ease: 'power2.out' },
+          { scale: 1.025, duration: 0.16, transformOrigin: '50% 50%', ease: 'power2.out' },
           2.62,
         ).to(
           reviewBar,
-          { scale: 1, duration: 0.26, svgOrigin: '526 187', ease: 'power2.inOut' },
+          { scale: 1, duration: 0.26, transformOrigin: '50% 50%', ease: 'power2.inOut' },
           2.78,
         );
       }
@@ -536,25 +536,26 @@ function animateMobileScreens(
   if (plomeria) {
     tl.to(
       plomeria,
-      { scale: 0.93, duration: 0.09, svgOrigin: '43 83', ease: 'power2.in' },
+      { scale: 0.93, duration: 0.09, transformOrigin: '50% 50%', ease: 'power2.in' },
       0.56,
     ).to(
       plomeria,
-      { scale: 1, duration: 0.18, svgOrigin: '43 83', ease: 'back.out(2)' },
+      { scale: 1, duration: 0.18, transformOrigin: '50% 50%', ease: 'back.out(2)' },
       0.65,
     );
   }
   if (tapRing1) {
     tl.fromTo(
       tapRing1,
-      { scale: 0.35, opacity: 0.9, svgOrigin: '43 83' },
-      { scale: 1.55, opacity: 0, duration: 0.42, svgOrigin: '43 83', ease: 'power2.out' },
+      { scale: 0.35, opacity: 0.9, transformOrigin: '50% 50%' },
+      { scale: 1.55, opacity: 0, duration: 0.42, transformOrigin: '50% 50%', ease: 'power2.out' },
       0.58,
     );
   }
-  addFlowArrowEntrance(tl, flowClip1, 26, stream1, 0.68, {
+  addFlowArrowEntrance(tl, flowClip1, 58, stream1, 0.68, {
     wipeDuration: 0.28,
     streamDuration: 0.46,
+    offset: 36,
   });
 
   // --- Stage 2: Screen 02 (ELEGIR · Mapa de profesionales) ---
@@ -593,8 +594,8 @@ function animateMobileScreens(
   if (mapUser) {
     tl.fromTo(
       mapUser,
-      { scale: 0, opacity: 0, svgOrigin: '222 102' },
-      { scale: 1, opacity: 1, duration: 0.22, svgOrigin: '222 102', ease: 'back.out(2)' },
+      { scale: 0, opacity: 0, transformOrigin: '50% 50%' },
+      { scale: 1, opacity: 1, duration: 0.22, transformOrigin: '50% 50%', ease: 'back.out(2)' },
       1.04,
     );
   }
@@ -615,16 +616,16 @@ function animateMobileScreens(
   if (mapPinSelected) {
     tl.fromTo(
       mapPinSelected,
-      { scale: 0, opacity: 0, svgOrigin: '242 82' },
-      { scale: 1, opacity: 1, duration: 0.24, svgOrigin: '242 82', ease: 'back.out(2.2)' },
+      { scale: 0, opacity: 0, transformOrigin: '50% 50%' },
+      { scale: 1, opacity: 1, duration: 0.24, transformOrigin: '50% 50%', ease: 'back.out(2.2)' },
       1.2,
     );
   }
   if (tapRingMap) {
     tl.fromTo(
       tapRingMap,
-      { scale: 0.35, opacity: 0.9, svgOrigin: '242 82' },
-      { scale: 1.6, opacity: 0, duration: 0.42, svgOrigin: '242 82', ease: 'power2.out' },
+      { scale: 0.35, opacity: 0.9, transformOrigin: '50% 50%' },
+      { scale: 1.6, opacity: 0, duration: 0.42, transformOrigin: '50% 50%', ease: 'power2.out' },
       1.32,
     );
   }
@@ -639,17 +640,19 @@ function animateMobileScreens(
   if (btnChat) {
     tl.to(
       btnChat,
-      { scale: 0.94, duration: 0.09, svgOrigin: '222 189.5', ease: 'power2.in' },
+      { scale: 0.94, duration: 0.09, transformOrigin: '50% 50%', ease: 'power2.in' },
       1.52,
     ).to(
       btnChat,
-      { scale: 1, duration: 0.16, svgOrigin: '222 189.5', ease: 'back.out(2)' },
+      { scale: 1, duration: 0.16, transformOrigin: '50% 50%', ease: 'back.out(2)' },
       1.61,
     );
   }
-  addFlowArrowEntrance(tl, flowClip2, 26, stream2, 1.62, {
-    wipeDuration: 0.28,
-    streamDuration: 0.46,
+  addFlowArrowEntrance(tl, flowClip2, 42, stream2, 1.62, {
+    wipeDuration: 0.34,
+    streamDuration: 0.62,
+    axis: 'y',
+    offset: 72,
   });
 
   // --- Stage 3: Screen 03 (CONVERSAR) ---
@@ -723,31 +726,32 @@ function animateMobileScreens(
   if (btnOk) {
     tl.to(
       btnOk,
-      { scale: 0.92, duration: 0.09, svgOrigin: '350.5 142', ease: 'power2.in' },
+      { scale: 0.92, duration: 0.09, transformOrigin: '50% 50%', ease: 'power2.in' },
       2.5,
     ).to(
       btnOk,
-      { scale: 1, duration: 0.18, svgOrigin: '350.5 142', ease: 'back.out(2)' },
+      { scale: 1, duration: 0.18, transformOrigin: '50% 50%', ease: 'back.out(2)' },
       2.59,
     );
   }
   if (tapRing2) {
     tl.fromTo(
       tapRing2,
-      { scale: 0.35, opacity: 0.9, svgOrigin: '350.5 142' },
+      { scale: 0.35, opacity: 0.9, transformOrigin: '50% 50%' },
       {
         scale: 1.5,
         opacity: 0,
         duration: 0.42,
-        svgOrigin: '350.5 142',
+        transformOrigin: '50% 50%',
         ease: 'power2.out',
       },
       2.52,
     );
   }
-  addFlowArrowEntrance(tl, flowClip3, 26, stream3, 2.62, {
+  addFlowArrowEntrance(tl, flowClip3, 58, stream3, 2.62, {
     wipeDuration: 0.28,
     streamDuration: 0.46,
+    offset: 36,
   });
 
   // --- Stage 4: Screen 04 (AGENDAR) ---
@@ -770,8 +774,8 @@ function animateMobileScreens(
   if (confirmPill) {
     tl.fromTo(
       confirmPill,
-      { scale: 1.2, opacity: 0, svgOrigin: '548 41' },
-      { scale: 1, opacity: 1, duration: 0.26, svgOrigin: '548 41', ease: 'back.out(2.2)' },
+      { scale: 1.2, opacity: 0, transformOrigin: '50% 50%' },
+      { scale: 1, opacity: 1, duration: 0.26, transformOrigin: '50% 50%', ease: 'back.out(2.2)' },
       2.92,
     );
   }
@@ -6444,8 +6448,287 @@ function animateInfraTopology(
   return { kill: reset };
 }
 
+/**
+ * Subtle flow-pulse choreography for Slide 02 (`ProblemCircuit.astro`):
+ * Alternates calm arrow waves across both lanes using the app's shared flow pulse:
+ * 1) Informal lane breaks at the top return loop (`✕`).
+ * 2) MOFI lane flows cleanly through the virtuous return loop to the profile.
+ */
+function animateProblemCircuit(
+  svg: SVGSVGElement,
+  opts: DiagramMotionOptions,
+): DiagramMotionHandle {
+  const q = <T extends Element>(sel: string) => svg.querySelector<T>(sel);
+
+  const topStreams = [1, 2, 3].map((i) => q<SVGPathElement>(`[data-pc="stream-top-${i}"]`));
+  const botStreams = [1, 2, 3].map((i) => q<SVGPathElement>(`[data-pc="stream-bot-${i}"]`));
+  const streamBroken = q<SVGPathElement>('[data-pc="stream-broken"]');
+  const streamReturn = q<SVGPathElement>('[data-pc="stream-return"]');
+  const breakMark = q<SVGGElement>('[data-pc="break-mark"]');
+
+  const shortStreams = [...topStreams, ...botStreams].filter(
+    (el): el is SVGPathElement => el !== null,
+  );
+  const allStreams = [
+    ...shortStreams,
+    ...(streamBroken ? [streamBroken] : []),
+    ...(streamReturn ? [streamReturn] : []),
+  ];
+
+  const PC_SHORT_OFFSET = 32;
+  const PC_BROKEN_OFFSET = 54;
+  const PC_RETURN_OFFSET = 96;
+
+  let waveTl: gsap.core.Timeline | null = null;
+  let startDelayCall: gsap.core.Tween | null = null;
+
+  function resetEffects() {
+    shortStreams.forEach((s) => resetFlowStream(s, PC_SHORT_OFFSET));
+    resetFlowStream(streamBroken, PC_BROKEN_OFFSET);
+    resetFlowStream(streamReturn, PC_RETURN_OFFSET);
+    if (breakMark) gsap.set(breakMark, { scale: 1, opacity: 1 });
+  }
+
+  function reset() {
+    if (startDelayCall) {
+      startDelayCall.kill();
+      startDelayCall = null;
+    }
+    if (waveTl) {
+      waveTl.kill();
+      waveTl = null;
+    }
+    if (allStreams.length) gsap.killTweensOf(allStreams);
+    if (breakMark) gsap.killTweensOf(breakMark);
+    resetEffects();
+  }
+
+  reset();
+
+  const initialDelay = opts.instant ? 1.2 : (opts.delay ?? 0.55);
+  startDelayCall = gsap.delayedCall(initialDelay, () => {
+    startDelayCall = null;
+    const tl = gsap.timeline({
+      repeat: -1,
+      repeatDelay: 3.2,
+      onRepeat: resetEffects,
+    });
+    waveTl = tl;
+
+    // Wave 1: Informal path -> breaks at top loop
+    let t = 0;
+    topStreams.forEach((s) => {
+      addFlowArrowPulse(tl, s, t, 0.72, PC_SHORT_OFFSET);
+      t += 0.52;
+    });
+    addFlowArrowPulse(tl, streamBroken, t, 1.15, PC_BROKEN_OFFSET);
+
+    if (breakMark) {
+      tl.fromTo(
+        breakMark,
+        { scale: 1, svgOrigin: '584 18' },
+        { scale: 1.18, duration: 0.22, yoyo: true, repeat: 1, ease: 'power1.inOut' },
+        t + 0.92,
+      );
+    }
+
+    // Wave 2: MOFI path -> completes virtuous return loop
+    t = t + 1.15 + 1.4;
+    botStreams.forEach((s) => {
+      addFlowArrowPulse(tl, s, t, 0.72, PC_SHORT_OFFSET);
+      t += 0.52;
+    });
+    addFlowArrowPulse(tl, streamReturn, t, 1.75, PC_RETURN_OFFSET);
+  });
+
+  return { kill: reset };
+}
+
+/**
+ * Subtle bridge-flow animation for Slide 03 (`RolesBridge.astro`):
+ * Waves travel cleanly between Cliente <-> App MOFI <-> Profesional:
+ * 1) Search & chat (Cliente -> App -> Profesional)
+ * 2) Visit proposal (Profesional -> App -> Cliente)
+ * 3) Verification & review (both -> App)
+ */
+function animateRolesBridge(
+  svg: SVGSVGElement,
+  opts: DiagramMotionOptions,
+): DiagramMotionHandle {
+  const q = <T extends Element>(sel: string) => svg.querySelector<T>(sel);
+
+  const s1L = q<SVGPathElement>('[data-rb="s1-l"]');
+  const s1R = q<SVGPathElement>('[data-rb="s1-r"]');
+  const s2R = q<SVGPathElement>('[data-rb="s2-r"]');
+  const s2L = q<SVGPathElement>('[data-rb="s2-l"]');
+  const s3L = q<SVGPathElement>('[data-rb="s3-l"]');
+  const s3R = q<SVGPathElement>('[data-rb="s3-r"]');
+
+  const allStreams = [s1L, s1R, s2R, s2L, s3L, s3R].filter(
+    (el): el is SVGPathElement => el !== null,
+  );
+
+  const RB_OFFSET = 48;
+  let waveTl: gsap.core.Timeline | null = null;
+  let startDelayCall: gsap.core.Tween | null = null;
+
+  function resetEffects() {
+    allStreams.forEach((s) => resetFlowStream(s, RB_OFFSET));
+  }
+
+  function reset() {
+    if (startDelayCall) {
+      startDelayCall.kill();
+      startDelayCall = null;
+    }
+    if (waveTl) {
+      waveTl.kill();
+      waveTl = null;
+    }
+    if (allStreams.length) gsap.killTweensOf(allStreams);
+    resetEffects();
+  }
+
+  reset();
+
+  const initialDelay = opts.instant ? 1.0 : (opts.delay ?? 0.55);
+  startDelayCall = gsap.delayedCall(initialDelay, () => {
+    startDelayCall = null;
+    const tl = gsap.timeline({
+      repeat: -1,
+      repeatDelay: 3.0,
+      onRepeat: resetEffects,
+    });
+    waveTl = tl;
+
+    // 1. Cliente -> App -> Profesional
+    addFlowArrowPulse(tl, s1L, 0, 0.85, RB_OFFSET);
+    addFlowArrowPulse(tl, s1R, 0.58, 0.85, RB_OFFSET);
+
+    // 2. Profesional -> App -> Cliente
+    addFlowArrowPulse(tl, s2R, 2.2, 0.85, RB_OFFSET);
+    addFlowArrowPulse(tl, s2L, 2.78, 0.85, RB_OFFSET);
+
+    // 3. Ambos convergen en App MOFI (codigo + resena)
+    addFlowArrowPulse(tl, s3L, 4.4, 0.95, RB_OFFSET);
+    addFlowArrowPulse(tl, s3R, 4.4, 0.95, RB_OFFSET);
+  });
+
+  return { kill: reset };
+}
+
+/**
+ * Calm inspection pulse across the 4 independent delivered modules (Slide 24).
+ */
+function animateDeliveredSystem(
+  svg: SVGSVGElement,
+  opts: DiagramMotionOptions,
+): DiagramMotionHandle {
+  const q = <T extends Element>(sel: string) => svg.querySelector<T>(sel);
+
+  const mods = [1, 2, 3, 4]
+    .map((n) => q<SVGGElement>(`[data-ds="mod-${n}"]`))
+    .filter((el): el is SVGGElement => el !== null);
+  const glows = [1, 2, 3, 4]
+    .map((n) => q<SVGRectElement>(`[data-ds="glow-${n}"]`))
+    .filter((el): el is SVGRectElement => el !== null);
+  const rings = [1, 2, 3, 4]
+    .map((n) => q<SVGCircleElement>(`[data-ds="led-ring-${n}"]`))
+    .filter((el): el is SVGCircleElement => el !== null);
+
+  const allAnimated: Element[] = [...mods, ...glows, ...rings];
+
+  let introTl: gsap.core.Timeline | null = null;
+  let idleTl: gsap.core.Timeline | null = null;
+  let startDelayCall: gsap.core.Tween | null = null;
+
+  function resetEffects() {
+    if (glows.length) gsap.set(glows, { opacity: 0 });
+    if (rings.length) {
+      gsap.set(rings, { opacity: 0, scale: 1, transformOrigin: '50% 50%' });
+    }
+  }
+
+  function reset() {
+    if (startDelayCall) {
+      startDelayCall.kill();
+      startDelayCall = null;
+    }
+    if (introTl) {
+      introTl.kill();
+      introTl = null;
+    }
+    if (idleTl) {
+      idleTl.kill();
+      idleTl = null;
+    }
+    if (allAnimated.length) {
+      gsap.killTweensOf(allAnimated);
+      gsap.set(mods, { clearProps: 'transform,opacity' });
+    }
+    resetEffects();
+  }
+
+  function startIdleLoop(delay: number) {
+    startDelayCall = gsap.delayedCall(delay, () => {
+      startDelayCall = null;
+      const tl = gsap.timeline({
+        repeat: -1,
+        repeatDelay: 2.2,
+        onRepeat: resetEffects,
+      });
+      idleTl = tl;
+
+      [0, 1, 2, 3].forEach((idx) => {
+        const at = idx * 1.1;
+        const ring = q<SVGCircleElement>(`[data-ds="led-ring-${idx + 1}"]`);
+        const glow = q<SVGRectElement>(`[data-ds="glow-${idx + 1}"]`);
+
+        if (ring) {
+          tl.fromTo(
+            ring,
+            { scale: 0.6, opacity: 0.75, transformOrigin: '50% 50%' },
+            { scale: 1.8, opacity: 0, duration: 0.65, transformOrigin: '50% 50%', ease: 'power2.out' },
+            at,
+          );
+        }
+        if (glow) {
+          tl.to(glow, { opacity: 0.55, duration: 0.22, ease: 'power2.out' }, at).to(
+            glow,
+            { opacity: 0, duration: 0.55, ease: 'power1.inOut' },
+            at + 0.28,
+          );
+        }
+      });
+    });
+  }
+
+  reset();
+
+  if (opts.instant) {
+    startIdleLoop(1.0);
+  } else {
+    const tl = gsap.timeline({ delay: opts.delay ?? 0.22 });
+    introTl = tl;
+    if (mods.length) {
+      tl.fromTo(
+        mods,
+        { y: 6, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.3, stagger: 0.11, ease: 'power2.out', clearProps: 'transform' },
+        0,
+      );
+    }
+    tl.call(() => startIdleLoop(0.6));
+  }
+
+  return { kill: reset };
+}
+
 const REGISTRY: Record<string, DiagramAnimator> = {
   'mobile-screens': animateMobileScreens,
+  'problem-circuit': animateProblemCircuit,
+  'roles-bridge': animateRolesBridge,
+  'delivered-system': animateDeliveredSystem,
   'circuit-lanes': animateCircuitLanes,
   'chat-flow': animateChatFlow,
   'visita-states': animateVisitaStates,

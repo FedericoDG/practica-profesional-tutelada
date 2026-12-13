@@ -1,0 +1,263 @@
+---
+/**
+ * Mini-diagrama para la lámina 03 ("Una aplicación, dos roles"):
+ * Cliente y Profesional interactúan a través de un único entorno compartido.
+ */
+---
+
+<figure
+  class="figure rb"
+  data-zoomable
+  data-diagram="roles-bridge"
+  tabindex="0"
+  role="button"
+  aria-label="Ampliar diagrama: Dos roles en una sola aplicación"
+>
+  <span class="zoom-hint" aria-hidden="true">⤢ Ampliar</span>
+  <svg
+    viewBox="0 0 1160 156"
+    role="img"
+    aria-label="Dos roles en una sola aplicación: Cliente (gratis) y Profesional (suscripción) se conectan en App MOFI mediante búsqueda y chat, propuesta de visita y cierre con código más reseña."
+  >
+    <defs>
+      <marker id="rb-arrow-rule" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M0 0 L8 4 L0 8 z" class="rb-head-rule" />
+      </marker>
+      <marker id="rb-arrow-mark" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M0 0 L8 4 L0 8 z" class="rb-head-mark" />
+      </marker>
+      <marker id="rb-arrow-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M0 0 L8 4 L0 8 z" class="rb-head-ok" />
+      </marker>
+    </defs>
+
+    <!-- Caja izquierda: Cliente -->
+    <g>
+      <rect x="18" y="20" width="232" height="116" rx="2" class="rb-card rb-card--rule" />
+      <text x="34" y="42" class="rb-kicker rb-kicker--rule">ROL 01 · GRATIS</text>
+      <text x="34" y="70" class="rb-title">Cliente</text>
+      <text x="34" y="96" class="rb-sub">Busca por radio y rubro</text>
+      <text x="34" y="114" class="rb-sub">No paga por usar la app</text>
+    </g>
+
+    <!-- Caja central: App MOFI -->
+    <g>
+      <rect x="456" y="20" width="248" height="116" rx="2" class="rb-core" />
+      <rect x="456" y="20" width="248" height="24" rx="1" class="rb-core-head" />
+      <text x="580" y="35.5" text-anchor="middle" class="rb-core-head-txt">
+        APP MOFI · UN SOLO ENTORNO
+      </text>
+      <line x1="472" y1="77" x2="688" y2="77" class="rb-core-sep" />
+      <line x1="472" y1="106" x2="688" y2="106" class="rb-core-sep" />
+      <text x="580" y="66.5" text-anchor="middle" class="rb-core-row">01 · BÚSQUEDA Y CHAT 1:1</text>
+      <text x="580" y="95.5" text-anchor="middle" class="rb-core-row">02 · PROPUESTA DE VISITA</text>
+      <text x="580" y="123.5" text-anchor="middle" class="rb-core-row rb-core-row--ok">
+        03 · CÓDIGO + RESEÑA
+      </text>
+    </g>
+
+    <!-- Caja derecha: Profesional -->
+    <g>
+      <rect x="910" y="20" width="232" height="116" rx="2" class="rb-card rb-card--mark" />
+      <text x="926" y="42" class="rb-kicker rb-kicker--mark">ROL 02 · SUSCRIPCIÓN</text>
+      <text x="926" y="70" class="rb-title">Profesional</text>
+      <text x="926" y="96" class="rb-sub">Verificado con DNI</text>
+      <text x="926" y="114" class="rb-sub">Paga por visibilidad</text>
+    </g>
+
+    <!-- Canal 1 (y=64): Cliente -> App -> Profesional -->
+    <g>
+      <text x="353" y="55" text-anchor="middle" class="rb-lbl rb-lbl--rule">Busca y abre chat</text>
+      <path d="M256 64 H450" class="rb-wire rb-wire--rule" marker-end="url(#rb-arrow-rule)" />
+      <path d="M256 64 H450" class="rb-stream rb-stream--rule" marker-end="url(#rb-arrow-rule)" data-rb="s1-l" />
+
+      <text x="807" y="55" text-anchor="middle" class="rb-lbl rb-lbl--rule">Recibe consulta</text>
+      <path d="M710 64 H904" class="rb-wire rb-wire--rule" marker-end="url(#rb-arrow-rule)" />
+      <path d="M710 64 H904" class="rb-stream rb-stream--rule" marker-end="url(#rb-arrow-rule)" data-rb="s1-r" />
+    </g>
+
+    <!-- Canal 2 (y=92): Profesional -> App -> Cliente -->
+    <g>
+      <text x="807" y="83" text-anchor="middle" class="rb-lbl rb-lbl--mark">Propone visita</text>
+      <path d="M904 92 H710" class="rb-wire rb-wire--mark" marker-end="url(#rb-arrow-mark)" />
+      <path d="M904 92 H710" class="rb-stream rb-stream--mark" marker-end="url(#rb-arrow-mark)" data-rb="s2-r" />
+
+      <text x="353" y="83" text-anchor="middle" class="rb-lbl rb-lbl--mark">Acepta o rechaza</text>
+      <path d="M450 92 H256" class="rb-wire rb-wire--mark" marker-end="url(#rb-arrow-mark)" />
+      <path d="M450 92 H256" class="rb-stream rb-stream--mark" marker-end="url(#rb-arrow-mark)" data-rb="s2-l" />
+    </g>
+
+    <!-- Canal 3 (y=120): ambos convergen en App MOFI -->
+    <g>
+      <text x="353" y="111" text-anchor="middle" class="rb-lbl rb-lbl--ok">Entrega código y reseña</text>
+      <path d="M256 120 H450" class="rb-wire rb-wire--ok" marker-end="url(#rb-arrow-ok)" />
+      <path d="M256 120 H450" class="rb-stream rb-stream--ok" marker-end="url(#rb-arrow-ok)" data-rb="s3-l" />
+
+      <text x="807" y="111" text-anchor="middle" class="rb-lbl rb-lbl--ok">Verifica código</text>
+      <path d="M904 120 H710" class="rb-wire rb-wire--ok" marker-end="url(#rb-arrow-ok)" />
+      <path d="M904 120 H710" class="rb-stream rb-stream--ok" marker-end="url(#rb-arrow-ok)" data-rb="s3-r" />
+    </g>
+  </svg>
+  <figcaption class="figure__cap">
+    Dos roles, un entorno · cada interacción queda enlazada en la misma aplicación
+  </figcaption>
+</figure>
+
+<style>
+  .rb svg {
+    max-height: 20vh;
+  }
+
+  .rb-card {
+    fill: var(--paper-sheet);
+    stroke-width: 1.4;
+  }
+
+  .rb-card--rule {
+    stroke: var(--rule);
+  }
+
+  .rb-card--mark {
+    stroke: var(--mark-line);
+  }
+
+  .rb-kicker {
+    font-family: var(--mono);
+    font-size: 9.2px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+  }
+
+  .rb-kicker--rule {
+    fill: var(--rule);
+  }
+
+  .rb-kicker--mark {
+    fill: var(--mark);
+  }
+
+  .rb-title {
+    font-family: var(--sans);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    fill: var(--ink);
+  }
+
+  .rb-sub {
+    font-family: var(--mono);
+    font-size: 9.8px;
+    fill: var(--ink-mid);
+  }
+
+  .rb-core {
+    fill: var(--paper-card);
+    stroke: var(--ink);
+    stroke-width: 1.7;
+  }
+
+  .rb-core-head {
+    fill: var(--ink);
+  }
+
+  .rb-core-head-txt {
+    font-family: var(--mono);
+    font-size: 9.2px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    fill: #ffffff;
+  }
+
+  .rb-core-sep {
+    stroke: var(--rule-faint);
+    stroke-width: 1;
+  }
+
+  .rb-core-row {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    fill: var(--ink);
+  }
+
+  .rb-core-row--ok {
+    fill: var(--ok);
+    font-weight: 700;
+  }
+
+  .rb-lbl {
+    font-family: var(--mono);
+    font-size: 9.4px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .rb-lbl--rule {
+    fill: var(--ink-mid);
+  }
+
+  .rb-lbl--mark {
+    fill: var(--mark);
+  }
+
+  .rb-lbl--ok {
+    fill: var(--ok);
+  }
+
+  .rb-wire {
+    fill: none;
+    stroke-width: 1.3;
+    opacity: 0.55;
+  }
+
+  .rb-wire--rule {
+    stroke: var(--rule);
+  }
+
+  .rb-wire--mark {
+    stroke: var(--mark-line);
+  }
+
+  .rb-wire--ok {
+    stroke: var(--ok);
+  }
+
+  .rb-head-rule {
+    fill: var(--rule);
+  }
+
+  .rb-head-mark {
+    fill: var(--mark);
+  }
+
+  .rb-head-ok {
+    fill: var(--ok);
+  }
+
+  .rb-stream {
+    fill: none;
+    stroke-width: 2;
+    stroke-dasharray: 5 5;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .rb-stream--rule {
+    stroke: var(--rule);
+  }
+
+  .rb-stream--mark {
+    stroke: var(--mark);
+  }
+
+  .rb-stream--ok {
+    stroke: var(--ok);
+  }
+
+  @media print {
+    .rb-stream {
+      display: none !important;
+    }
+  }
+</style>

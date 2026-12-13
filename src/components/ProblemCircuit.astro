@@ -1,0 +1,413 @@
+---
+/**
+ * Diagnóstico visual para la lámina 02:
+ * compara el circuito informal (sin prueba, la reputación se corta)
+ * contra el circuito trazable de MOFI (cada visita verificada alimenta al perfil).
+ */
+
+const informalSteps = [
+  { x: 178, tag: '? · SIN VALIDAR', title: 'Contacto anónimo', detail: 'Número suelto de un grupo', broken: false },
+  { x: 428, tag: '? · SIN REGISTRO', title: 'Acuerdo de palabra', detail: 'Chat informal sin estado', broken: false },
+  { x: 678, tag: '? · SIN EVIDENCIA', title: 'Visita sin rastro', detail: 'Si falla, nadie pierde nada', broken: false },
+  { x: 928, tag: '✕ · SE CORTA EL CICLO', title: 'Reputación perdida', detail: 'El próximo cliente parte de cero', broken: true },
+];
+
+const mofiSteps = [
+  { x: 178, tag: '01 · IDENTIDAD', title: 'DNI verificado', detail: 'Aprobado antes de publicar', tone: 'rule' },
+  { x: 428, tag: '02 · ACUERDO', title: 'Chat registrado', detail: 'Propuesta y estado en un hilo', tone: 'rule' },
+  { x: 678, tag: '03 · VISITA REAL', title: 'Código en puerta', detail: 'Prueba física de 6 caracteres', tone: 'cyan' },
+  { x: 928, tag: '✓ · PRUEBA FIRME', title: 'Reseña inmutable', detail: 'Solo tras visita confirmada', tone: 'ok' },
+];
+
+const arrowXs = [392, 642, 892];
+---
+
+<figure
+  class="figure pc"
+  data-zoomable
+  data-diagram="problem-circuit"
+  tabindex="0"
+  role="button"
+  aria-label="Ampliar diagrama: Circuito roto hoy vs. circuito con prueba en MOFI"
+>
+  <span class="zoom-hint" aria-hidden="true">⤢ Ampliar</span>
+  <svg
+    viewBox="0 0 1160 280"
+    role="img"
+    aria-label="Comparación entre el circuito informal sin validación ni registro, donde la reputación se pierde en cada trabajo, y el circuito de MOFI con DNI, chat registrado, código en puerta y reseña inmutable que vuelve al perfil."
+  >
+    <defs>
+      <marker id="pc-arrow-muted" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M0 0 L8 4 L0 8 z" class="pc-head-muted" />
+      </marker>
+      <marker id="pc-arrow-rule" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M0 0 L8 4 L0 8 z" class="pc-head-rule" />
+      </marker>
+      <marker id="pc-arrow-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L8 4 L0 8 z" class="pc-head-ok" />
+      </marker>
+      <marker id="pc-arrow-mark" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L8 4 L0 8 z" class="pc-head-mark" />
+      </marker>
+    </defs>
+
+    <!-- Lazo de retorno roto (carril superior) -->
+    <g data-pc="broken-loop">
+      <path d="M1034 38 V18 H592" class="pc-loop-broken" />
+      <path d="M1034 38 V18 H592" class="pc-stream pc-stream--mark" data-pc="stream-broken" />
+      <g class="pc-break-mark" data-pc="break-mark" aria-hidden="true">
+        <circle cx="584" cy="18" r="8" class="pc-break-bg" />
+        <path d="M580 14 L588 22 M588 14 L580 22" class="pc-break-x" />
+      </g>
+      <text x="568" y="21.5" text-anchor="end" class="pc-loop-broken-txt">
+        NO SE ACUMULA · SIN HISTORIAL
+      </text>
+    </g>
+
+    <!-- Etiqueta carril superior -->
+    <g data-pc="lane-top-label">
+      <rect x="16" y="42" width="138" height="54" rx="2" class="pc-lane-box pc-lane-box--muted" />
+      <text x="28" y="65" class="pc-lane-k pc-lane-k--mark">HOY · INFORMAL</text>
+      <text x="28" y="83" class="pc-lane-sub">Boca a boca / chat</text>
+    </g>
+
+    <!-- Flechas carril superior -->
+    <g data-pc="arrows-top">
+      {arrowXs.map((ax, i) => (
+        <g>
+          <path d={`M${ax} 69 H${ax + 32}`} class="pc-flow-muted" marker-end="url(#pc-arrow-muted)" />
+          <path
+            d={`M${ax} 69 H${ax + 32}`}
+            class="pc-stream pc-stream--mark"
+            marker-end="url(#pc-arrow-mark)"
+            data-pc={`stream-top-${i + 1}`}
+          />
+        </g>
+      ))}
+    </g>
+
+    <!-- Pasos carril superior -->
+    <g data-pc="steps-top">
+      {informalSteps.map((s) => (
+        <g>
+          <rect
+            x={s.x}
+            y="38"
+            width="212"
+            height="62"
+            rx="2"
+            class={s.broken ? 'pc-box-broken' : 'pc-box-muted'}
+          />
+          <text
+            x={s.x + 12}
+            y="55"
+            class={s.broken ? 'pc-tag pc-tag--mark' : 'pc-tag pc-tag--soft'}
+          >
+            {s.tag}
+          </text>
+          <text x={s.x + 12} y="75" class="pc-title">{s.title}</text>
+          <text x={s.x + 12} y="91" class="pc-detail">{s.detail}</text>
+        </g>
+      ))}
+    </g>
+
+    <!-- Separador entre mundos -->
+    <line x1="16" y1="128" x2="1140" y2="128" class="pc-divider" />
+    <rect x="525" y="119" width="110" height="18" rx="2" class="pc-div-pill" />
+    <text x="580" y="131" text-anchor="middle" class="pc-div-txt">VS · QUÉ CAMBIA</text>
+
+    <!-- Etiqueta carril inferior -->
+    <g data-pc="lane-bottom-label">
+      <rect x="16" y="162" width="138" height="54" rx="2" class="pc-lane-box pc-lane-box--ok" />
+      <text x="28" y="185" class="pc-lane-k pc-lane-k--ok">CON MOFI</text>
+      <text x="28" y="203" class="pc-lane-sub">Prueba verificable</text>
+    </g>
+
+    <!-- Flechas carril inferior -->
+    <g data-pc="arrows-bottom">
+      {arrowXs.map((ax, i) => (
+        <g>
+          <path d={`M${ax} 189 H${ax + 32}`} class="pc-flow-rule" marker-end="url(#pc-arrow-rule)" />
+          <path
+            d={`M${ax} 189 H${ax + 32}`}
+            class="pc-stream pc-stream--ok"
+            marker-end="url(#pc-arrow-ok)"
+            data-pc={`stream-bot-${i + 1}`}
+          />
+        </g>
+      ))}
+    </g>
+
+    <!-- Pasos carril inferior -->
+    <g data-pc="steps-bottom">
+      {mofiSteps.map((s) => (
+        <g>
+          <rect
+            x={s.x}
+            y="158"
+            width="212"
+            height="62"
+            rx="2"
+            class={`pc-box-mofi pc-box-mofi--${s.tone}`}
+          />
+          <text x={s.x + 12} y="175" class={`pc-tag pc-tag--${s.tone}`}>{s.tag}</text>
+          <text x={s.x + 12} y="195" class="pc-title">{s.title}</text>
+          <text x={s.x + 12} y="211" class="pc-detail">{s.detail}</text>
+        </g>
+      ))}
+    </g>
+
+    <!-- Lazo de retorno virtuoso (carril inferior) -->
+    <g data-pc="return-loop">
+      <path d="M1034 220 V254 H284 V224" class="pc-loop-ok" marker-end="url(#pc-arrow-ok)" />
+      <path
+        d="M1034 220 V254 H284 V224"
+        class="pc-stream pc-stream--ok"
+        marker-end="url(#pc-arrow-ok)"
+        data-pc="stream-return"
+      />
+      <rect x="444" y="242" width="430" height="22" rx="11" class="pc-loop-ok-pill" />
+      <text x="659" y="256.5" text-anchor="middle" class="pc-loop-ok-txt">
+        REPUTACIÓN ACUMULABLE · VUELVE AL PERFIL PARA EL PRÓXIMO CLIENTE
+      </text>
+    </g>
+  </svg>
+  <figcaption class="figure__cap">
+    Sin prueba el ciclo se corta · con MOFI cada visita verificada construye reputación
+  </figcaption>
+</figure>
+
+<style>
+  .pc svg {
+    max-height: 33vh;
+  }
+
+  .pc-lane-box {
+    stroke-width: 1.1;
+  }
+
+  .pc-lane-box--muted {
+    fill: var(--paper-plate);
+    stroke: var(--rule-soft);
+    stroke-dasharray: 4 3;
+  }
+
+  .pc-lane-box--ok {
+    fill: color-mix(in srgb, var(--ok) 9%, var(--paper-card));
+    stroke: var(--ok);
+  }
+
+  .pc-lane-k {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .pc-lane-k--mark {
+    fill: var(--mark);
+  }
+
+  .pc-lane-k--ok {
+    fill: var(--ok);
+  }
+
+  .pc-lane-sub {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    fill: var(--ink-mid);
+  }
+
+  .pc-flow-muted {
+    fill: none;
+    stroke: var(--ink-soft);
+    stroke-width: 1.4;
+    stroke-dasharray: 4 3;
+  }
+
+  .pc-head-muted {
+    fill: var(--ink-soft);
+  }
+
+  .pc-flow-rule {
+    fill: none;
+    stroke: var(--rule);
+    stroke-width: 1.5;
+  }
+
+  .pc-head-rule {
+    fill: var(--rule);
+  }
+
+  .pc-head-ok {
+    fill: var(--ok);
+  }
+
+  .pc-head-mark {
+    fill: var(--mark);
+  }
+
+  .pc-stream {
+    fill: none;
+    stroke-width: 1.9;
+    stroke-dasharray: 5 5;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .pc-stream--mark {
+    stroke: var(--mark);
+  }
+
+  .pc-stream--ok {
+    stroke: var(--ok);
+  }
+
+  .pc-box-muted {
+    fill: var(--paper-sheet);
+    stroke: var(--rule-soft);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 3;
+  }
+
+  .pc-box-broken {
+    fill: color-mix(in srgb, var(--mark) 8%, var(--paper-card));
+    stroke: var(--mark);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 3;
+  }
+
+  .pc-box-mofi {
+    fill: var(--paper-sheet);
+    stroke-width: 1.4;
+  }
+
+  .pc-box-mofi--rule {
+    stroke: var(--rule);
+  }
+
+  .pc-box-mofi--cyan {
+    stroke: var(--cyan);
+  }
+
+  .pc-box-mofi--ok {
+    fill: color-mix(in srgb, var(--ok) 10%, var(--paper-card));
+    stroke: var(--ok);
+    stroke-width: 1.7;
+  }
+
+  .pc-tag {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+  }
+
+  .pc-tag--soft {
+    fill: var(--ink-soft);
+  }
+
+  .pc-tag--mark {
+    fill: var(--mark);
+  }
+
+  .pc-tag--rule {
+    fill: var(--rule);
+  }
+
+  .pc-tag--cyan {
+    fill: var(--cyan);
+  }
+
+  .pc-tag--ok {
+    fill: var(--ok);
+  }
+
+  .pc-title {
+    font-family: var(--sans);
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    fill: var(--ink);
+  }
+
+  .pc-detail {
+    font-family: var(--mono);
+    font-size: 9px;
+    fill: var(--ink-mid);
+  }
+
+  .pc-divider {
+    stroke: var(--rule-faint);
+    stroke-width: 1;
+    stroke-dasharray: 5 4;
+  }
+
+  .pc-div-pill {
+    fill: var(--paper-card);
+    stroke: var(--rule-soft);
+    stroke-width: 1;
+  }
+
+  .pc-div-txt {
+    font-family: var(--mono);
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    fill: var(--ink-soft);
+  }
+
+  .pc-loop-broken {
+    fill: none;
+    stroke: var(--mark);
+    stroke-width: 1.4;
+    stroke-dasharray: 5 4;
+  }
+
+  .pc-break-bg {
+    fill: color-mix(in srgb, var(--mark) 10%, var(--paper-card));
+    stroke: var(--mark);
+    stroke-width: 1.3;
+  }
+
+  .pc-break-x {
+    fill: none;
+    stroke: var(--mark);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  .pc-loop-broken-txt {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    fill: var(--mark);
+  }
+
+  .pc-loop-ok {
+    fill: none;
+    stroke: var(--ok);
+    stroke-width: 1.7;
+  }
+
+  .pc-loop-ok-pill {
+    fill: color-mix(in srgb, var(--ok) 11%, var(--paper-card));
+    stroke: var(--ok);
+    stroke-width: 1.1;
+  }
+
+  .pc-loop-ok-txt {
+    font-family: var(--mono);
+    font-size: 9.2px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    fill: var(--ok);
+  }
+
+  @media print {
+    .pc-stream {
+      display: none !important;
+    }
+  }
+</style>

@@ -1,0 +1,612 @@
+---
+/**
+ * Diagrama del sistema entregado para la lámina 24 ("Cierre"):
+ * Cuatro módulos en producción dispuestos en retícula arquitectónica 2×2 sin flechas.
+ */
+---
+
+<figure
+  class="figure ds"
+  data-zoomable
+  data-diagram="delivered-system"
+  tabindex="0"
+  role="button"
+  aria-label="Ampliar diagrama: Sistema entregado en cuatro módulos"
+>
+  <span class="zoom-hint" aria-hidden="true">⤢ Ampliar</span>
+  <svg
+    viewBox="0 0 498 374"
+    role="img"
+    aria-label="Sistema entregado en cuatro módulos independientes: 01 Aplicación móvil (Flutter, Android e iOS), 02 Backend y base de datos (Express 5, PostgreSQL, PostGIS), 03 Panel administrativo (Next.js, shadcn/ui) y 04 Web app y sitio promocional (Astro, Mercado Pago)."
+  >
+    <!-- Cruz de registro central (marca de plano, sin conexiones) -->
+    <g class="ds-crosshair" aria-hidden="true">
+      <path d="M244 187 H254 M249 182 V192" />
+      <circle cx="249" cy="187" r="2.2" />
+    </g>
+
+    <!-- Módulo 01 · Aplicación móvil -->
+    <g transform="translate(4, 4)">
+      <g data-ds="mod-1">
+        <rect x="0" y="0" width="238" height="176" rx="2" class="ds-card" />
+        <rect x="0" y="0" width="238" height="176" rx="2" class="ds-glow ds-glow--mark" data-ds="glow-1" />
+        <rect x="0" y="0" width="238" height="3" class="ds-bar ds-bar--mark" data-ds="accent-1" />
+        <line x1="0" y1="26" x2="238" y2="26" class="ds-card-div" />
+
+        <text x="12" y="18" class="ds-idx ds-idx--mark">01</text>
+        <text x="30" y="18" class="ds-cat">· MÓVIL</text>
+        <circle cx="224" cy="15" r="6" class="ds-led-ring ds-led-ring--mark" data-ds="led-ring-1" />
+        <circle cx="224" cy="15" r="2.8" class="ds-led ds-led--mark" data-ds="led-1" />
+
+        <!-- Esquemático: dos teléfonos minimalistas + cotas Android / iOS -->
+        <rect x="10" y="32" width="218" height="76" rx="2" class="ds-canvas" />
+        <g class="ds-ticks">
+          <path d="M55 69 H75" />
+          <text x="51" y="71.5" text-anchor="end">ANDROID</text>
+          <path d="M163 69 H183" />
+          <text x="187" y="71.5" text-anchor="start">iOS</text>
+        </g>
+        <rect x="81" y="40" width="38" height="58" rx="5" class="ds-phone-back" />
+        <rect x="113" y="38" width="44" height="62" rx="6" class="ds-phone-front" />
+        <line x1="127" y1="43" x2="143" y2="43" class="ds-phone-notch" />
+        <rect x="118" y="48" width="34" height="34" rx="2" class="ds-phone-map" />
+        <path d="M118 60 H152 M118 71 H152 M130 48 V82 M141 48 V82" class="ds-phone-grid" />
+        <circle cx="136" cy="64" r="3.4" class="ds-pin-halo" />
+        <circle cx="136" cy="64" r="2" class="ds-pin-dot" />
+        <rect x="118" y="86" width="34" height="8" rx="1.5" class="ds-phone-cta" />
+
+        <text x="12" y="126" class="ds-title">Aplicación móvil</text>
+        <text x="12" y="144" class="ds-stack">Flutter · Android &amp; iOS</text>
+        <text x="12" y="161" class="ds-foot">UN CÓDIGO · DOS TIENDAS · DOS ROLES</text>
+      </g>
+    </g>
+
+    <!-- Módulo 02 · Backend + BD -->
+    <g transform="translate(256, 4)">
+      <g data-ds="mod-2">
+        <rect x="0" y="0" width="238" height="176" rx="2" class="ds-card" />
+        <rect x="0" y="0" width="238" height="176" rx="2" class="ds-glow ds-glow--rule" data-ds="glow-2" />
+        <rect x="0" y="0" width="238" height="3" class="ds-bar ds-bar--rule" data-ds="accent-2" />
+        <line x1="0" y1="26" x2="238" y2="26" class="ds-card-div" />
+
+        <text x="12" y="18" class="ds-idx ds-idx--rule">02</text>
+        <text x="30" y="18" class="ds-cat">· NÚCLEO</text>
+        <circle cx="224" cy="15" r="6" class="ds-led-ring ds-led-ring--rule" data-ds="led-ring-2" />
+        <circle cx="224" cy="15" r="2.8" class="ds-led ds-led--rule" data-ds="led-2" />
+
+        <!-- Esquemático: rack Express de 3 capas + cilindro PostGIS sin flechas -->
+        <rect x="10" y="32" width="218" height="76" rx="2" class="ds-canvas" />
+        <g>
+          <rect x="28" y="44" width="86" height="52" rx="2" class="ds-rack-box" />
+          <rect x="33" y="49" width="76" height="12" rx="1" class="ds-rack-plate" />
+          <circle cx="39" cy="55" r="1.6" class="ds-rack-dot" />
+          <text x="45" y="57.4" class="ds-rack-lbl">ROUTES</text>
+
+          <rect x="33" y="64" width="76" height="12" rx="1" class="ds-rack-plate" />
+          <circle cx="39" cy="70" r="1.6" class="ds-rack-dot" />
+          <text x="45" y="72.4" class="ds-rack-lbl">SERVICES</text>
+
+          <rect x="33" y="79" width="76" height="12" rx="1" class="ds-rack-plate" />
+          <circle cx="39" cy="85" r="1.6" class="ds-rack-dot" />
+          <text x="45" y="87.4" class="ds-rack-lbl">CRON</text>
+        </g>
+
+        <g>
+          <path d="M138 51 V87 A32 6.5 0 0 0 202 87 V51" class="ds-db-body" />
+          <ellipse cx="170" cy="51" rx="32" ry="6.5" class="ds-db-top" />
+          <path d="M161 70 H179 M170 62 V78" class="ds-db-cross" />
+          <circle cx="170" cy="70" r="5.5" class="ds-db-ring" />
+          <text x="170" y="87" text-anchor="middle" class="ds-db-tag">POSTGIS</text>
+        </g>
+
+        <text x="12" y="126" class="ds-title">Backend + BD</text>
+        <text x="12" y="144" class="ds-stack">Express 5 · PostgreSQL · PostGIS</text>
+        <text x="12" y="161" class="ds-foot">API REST · ÍNDICE ESPACIAL · CRON</text>
+      </g>
+    </g>
+
+    <!-- Módulo 03 · Panel administrativo -->
+    <g transform="translate(4, 194)">
+      <g data-ds="mod-3">
+        <rect x="0" y="0" width="238" height="176" rx="2" class="ds-card" />
+        <rect x="0" y="0" width="238" height="176" rx="2" class="ds-glow ds-glow--cyan" data-ds="glow-3" />
+        <rect x="0" y="0" width="238" height="3" class="ds-bar ds-bar--cyan" data-ds="accent-3" />
+        <line x1="0" y1="26" x2="238" y2="26" class="ds-card-div" />
+
+        <text x="12" y="18" class="ds-idx ds-idx--cyan">03</text>
+        <text x="30" y="18" class="ds-cat">· PANEL</text>
+        <circle cx="224" cy="15" r="6" class="ds-led-ring ds-led-ring--cyan" data-ds="led-ring-3" />
+        <circle cx="224" cy="15" r="2.8" class="ds-led ds-led--cyan" data-ds="led-3" />
+
+        <!-- Esquemático: panel administrativo Next.js sin flechas -->
+        <rect x="10" y="32" width="218" height="76" rx="2" class="ds-canvas" />
+        <g>
+          <rect x="28" y="40" width="182" height="60" rx="2" class="ds-win" />
+          <rect x="28" y="40" width="182" height="11" rx="1" class="ds-win-bar" />
+          <circle cx="35" cy="45.5" r="1.4" class="ds-win-dot" />
+          <circle cx="40" cy="45.5" r="1.4" class="ds-win-dot" />
+          <circle cx="45" cy="45.5" r="1.4" class="ds-win-dot" />
+          <circle cx="202" cy="45.5" r="2" class="ds-panel-dot" />
+
+          <rect x="28" y="51" width="34" height="49" class="ds-sidebar" />
+          <line x1="33" y1="58" x2="56" y2="58" class="ds-side-ln ds-side-ln--accent" />
+          <line x1="33" y1="65" x2="53" y2="65" class="ds-side-ln" />
+          <line x1="33" y1="72" x2="56" y2="72" class="ds-side-ln" />
+          <line x1="33" y1="79" x2="50" y2="79" class="ds-side-ln" />
+
+          <rect x="68" y="56" width="40" height="14" rx="1.5" class="ds-kpi-box" />
+          <rect x="72" y="61" width="18" height="3.2" rx="0.8" class="ds-kpi-val ds-kpi-val--accent" />
+          <rect x="113" y="56" width="40" height="14" rx="1.5" class="ds-kpi-box" />
+          <rect x="117" y="61" width="22" height="3.2" rx="0.8" class="ds-kpi-val" />
+          <rect x="158" y="56" width="40" height="14" rx="1.5" class="ds-kpi-box" />
+          <rect x="162" y="61" width="16" height="3.2" rx="0.8" class="ds-kpi-val" />
+
+          <rect x="70" y="85" width="7" height="8" rx="0.8" class="ds-metric-bar" />
+          <rect x="81" y="81" width="7" height="12" rx="0.8" class="ds-metric-bar" />
+          <rect x="92" y="83" width="7" height="10" rx="0.8" class="ds-metric-bar" />
+          <rect x="103" y="76" width="7" height="17" rx="0.8" class="ds-metric-bar ds-metric-bar--accent" />
+          <line x1="68" y1="93" x2="114" y2="93" class="ds-axis" />
+
+          <circle cx="128" cy="78.2" r="1.6" class="ds-panel-dot" />
+          <rect x="134" y="77" width="64" height="2.5" rx="0.8" class="ds-line-dark" />
+          <circle cx="128" cy="84.7" r="1.6" class="ds-win-dot" />
+          <rect x="134" y="83.5" width="54" height="2.5" rx="0.8" class="ds-line-soft" />
+          <circle cx="128" cy="91.2" r="1.6" class="ds-win-dot" />
+          <rect x="134" y="90" width="60" height="2.5" rx="0.8" class="ds-line-soft" />
+        </g>
+
+        <text x="12" y="126" class="ds-title">Panel administrativo</text>
+        <text x="12" y="144" class="ds-stack">Next.js · shadcn/ui</text>
+        <text x="12" y="161" class="ds-foot">GESTIÓN · MÉTRICAS · REPORTES</text>
+      </g>
+    </g>
+
+    <!-- Módulo 04 · Web app y sitio promocional -->
+    <g transform="translate(256, 194)">
+      <g data-ds="mod-4">
+        <rect x="0" y="0" width="238" height="176" rx="2" class="ds-card" />
+        <rect x="0" y="0" width="238" height="176" rx="2" class="ds-glow ds-glow--ok" data-ds="glow-4" />
+        <rect x="0" y="0" width="238" height="3" class="ds-bar ds-bar--ok" data-ds="accent-4" />
+        <line x1="0" y1="26" x2="238" y2="26" class="ds-card-div" />
+
+        <text x="12" y="18" class="ds-idx ds-idx--ok">04</text>
+        <text x="30" y="18" class="ds-cat">· WEB APP</text>
+        <circle cx="224" cy="15" r="6" class="ds-led-ring ds-led-ring--ok" data-ds="led-ring-4" />
+        <circle cx="224" cy="15" r="2.8" class="ds-led ds-led--ok" data-ds="led-4" />
+
+        <!-- Esquemático: navegador con sitio promocional y checkout web sin flechas -->
+        <rect x="10" y="32" width="218" height="76" rx="2" class="ds-canvas" />
+        <g>
+          <rect x="28" y="40" width="182" height="60" rx="2" class="ds-win" />
+          <rect x="28" y="40" width="182" height="11" rx="1" class="ds-win-bar" />
+          <circle cx="35" cy="45.5" r="1.4" class="ds-win-dot" />
+          <circle cx="40" cy="45.5" r="1.4" class="ds-win-dot" />
+          <circle cx="45" cy="45.5" r="1.4" class="ds-win-dot" />
+          <rect x="72" y="42" width="94" height="7" rx="1.5" class="ds-url-pill" />
+          <text x="119" y="47.3" text-anchor="middle" class="ds-url-txt">mofi.com.ar</text>
+
+          <rect x="36" y="58" width="68" height="4.5" rx="1" class="ds-line-dark" />
+          <rect x="36" y="66" width="82" height="2.8" rx="0.8" class="ds-line-soft" />
+          <rect x="36" y="71" width="58" height="2.8" rx="0.8" class="ds-line-soft" />
+          <rect x="36" y="80" width="86" height="13" rx="2" class="ds-web-cta" />
+          <text x="79" y="88.7" text-anchor="middle" class="ds-web-cta-txt">SUSCRIPCIÓN · MP</text>
+
+          <rect x="134" y="57" width="68" height="17" rx="1.5" class="ds-mini-card" />
+          <circle cx="141" cy="65.5" r="2" class="ds-web-dot" />
+          <rect x="147" y="62.5" width="44" height="2.5" rx="0.8" class="ds-line-dark" />
+          <rect x="147" y="67.5" width="32" height="2.2" rx="0.8" class="ds-line-soft" />
+
+          <rect x="134" y="77" width="68" height="17" rx="1.5" class="ds-mini-card" />
+          <circle cx="141" cy="85.5" r="2" class="ds-web-dot" />
+          <rect x="147" y="82.5" width="40" height="2.5" rx="0.8" class="ds-line-dark" />
+          <rect x="147" y="87.5" width="46" height="2.2" rx="0.8" class="ds-line-soft" />
+        </g>
+
+        <text x="12" y="126" class="ds-title">Web y sitio promocional</text>
+        <text x="12" y="144" class="ds-stack">Astro · Checkout · Mercado Pago</text>
+        <text x="12" y="161" class="ds-foot">SITIO PROMOCIONAL · SUSCRIPCIÓN WEB</text>
+      </g>
+    </g>
+  </svg>
+  <figcaption class="figure__cap">
+    Sistema entregado · cuatro módulos en producción
+  </figcaption>
+</figure>
+
+<style>
+  .ds {
+    padding: 0.35rem 0.4rem 0.4rem;
+  }
+
+  .ds svg {
+    width: 100%;
+    max-height: 45vh;
+    margin: auto;
+  }
+
+  .ds-crosshair {
+    fill: none;
+    stroke: var(--rule-soft);
+    stroke-width: 0.9;
+  }
+
+  .ds-card {
+    fill: var(--paper-sheet);
+    stroke: rgba(28, 71, 110, 0.34);
+    stroke-width: 1.1;
+  }
+
+  .ds-glow {
+    fill: none;
+    stroke-width: 1.8;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .ds-glow--mark {
+    stroke: var(--mark);
+  }
+
+  .ds-glow--rule {
+    stroke: var(--rule);
+  }
+
+  .ds-glow--cyan {
+    stroke: var(--cyan);
+  }
+
+  .ds-glow--ok {
+    stroke: var(--ok);
+  }
+
+  .ds-bar--mark {
+    fill: var(--mark);
+  }
+
+  .ds-bar--rule {
+    fill: var(--rule);
+  }
+
+  .ds-bar--cyan {
+    fill: var(--cyan);
+  }
+
+  .ds-bar--ok {
+    fill: var(--ok);
+  }
+
+  .ds-card-div {
+    stroke: var(--rule-faint);
+    stroke-width: 0.85;
+  }
+
+  .ds-idx {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .ds-idx--mark {
+    fill: var(--mark);
+  }
+
+  .ds-idx--rule {
+    fill: var(--rule);
+  }
+
+  .ds-idx--cyan {
+    fill: var(--cyan);
+  }
+
+  .ds-idx--ok {
+    fill: var(--ok);
+  }
+
+  .ds-cat {
+    font-family: var(--mono);
+    font-size: 8.4px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    fill: var(--ink-soft);
+  }
+
+  .ds-led--mark {
+    fill: var(--mark);
+  }
+
+  .ds-led--rule {
+    fill: var(--rule);
+  }
+
+  .ds-led--cyan {
+    fill: var(--cyan);
+  }
+
+  .ds-led--ok {
+    fill: var(--ok);
+  }
+
+  .ds-led-ring {
+    fill: none;
+    stroke-width: 1.3;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .ds-led-ring--mark {
+    stroke: var(--mark);
+  }
+
+  .ds-led-ring--rule {
+    stroke: var(--rule);
+  }
+
+  .ds-led-ring--cyan {
+    stroke: var(--cyan);
+  }
+
+  .ds-led-ring--ok {
+    stroke: var(--ok);
+  }
+
+  .ds-canvas {
+    fill: var(--paper-card);
+    stroke: var(--rule-faint);
+    stroke-width: 0.9;
+  }
+
+  .ds-ticks path {
+    fill: none;
+    stroke: var(--rule-soft);
+    stroke-width: 0.9;
+  }
+
+  .ds-ticks text {
+    font-family: var(--mono);
+    font-size: 7px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    fill: var(--ink-soft);
+  }
+
+  .ds-phone-back {
+    fill: var(--paper);
+    stroke: var(--rule-soft);
+    stroke-width: 1;
+    stroke-dasharray: 2.5 2;
+  }
+
+  .ds-phone-front {
+    fill: var(--paper-sheet);
+    stroke: var(--ink);
+    stroke-width: 1.2;
+  }
+
+  .ds-phone-notch {
+    stroke: var(--rule-soft);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+  }
+
+  .ds-phone-map {
+    fill: var(--paper);
+    stroke: var(--rule-faint);
+    stroke-width: 0.7;
+  }
+
+  .ds-phone-grid {
+    fill: none;
+    stroke: var(--rule-faint);
+    stroke-width: 0.6;
+  }
+
+  .ds-pin-halo {
+    fill: color-mix(in srgb, var(--mark) 22%, transparent);
+    stroke: var(--mark);
+    stroke-width: 0.8;
+  }
+
+  .ds-pin-dot {
+    fill: var(--mark);
+  }
+
+  .ds-phone-cta {
+    fill: var(--ink);
+  }
+
+  .ds-rack-box {
+    fill: var(--paper);
+    stroke: var(--rule);
+    stroke-width: 1.1;
+  }
+
+  .ds-rack-plate {
+    fill: var(--paper-card);
+    stroke: var(--rule-faint);
+    stroke-width: 0.85;
+  }
+
+  .ds-rack-dot {
+    fill: var(--rule);
+  }
+
+  .ds-rack-lbl {
+    font-family: var(--mono);
+    font-size: 6.4px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    fill: var(--ink-mid);
+  }
+
+  .ds-db-body {
+    fill: var(--paper);
+    stroke: var(--rule);
+    stroke-width: 1.15;
+  }
+
+  .ds-db-top {
+    fill: var(--paper-card);
+    stroke: var(--rule);
+    stroke-width: 1.15;
+  }
+
+  .ds-db-cross {
+    fill: none;
+    stroke: var(--rule-soft);
+    stroke-width: 0.8;
+  }
+
+  .ds-db-ring {
+    fill: color-mix(in srgb, var(--rule) 14%, transparent);
+    stroke: var(--rule);
+    stroke-width: 0.8;
+  }
+
+  .ds-db-tag {
+    font-family: var(--mono);
+    font-size: 6.4px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    fill: var(--rule);
+  }
+
+  .ds-win {
+    fill: var(--paper);
+    stroke: var(--rule);
+    stroke-width: 1.05;
+  }
+
+  .ds-win-bar {
+    fill: var(--paper-plate);
+    stroke: var(--rule-faint);
+    stroke-width: 0.7;
+  }
+
+  .ds-win-dot {
+    fill: var(--rule-soft);
+  }
+
+  .ds-line-dark {
+    fill: var(--ink-mid);
+  }
+
+  .ds-line-soft {
+    fill: var(--rule-soft);
+  }
+
+  .ds-panel-dot {
+    fill: var(--cyan);
+  }
+
+  .ds-sidebar {
+    fill: var(--paper-card);
+    stroke: var(--rule-faint);
+    stroke-width: 0.6;
+  }
+
+  .ds-side-ln {
+    stroke: var(--rule-soft);
+    stroke-width: 1.3;
+    stroke-linecap: round;
+  }
+
+  .ds-side-ln--accent {
+    stroke: var(--cyan);
+  }
+
+  .ds-kpi-box {
+    fill: var(--paper-card);
+    stroke: var(--rule-faint);
+    stroke-width: 0.8;
+  }
+
+  .ds-kpi-val {
+    fill: var(--ink-mid);
+  }
+
+  .ds-kpi-val--accent {
+    fill: var(--cyan);
+  }
+
+  .ds-metric-bar {
+    fill: rgba(28, 71, 110, 0.25);
+  }
+
+  .ds-metric-bar--accent {
+    fill: var(--cyan);
+  }
+
+  .ds-axis {
+    stroke: var(--rule-soft);
+    stroke-width: 0.8;
+  }
+
+  .ds-url-pill {
+    fill: var(--paper-card);
+    stroke: var(--rule-faint);
+    stroke-width: 0.7;
+  }
+
+  .ds-url-txt {
+    font-family: var(--mono);
+    font-size: 5.5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    fill: var(--ink-soft);
+  }
+
+  .ds-web-cta {
+    fill: color-mix(in srgb, var(--ok) 14%, var(--paper-card));
+    stroke: var(--ok);
+    stroke-width: 0.95;
+  }
+
+  .ds-web-cta-txt {
+    font-family: var(--mono);
+    font-size: 6.3px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    fill: var(--ok);
+  }
+
+  .ds-mini-card {
+    fill: var(--paper-card);
+    stroke: var(--rule-faint);
+    stroke-width: 0.85;
+  }
+
+  .ds-web-dot {
+    fill: var(--ok);
+  }
+
+  .ds-title {
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    fill: var(--ink);
+  }
+
+  .ds-stack {
+    font-family: var(--mono);
+    font-size: 8.6px;
+    font-weight: 600;
+    fill: var(--ink-mid);
+  }
+
+  .ds-foot {
+    font-family: var(--mono);
+    font-size: 7.4px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    fill: var(--ink-soft);
+  }
+
+  @media print {
+    .ds-led-ring,
+    .ds-glow {
+      display: none !important;
+    }
+  }
+</style>
