@@ -32,9 +32,10 @@ import { kickerNumber } from '../../data/slides';
         <p class="card__kicker">Restricción real</p>
         <h3 class="card__title">Construir en serie</h3>
         <p class="card__text">
-          Con 1,9 GB, compilar en paralelo backend, panel Next y sitio Astro
-          agota la memoria (OOM). El pipeline limita la concurrencia a uno: el
-          deploy tarda más y no tumba producción.
+          Con 1,9 GB de memoria, compilar al mismo tiempo el backend, el panel
+          y la web satura el servidor. Por eso los construimos de a uno: la
+          actualización demora unos minutos más, pero la plataforma sigue
+          funcionando sin caerse.
         </p>
         <p class="card__meta">COMPOSE_PARALLEL_LIMIT=1</p>
       </div>

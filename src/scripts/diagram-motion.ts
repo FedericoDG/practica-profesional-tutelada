@@ -6724,11 +6724,94 @@ function animateDeliveredSystem(
   return { kill: reset };
 }
 
+/**
+ * Deploy environments flow (Slide 21 · `CiPipeline.astro`):
+ * GitHub -> Runner temporal -> SSH -> VPS (git pull -> serial build API/Panel/Web -> arriba).
+ */
+function animateCiPipeline(
+  svg: SVGSVGElement,
+  opts: DiagramMotionOptions,
+): DiagramMotionHandle {
+  const q = <T extends Element>(sel: string) => svg.querySelector<T>(sel);
+
+  const s1 = q<SVGPathElement>('[data-ci="s1"]');
+  const s2 = q<SVGPathElement>('[data-ci="s2"]');
+  const s3 = q<SVGPathElement>('[data-ci="s3"]');
+  const s4 = q<SVGPathElement>('[data-ci="s4"]');
+  const b1 = q<SVGRectElement>('[data-ci="b1"]');
+  const b2 = q<SVGRectElement>('[data-ci="b2"]');
+  const b3 = q<SVGRectElement>('[data-ci="b3"]');
+
+  const streams = [s1, s2, s3, s4].filter((el): el is SVGPathElement => el !== null);
+  const builds = [b1, b2, b3].filter((el): el is SVGRectElement => el !== null);
+
+  const CP_OFFSET = 42;
+  let waveTl: gsap.core.Timeline | null = null;
+  let startDelayCall: gsap.core.Tween | null = null;
+
+  function resetEffects() {
+    streams.forEach((s) => resetFlowStream(s, CP_OFFSET));
+    if (builds.length) gsap.set(builds, { opacity: 0 });
+  }
+
+  function reset() {
+    if (startDelayCall) {
+      startDelayCall.kill();
+      startDelayCall = null;
+    }
+    if (waveTl) {
+      waveTl.kill();
+      waveTl = null;
+    }
+    if (streams.length) gsap.killTweensOf(streams);
+    if (builds.length) gsap.killTweensOf(builds);
+    resetEffects();
+  }
+
+  reset();
+
+  const initialDelay = opts.instant ? 1.0 : (opts.delay ?? 0.55);
+  startDelayCall = gsap.delayedCall(initialDelay, () => {
+    startDelayCall = null;
+    const tl = gsap.timeline({
+      repeat: -1,
+      repeatDelay: 2.6,
+      onRepeat: resetEffects,
+    });
+    waveTl = tl;
+
+    // 1. GitHub -> Runner
+    addFlowArrowPulse(tl, s1, 0, 0.75, CP_OFFSET);
+
+    // 2. Runner -> VPS via SSH
+    addFlowArrowPulse(tl, s2, 0.72, 0.85, CP_OFFSET);
+
+    // 3. git pull -> Build en serie
+    addFlowArrowPulse(tl, s3, 1.55, 0.55, CP_OFFSET);
+
+    // 4. Serial build steps one at a time (API -> Panel -> Web)
+    builds.forEach((b, idx) => {
+      const at = 2.05 + idx * 0.4;
+      tl.to(b, { opacity: 0.95, duration: 0.16, ease: 'power2.out' }, at).to(
+        b,
+        { opacity: 0, duration: 0.24, ease: 'power1.inOut' },
+        at + 0.18,
+      );
+    });
+
+    // 5. Build -> Arriba
+    addFlowArrowPulse(tl, s4, 3.3, 0.55, CP_OFFSET);
+  });
+
+  return { kill: reset };
+}
+
 const REGISTRY: Record<string, DiagramAnimator> = {
   'mobile-screens': animateMobileScreens,
   'problem-circuit': animateProblemCircuit,
   'roles-bridge': animateRolesBridge,
   'delivered-system': animateDeliveredSystem,
+  'ci-pipeline': animateCiPipeline,
   'circuit-lanes': animateCircuitLanes,
   'chat-flow': animateChatFlow,
   'visita-states': animateVisitaStates,

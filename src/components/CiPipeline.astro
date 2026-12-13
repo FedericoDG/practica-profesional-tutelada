@@ -1,0 +1,605 @@
+---
+/**
+ * Diagrama de entornos del despliegue automático para la lámina 21 ("CI y despliegue automático"):
+ * GitHub (origen y secretos) -> Runner temporal (ubuntu-latest) -> VPS en producción vía SSH.
+ */
+---
+
+<figure
+  class="figure cp"
+  data-zoomable
+  data-diagram="ci-pipeline"
+  tabindex="0"
+  role="button"
+  aria-label="Ampliar diagrama: Entornos del despliegue automático"
+>
+  <span class="zoom-hint" aria-hidden="true">⤢ Ampliar</span>
+  <svg
+    viewBox="0 0 1160 250"
+    role="img"
+    aria-label="Entornos del despliegue automático: GitHub (rama main y secretos SSH) dispara un runner temporal ubuntu-latest que abre un túnel SSH al VPS en producción para ejecutar git pull, build en serie de API, panel y web dentro de 1,9 GB, migraciones, Docker Up y recarga de Nginx."
+  >
+    <defs>
+      <marker id="cp-arw-rule" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M0 0 L8 4 L0 8 z" class="cp-head-rule" />
+      </marker>
+      <marker id="cp-arw-cyan" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M0 0 L8 4 L0 8 z" class="cp-head-cyan" />
+      </marker>
+      <marker id="cp-arw-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M0 0 L8 4 L0 8 z" class="cp-head-ok" />
+      </marker>
+    </defs>
+
+    <!-- ZONA 01 · GITHUB -->
+    <g>
+      <rect x="18" y="14" width="232" height="222" rx="2" class="cp-zone cp-zone--rule" />
+      <rect x="18" y="14" width="232" height="24" rx="1" class="cp-zone-hd cp-zone-hd--rule" />
+      <text x="30" y="29.5" class="cp-zone-title">01 · GITHUB</text>
+      <text x="238" y="29.5" text-anchor="end" class="cp-zone-tag">ORIGEN</text>
+
+      <!-- Tarjeta Push / Merge -->
+      <rect x="34" y="52" width="200" height="64" rx="2" class="cp-card" />
+      <rect x="46" y="61" width="42" height="15" rx="2" class="cp-branch-pill" />
+      <text x="67" y="71.2" text-anchor="middle" class="cp-branch-txt">main</text>
+      <text x="96" y="71.2" class="cp-mini-k">BRANCH</text>
+      <text x="46" y="92" class="cp-card-title">Push / Merge</text>
+      <text x="46" y="107" class="cp-card-mono">commit → disparador</text>
+
+      <!-- Tarjeta GitHub Secrets -->
+      <rect x="34" y="128" width="200" height="64" rx="2" class="cp-card" />
+      <g class="cp-key-ico" aria-hidden="true">
+        <circle cx="51" cy="144" r="3.5" />
+        <path d="M54.5 144 H62 V147 M59 144 V146.5" />
+      </g>
+      <text x="68" y="147.5" class="cp-card-title cp-card-title--sm">GitHub Secrets</text>
+      <text x="224" y="147" text-anchor="end" class="cp-secret-tag">SECRETO</text>
+      <text x="46" y="167" class="cp-card-mono">SSH_KEY · VPS_HOST</text>
+      <text x="46" y="181" class="cp-card-sub">sin claves en el repositorio</text>
+
+      <text x="134" y="220" text-anchor="middle" class="cp-zone-foot">
+        Dispara el flujo al actualizar main
+      </text>
+    </g>
+
+    <!-- Flecha 1: GitHub -> Runner -->
+    <g>
+      <text x="285" y="114" text-anchor="middle" class="cp-arw-lbl cp-arw-lbl--rule">DISPARA</text>
+      <path d="M254 124 H314" class="cp-wire cp-wire--rule" marker-end="url(#cp-arw-rule)" />
+      <path d="M254 124 H314" class="cp-stream cp-stream--rule" marker-end="url(#cp-arw-rule)" data-ci="s1" />
+    </g>
+
+    <!-- ZONA 02 · RUNNER TEMPORAL -->
+    <g>
+      <rect x="320" y="14" width="238" height="222" rx="2" class="cp-zone cp-zone--cyan" />
+      <rect x="320" y="14" width="238" height="24" rx="1" class="cp-zone-hd cp-zone-hd--cyan" />
+      <text x="332" y="29.5" class="cp-zone-title">02 · RUNNER</text>
+      <text x="546" y="29.5" text-anchor="end" class="cp-zone-tag">GH ACTIONS</text>
+
+      <rect x="336" y="50" width="206" height="22" rx="2" class="cp-env-pill" />
+      <text x="439" y="64.5" text-anchor="middle" class="cp-env-txt">
+        ubuntu-latest · entorno efímero
+      </text>
+
+      <!-- Terminal deploy.yml -->
+      <rect x="336" y="82" width="206" height="110" rx="2" class="cp-term" />
+      <rect x="336" y="82" width="206" height="18" rx="1" class="cp-term-bar" />
+      <circle cx="345" cy="91" r="1.8" class="cp-term-dot" />
+      <circle cx="352" cy="91" r="1.8" class="cp-term-dot" />
+      <circle cx="359" cy="91" r="1.8" class="cp-term-dot" />
+      <text x="533" y="94" text-anchor="end" class="cp-term-file">deploy.yml</text>
+
+      <text x="348" y="120" class="cp-term-ln">01 · carga llave SSH</text>
+      <line x1="348" y1="130" x2="530" y2="130" class="cp-term-sep" />
+      <text x="348" y="146" class="cp-term-ln">02 · abre sesión al VPS</text>
+      <line x1="348" y1="156" x2="530" y2="156" class="cp-term-sep" />
+      <text x="348" y="172" class="cp-term-ln">
+        03 · <tspan class="cp-mark">set -e</tspan> (corta si falla)
+      </text>
+
+      <text x="439" y="220" text-anchor="middle" class="cp-zone-foot">
+        Se crea al vuelo y se destruye al terminar
+      </text>
+    </g>
+
+    <!-- Flecha 2: Runner -> VPS (túnel SSH) -->
+    <g>
+      <text x="605" y="111" text-anchor="middle" class="cp-arw-lbl cp-arw-lbl--cyan">SSH · LLAVE</text>
+      <path d="M562 124 H646" class="cp-wire cp-wire--cyan" marker-end="url(#cp-arw-cyan)" />
+      <path d="M562 124 H646" class="cp-stream cp-stream--cyan" marker-end="url(#cp-arw-cyan)" data-ci="s2" />
+      <text x="605" y="140" text-anchor="middle" class="cp-arw-sub">TÚNEL CIFRADO</text>
+    </g>
+
+    <!-- ZONA 03 · VPS EN PRODUCCIÓN -->
+    <g>
+      <rect x="652" y="14" width="490" height="222" rx="2" class="cp-zone cp-zone--ok" />
+      <rect x="652" y="14" width="490" height="24" rx="1" class="cp-zone-hd cp-zone-hd--ok" />
+      <text x="664" y="29.5" class="cp-zone-title">03 · VPS EN PRODUCCIÓN</text>
+      <text x="1130" y="29.5" text-anchor="end" class="cp-zone-tag">SERVIDOR</text>
+
+      <!-- Etapa A: 1 · GIT PULL -->
+      <g>
+        <rect x="668" y="52" width="118" height="140" rx="2" class="cp-stage" />
+        <rect x="668" y="52" width="118" height="22" rx="1" class="cp-stage-hd" />
+        <text x="727" y="66.5" text-anchor="middle" class="cp-stage-lbl">1 · GIT PULL</text>
+
+        <rect x="681" y="86" width="92" height="16" rx="1.5" class="cp-commit-pill" />
+        <text x="727" y="96.8" text-anchor="middle" class="cp-commit-txt">HEAD → main</text>
+
+        <rect x="681" y="112" width="68" height="3.5" rx="1" class="cp-code-ln" />
+        <rect x="681" y="120" width="88" height="3.5" rx="1" class="cp-code-ln cp-code-ln--soft" />
+        <rect x="681" y="128" width="54" height="3.5" rx="1" class="cp-code-ln cp-code-ln--soft" />
+
+        <text x="727" y="164" text-anchor="middle" class="cp-stage-sub">Trae el commit</text>
+        <text x="727" y="177" text-anchor="middle" class="cp-stage-sub">exacto de main</text>
+      </g>
+
+      <!-- Flecha interna A -> B -->
+      <g>
+        <path d="M790 124 H814" class="cp-wire cp-wire--rule" marker-end="url(#cp-arw-rule)" />
+        <path d="M790 124 H814" class="cp-stream cp-stream--rule" marker-end="url(#cp-arw-rule)" data-ci="s3" />
+      </g>
+
+      <!-- Etapa B: 2 · BUILD EN SERIE -->
+      <g>
+        <rect x="818" y="52" width="146" height="140" rx="2" class="cp-stage cp-stage--mark" />
+        <rect x="818" y="52" width="146" height="22" rx="1" class="cp-stage-hd cp-stage-hd--mark" />
+        <text x="891" y="66.5" text-anchor="middle" class="cp-stage-lbl cp-stage-lbl--mark">
+          2 · BUILD EN SERIE
+        </text>
+
+        <!-- 1 · API -->
+        <rect x="828" y="82" width="126" height="22" rx="1.5" class="cp-build-row" />
+        <rect x="828" y="82" width="126" height="22" rx="1.5" class="cp-build-hi" data-ci="b1" />
+        <text x="836" y="96" class="cp-build-txt">1 · API</text>
+        <text x="946" y="96" text-anchor="end" class="cp-build-tag">NODE</text>
+
+        <!-- 2 · Panel -->
+        <rect x="828" y="109" width="126" height="22" rx="1.5" class="cp-build-row" />
+        <rect x="828" y="109" width="126" height="22" rx="1.5" class="cp-build-hi" data-ci="b2" />
+        <text x="836" y="123" class="cp-build-txt">2 · Panel</text>
+        <text x="946" y="123" text-anchor="end" class="cp-build-tag">NODE</text>
+
+        <!-- 3 · Web -->
+        <rect x="828" y="136" width="126" height="22" rx="1.5" class="cp-build-row" />
+        <rect x="828" y="136" width="126" height="22" rx="1.5" class="cp-build-hi" data-ci="b3" />
+        <text x="836" y="150" class="cp-build-txt">3 · Web</text>
+        <text x="946" y="150" text-anchor="end" class="cp-build-tag">NODE</text>
+
+        <text x="891" y="177" text-anchor="middle" class="cp-limit-txt">1 A LA VEZ · 1,9 GB</text>
+      </g>
+
+      <!-- Flecha interna B -> C -->
+      <g>
+        <path d="M968 124 H992" class="cp-wire cp-wire--ok" marker-end="url(#cp-arw-ok)" />
+        <path d="M968 124 H992" class="cp-stream cp-stream--ok" marker-end="url(#cp-arw-ok)" data-ci="s4" />
+      </g>
+
+      <!-- Etapa C: 3 · ARRIBA -->
+      <g>
+        <rect x="996" y="52" width="130" height="140" rx="2" class="cp-stage cp-stage--ok" />
+        <rect x="996" y="52" width="130" height="22" rx="1" class="cp-stage-hd cp-stage-hd--ok" />
+        <text x="1061" y="66.5" text-anchor="middle" class="cp-stage-lbl cp-stage-lbl--ok">3 · ARRIBA</text>
+
+        <path d="M1008 91 L1011 94 L1016.5 88" class="cp-chk" />
+        <text x="1023" y="94" class="cp-up-txt">Migraciones</text>
+        <line x1="1008" y1="106" x2="1114" y2="106" class="cp-up-sep" />
+
+        <path d="M1008 119 L1011 122 L1016.5 116" class="cp-chk" />
+        <text x="1023" y="122" class="cp-up-txt">Docker Up</text>
+        <line x1="1008" y1="134" x2="1114" y2="134" class="cp-up-sep" />
+
+        <path d="M1008 147 L1011 150 L1016.5 144" class="cp-chk" />
+        <text x="1023" y="150" class="cp-up-txt">Nginx Reload</text>
+
+        <text x="1061" y="177" text-anchor="middle" class="cp-ok-foot">EN PRODUCCIÓN</text>
+      </g>
+
+      <text x="897" y="220" text-anchor="middle" class="cp-zone-foot">
+        Si falla cualquier paso, el script se detiene y la versión anterior sigue online
+      </text>
+    </g>
+  </svg>
+  <figcaption class="figure__cap">
+    Entornos del deploy · de GitHub al VPS vía SSH con corte automático ante error
+  </figcaption>
+</figure>
+
+<style>
+  .cp svg {
+    width: 100%;
+    max-height: 31vh;
+    margin: auto;
+  }
+
+  .cp-zone {
+    fill: var(--paper-plate);
+    stroke-width: 1.4;
+  }
+
+  .cp-zone--rule {
+    stroke: var(--rule);
+  }
+
+  .cp-zone--cyan {
+    stroke: var(--cyan);
+  }
+
+  .cp-zone--ok {
+    stroke: var(--ok);
+  }
+
+  .cp-zone-hd--rule {
+    fill: var(--rule);
+  }
+
+  .cp-zone-hd--cyan {
+    fill: var(--cyan);
+  }
+
+  .cp-zone-hd--ok {
+    fill: var(--ok);
+  }
+
+  .cp-zone-title {
+    font-family: var(--mono);
+    font-size: 9.8px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    fill: #ffffff;
+  }
+
+  .cp-zone-tag {
+    font-family: var(--mono);
+    font-size: 8.6px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    fill: rgba(255, 255, 255, 0.85);
+  }
+
+  .cp-card {
+    fill: var(--paper-card);
+    stroke: rgba(28, 71, 110, 0.34);
+    stroke-width: 1;
+  }
+
+  .cp-branch-pill {
+    fill: color-mix(in srgb, var(--rule) 10%, var(--paper-card));
+    stroke: var(--rule);
+    stroke-width: 0.9;
+  }
+
+  .cp-branch-txt {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    fill: var(--rule);
+  }
+
+  .cp-mini-k {
+    font-family: var(--mono);
+    font-size: 8.2px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    fill: var(--ink-soft);
+  }
+
+  .cp-card-title {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  .cp-card-title--sm {
+    font-size: 13px;
+  }
+
+  .cp-card-mono {
+    font-family: var(--mono);
+    font-size: 9.4px;
+    font-weight: 600;
+    fill: var(--ink-mid);
+  }
+
+  .cp-card-sub {
+    font-family: var(--mono);
+    font-size: 8.4px;
+    fill: var(--ink-soft);
+  }
+
+  .cp-key-ico {
+    fill: none;
+    stroke: var(--mark);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .cp-secret-tag {
+    font-family: var(--mono);
+    font-size: 7.8px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    fill: var(--mark);
+  }
+
+  .cp-zone-foot {
+    font-family: var(--mono);
+    font-size: 8.8px;
+    font-weight: 600;
+    fill: var(--ink-mid);
+  }
+
+  .cp-env-pill {
+    fill: var(--paper-card);
+    stroke: var(--cyan);
+    stroke-width: 0.95;
+  }
+
+  .cp-env-txt {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    fill: var(--cyan);
+  }
+
+  .cp-term {
+    fill: var(--paper-card);
+    stroke: rgba(28, 71, 110, 0.36);
+    stroke-width: 1;
+  }
+
+  .cp-term-bar {
+    fill: var(--paper-sheet);
+    stroke: var(--rule-faint);
+    stroke-width: 0.8;
+  }
+
+  .cp-term-dot {
+    fill: var(--rule-soft);
+  }
+
+  .cp-term-file {
+    font-family: var(--mono);
+    font-size: 8.4px;
+    font-weight: 600;
+    fill: var(--ink-soft);
+  }
+
+  .cp-term-ln {
+    font-family: var(--mono);
+    font-size: 9.4px;
+    font-weight: 600;
+    fill: var(--ink);
+  }
+
+  .cp-mark {
+    fill: var(--mark);
+    font-weight: 700;
+  }
+
+  .cp-term-sep {
+    stroke: var(--rule-faint);
+    stroke-width: 0.7;
+  }
+
+  .cp-arw-lbl {
+    font-family: var(--mono);
+    font-size: 8.8px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .cp-arw-lbl--rule {
+    fill: var(--rule);
+  }
+
+  .cp-arw-lbl--cyan {
+    fill: var(--cyan);
+  }
+
+  .cp-arw-sub {
+    font-family: var(--mono);
+    font-size: 7.8px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    fill: var(--ink-soft);
+  }
+
+  .cp-wire {
+    fill: none;
+    stroke-width: 1.4;
+    opacity: 0.55;
+  }
+
+  .cp-wire--rule {
+    stroke: var(--rule);
+  }
+
+  .cp-wire--cyan {
+    stroke: var(--cyan);
+  }
+
+  .cp-wire--ok {
+    stroke: var(--ok);
+  }
+
+  .cp-head-rule {
+    fill: var(--rule);
+  }
+
+  .cp-head-cyan {
+    fill: var(--cyan);
+  }
+
+  .cp-head-ok {
+    fill: var(--ok);
+  }
+
+  .cp-stream {
+    fill: none;
+    stroke-width: 2;
+    stroke-dasharray: 5 5;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cp-stream--rule {
+    stroke: var(--rule);
+  }
+
+  .cp-stream--cyan {
+    stroke: var(--cyan);
+  }
+
+  .cp-stream--ok {
+    stroke: var(--ok);
+  }
+
+  .cp-stage {
+    fill: var(--paper-card);
+    stroke: rgba(28, 71, 110, 0.34);
+    stroke-width: 1;
+  }
+
+  .cp-stage--mark {
+    stroke: var(--mark-line);
+    stroke-width: 1.15;
+  }
+
+  .cp-stage--ok {
+    stroke: var(--ok);
+    stroke-width: 1.15;
+  }
+
+  .cp-stage-hd {
+    fill: var(--paper-sheet);
+    stroke: var(--rule-faint);
+    stroke-width: 0.8;
+  }
+
+  .cp-stage-hd--mark {
+    fill: color-mix(in srgb, var(--mark) 10%, var(--paper-card));
+    stroke: var(--mark-line);
+  }
+
+  .cp-stage-hd--ok {
+    fill: color-mix(in srgb, var(--ok) 10%, var(--paper-card));
+    stroke: color-mix(in srgb, var(--ok) 45%, transparent);
+  }
+
+  .cp-stage-lbl {
+    font-family: var(--mono);
+    font-size: 8.8px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    fill: var(--ink);
+  }
+
+  .cp-stage-lbl--mark {
+    fill: var(--mark);
+  }
+
+  .cp-stage-lbl--ok {
+    fill: var(--ok);
+  }
+
+  .cp-commit-pill {
+    fill: var(--paper-sheet);
+    stroke: var(--rule);
+    stroke-width: 0.85;
+  }
+
+  .cp-commit-txt {
+    font-family: var(--mono);
+    font-size: 8.6px;
+    font-weight: 700;
+    fill: var(--rule);
+  }
+
+  .cp-code-ln {
+    fill: var(--ink-mid);
+  }
+
+  .cp-code-ln--soft {
+    fill: var(--rule-soft);
+  }
+
+  .cp-stage-sub {
+    font-family: var(--mono);
+    font-size: 8.6px;
+    fill: var(--ink-mid);
+  }
+
+  .cp-build-row {
+    fill: var(--paper-sheet);
+    stroke: var(--rule-faint);
+    stroke-width: 0.9;
+  }
+
+  .cp-build-hi {
+    fill: color-mix(in srgb, var(--mark) 15%, transparent);
+    stroke: var(--mark);
+    stroke-width: 1.3;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .cp-build-txt {
+    font-family: var(--mono);
+    font-size: 9.2px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  .cp-build-tag {
+    font-family: var(--mono);
+    font-size: 7.8px;
+    font-weight: 600;
+    fill: var(--ink-soft);
+  }
+
+  .cp-limit-txt {
+    font-family: var(--mono);
+    font-size: 8.2px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    fill: var(--mark);
+  }
+
+  .cp-chk {
+    fill: none;
+    stroke: var(--ok);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .cp-up-txt {
+    font-family: var(--mono);
+    font-size: 9.2px;
+    font-weight: 600;
+    fill: var(--ink);
+  }
+
+  .cp-up-sep {
+    stroke: var(--rule-faint);
+    stroke-width: 0.7;
+  }
+
+  .cp-ok-foot {
+    font-family: var(--mono);
+    font-size: 8.2px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    fill: var(--ok);
+  }
+
+  @media print {
+    .cp-stream,
+    .cp-build-hi {
+      display: none !important;
+    }
+  }
+</style>
