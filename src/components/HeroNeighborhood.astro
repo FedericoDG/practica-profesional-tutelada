@@ -1,0 +1,507 @@
+---
+/**
+ * Ilustración de portada para la lámina 01 ("Portada"):
+ * Plano arquitectónico vivo del barrio: necesidad en el hogar -> onda de búsqueda
+ * en radio -> profesional verificado -> recorrido por calle -> visita confirmada.
+ */
+---
+
+<figure
+  class="figure hn"
+  data-zoomable
+  data-diagram="hero-neighborhood"
+  tabindex="0"
+  role="button"
+  aria-label="Ampliar plano animado: Del problema en el hogar al profesional verificado en la zona"
+>
+  <span class="zoom-hint" aria-hidden="true">⤢ Ampliar</span>
+  <svg
+    viewBox="0 0 540 424"
+    role="img"
+    aria-label="Plano técnico del barrio: un hogar emite una búsqueda por zona, alcanza a un profesional verificado cercano que recorre la calle hasta la puerta y confirma la visita."
+  >
+    <defs>
+      <clipPath id="hn-map-clip">
+        <rect x="13" y="13" width="514" height="374" />
+      </clipPath>
+      <pattern id="hn-lot-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="8" class="hn-hatch-ln" />
+      </pattern>
+    </defs>
+
+    <!-- Fondo del plano y manzanas urbanas -->
+    <rect x="12" y="12" width="516" height="376" rx="2" class="hn-canvas" />
+
+    <g clip-path="url(#hn-map-clip)">
+      <!-- Manzanas (separadas por calles en y=96, 216, 332 y x=114, 276, 382) -->
+      <g class="hn-blocks">
+        <!-- Fila 1 (y: 12..85) -->
+        <rect x="12" y="12" width="91" height="73" />
+        <rect x="125" y="12" width="140" height="73" />
+        <rect x="287" y="12" width="83" height="73" />
+        <rect x="394" y="12" width="134" height="73" />
+        <!-- Fila 2 (y: 107..204) -->
+        <rect x="12" y="107" width="91" height="97" />
+        <rect x="125" y="107" width="140" height="97" />
+        <rect x="287" y="107" width="83" height="97" />
+        <rect x="394" y="107" width="134" height="97" />
+        <!-- Fila 3 (y: 228..321) -->
+        <rect x="12" y="228" width="91" height="93" />
+        <rect x="125" y="228" width="140" height="93" />
+        <rect x="287" y="228" width="83" height="93" />
+        <rect x="394" y="228" width="134" height="93" />
+        <!-- Fila 4 (y: 343..388) -->
+        <rect x="12" y="343" width="91" height="45" />
+        <rect x="125" y="343" width="140" height="45" />
+        <rect x="287" y="343" width="83" height="45" />
+        <rect x="394" y="343" width="134" height="45" />
+      </g>
+
+      <!-- Trama arquitectónica sutil en dos lotes -->
+      <rect x="12" y="107" width="91" height="97" fill="url(#hn-lot-hatch)" opacity="0.45" />
+      <rect x="394" y="228" width="134" height="93" fill="url(#hn-lot-hatch)" opacity="0.45" />
+
+      <!-- Ejes de calles muy sutiles -->
+      <g class="hn-street-axes" aria-hidden="true">
+        <path d="M12 96 H528 M12 216 H528 M12 332 H528" />
+        <path d="M114 12 V388 M276 12 V388 M382 12 V388" />
+      </g>
+
+      <!-- Anillos de cobertura por radio centrados en el Hogar (166, 268) -->
+      <circle cx="166" cy="268" r="96" class="hn-radius-ring" />
+      <circle cx="166" cy="268" r="218" class="hn-radius-ring hn-radius-ring--outer" />
+      <text x="174" y="59" class="hn-radius-lbl">R · ZONA</text>
+
+      <!-- Ondas animadas de búsqueda -->
+      <circle cx="166" cy="268" r="20" class="hn-wave hn-wave--1" data-hn="wave-1" />
+      <circle cx="166" cy="268" r="20" class="hn-wave hn-wave--2" data-hn="wave-2" />
+
+      <!-- Guía punteada fija + ruta animada por la calle (del profesional al hogar) -->
+      <path
+        d="M382 140 V210 Q382 216 376 216 H202 Q196 216 196 222 V256 Q196 262 190 262 H186"
+        class="hn-route-guide"
+      />
+      <path
+        d="M382 140 V210 Q382 216 376 216 H202 Q196 216 196 222 V256 Q196 262 190 262 H186"
+        class="hn-route"
+        data-hn="route"
+      />
+    </g>
+
+    <!-- Marco exterior + esquinas de registro -->
+    <rect x="12" y="12" width="516" height="376" rx="2" class="hn-frame" />
+    <g class="hn-reg" aria-hidden="true">
+      <path d="M12 24 V12 H24" />
+      <path d="M516 12 H528 V24" />
+      <path d="M12 376 V388 H24" />
+      <path d="M516 388 H528 V376" />
+    </g>
+
+    <!-- Cabecera mínima del plano -->
+    <g>
+      <rect x="22" y="20" width="38" height="16" rx="1.5" class="hn-tag-box" />
+      <text x="41" y="31" text-anchor="middle" class="hn-tag-txt">N ↑</text>
+
+      <rect x="406" y="20" width="112" height="16" rx="1.5" class="hn-tag-box" />
+      <text x="462" y="31" text-anchor="middle" class="hn-tag-txt">ESCALA · BARRIO</text>
+    </g>
+
+    <!-- Otros profesionales en la zona (oficios) -->
+    <g data-hn="other-pro">
+      <circle cx="82" cy="136" r="11" class="hn-pin-ambient" />
+      <path d="M83 130 L78.5 136.5 H82.5 L81 142 L85.5 135.5 H81.5 Z" class="hn-ico-ambient" />
+    </g>
+    <g data-hn="other-pro">
+      <circle cx="328" cy="364" r="11" class="hn-pin-ambient" />
+      <path d="M328 358 C331 361.5 331.5 365.5 328 368.5 C324.5 365.5 325 361.5 328 358 Z" class="hn-ico-ambient" />
+    </g>
+    <g data-hn="other-pro">
+      <circle cx="458" cy="274" r="11" class="hn-pin-ambient" />
+      <rect x="453" y="269" width="10" height="4.5" rx="1" class="hn-ico-ambient" />
+      <path d="M458 273.5 V279" class="hn-ico-ambient-stroke" />
+    </g>
+
+    <!-- Profesional verificado seleccionado (x=382, y=126) -->
+    <circle cx="382" cy="126" r="15" class="hn-pro-ring" data-hn="pro-ring" />
+    <g data-hn="pro">
+      <circle cx="382" cy="126" r="14" class="hn-pro-badge" />
+      <!-- Llave inglesa minimalista -->
+      <path
+        d="M377.5 130.5 L384.5 123.5 M383 121.5 A3.3 3.3 0 1 1 386.5 125"
+        class="hn-pro-wrench"
+      />
+      <circle cx="392.5" cy="115.5" r="4.8" class="hn-pro-ok-dot" />
+      <path d="M390.4 115.5 L391.9 117 L394.6 114" class="hn-pro-ok-chk" />
+    </g>
+
+    <!-- Rótulo VERIFICADO al costado derecho (sin pisar la ruta vertical) -->
+    <g data-hn="pro-label">
+      <rect x="403" y="117" width="66" height="17" rx="2" class="hn-pro-lbl-box" />
+      <text x="436" y="128.5" text-anchor="middle" class="hn-pro-lbl-txt">VERIFICADO</text>
+    </g>
+
+    <!-- Punto en movimiento que recorre la ruta -->
+    <circle cx="382" cy="140" r="4.4" class="hn-traveler" data-hn="traveler" />
+
+    <!-- El Hogar (centro operativo: cx=166, cy=268) -->
+    <g>
+      <rect x="145" y="258" width="42" height="27" class="hn-house-shadow" />
+      <path d="M142 259 L166 240 L190 259" class="hn-house-roof" />
+      <rect x="147" y="257" width="38" height="26" class="hn-house-body" />
+      <rect x="161" y="267" width="10" height="16" rx="1" class="hn-house-door" />
+      <rect x="151" y="263" width="6" height="6" class="hn-house-win" />
+      <rect x="175" y="263" width="6" height="6" class="hn-house-win" />
+      <text x="166" y="297" text-anchor="middle" class="hn-house-lbl">HOGAR</text>
+    </g>
+
+    <!-- Estado 1 sobre el hogar: necesidad / avería (terracota) -->
+    <circle cx="166" cy="212" r="12" class="hn-alert-ring" data-hn="alert-ring" />
+    <g data-hn="alert">
+      <circle cx="166" cy="212" r="12" class="hn-alert-badge" />
+      <!-- Gota minimalista -->
+      <path d="M166 205.5 C169.5 210 170 213.5 166 217 C162 213.5 162.5 210 166 205.5 Z" class="hn-alert-ico" />
+    </g>
+
+    <!-- Estado final sobre el hogar: visita confirmada (verde) -->
+    <circle cx="166" cy="212" r="13" class="hn-done-ring" data-hn="done-ring" />
+    <g data-hn="done">
+      <circle cx="166" cy="212" r="13" class="hn-done-badge" />
+      <path d="M160.5 212.2 L164.2 215.8 L171.8 208.2" class="hn-done-chk" />
+    </g>
+    <g data-hn="star">
+      <polygon
+        points="187,201 188.6,204.4 192.3,204.9 189.6,207.5 190.2,211.2 187,209.4 183.8,211.2 184.4,207.5 181.7,204.9 185.4,204.4"
+        class="hn-star"
+      />
+    </g>
+
+    <!-- Leyenda mínima inferior -->
+    <g class="hn-legend">
+      <circle cx="26" cy="406" r="3" class="hn-dot-mark" />
+      <text x="35" y="409">NECESIDAD</text>
+
+      <circle cx="116" cy="406" r="3" class="hn-dot-cyan" />
+      <text x="125" y="409">BÚSQUEDA EN ZONA</text>
+
+      <circle cx="244" cy="406" r="3" class="hn-dot-rule" />
+      <text x="253" y="409">PROFESIONAL VERIFICADO</text>
+
+      <circle cx="402" cy="406" r="3" class="hn-dot-ok" />
+      <text x="411" y="409">VISITA CONFIRMADA</text>
+    </g>
+  </svg>
+  <figcaption class="figure__cap">
+    Plano vivo · de la necesidad en el hogar al profesional verificado en tu zona
+  </figcaption>
+</figure>
+
+<style>
+  .hn {
+    padding: 0.35rem 0.4rem 0.4rem;
+  }
+
+  .hn svg {
+    width: 100%;
+    max-height: 49vh;
+    margin: auto;
+  }
+
+  .hn-canvas {
+    fill: var(--paper-card);
+  }
+
+  .hn-blocks rect {
+    fill: var(--paper-plate);
+    stroke: var(--rule-faint);
+    stroke-width: 0.85;
+  }
+
+  .hn-hatch-ln {
+    stroke: rgba(28, 71, 110, 0.14);
+    stroke-width: 0.8;
+  }
+
+  .hn-street-axes path {
+    fill: none;
+    stroke: var(--rule-faint);
+    stroke-width: 0.7;
+    stroke-dasharray: 4 5;
+  }
+
+  .hn-radius-ring {
+    fill: none;
+    stroke: var(--rule-soft);
+    stroke-width: 0.9;
+    stroke-dasharray: 3 4;
+  }
+
+  .hn-radius-ring--outer {
+    stroke: var(--rule-faint);
+  }
+
+  .hn-radius-lbl {
+    font-family: var(--mono);
+    font-size: 7.4px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    fill: var(--ink-soft);
+  }
+
+  .hn-frame {
+    fill: none;
+    stroke: rgba(28, 71, 110, 0.36);
+    stroke-width: 1.1;
+  }
+
+  .hn-reg {
+    fill: none;
+    stroke: var(--rule);
+    stroke-width: 1.4;
+  }
+
+  .hn-tag-box {
+    fill: rgba(255, 255, 255, 0.94);
+    stroke: var(--rule-faint);
+    stroke-width: 0.85;
+  }
+
+  .hn-tag-txt {
+    font-family: var(--mono);
+    font-size: 7.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    fill: var(--ink-mid);
+  }
+
+  .hn-wave {
+    fill: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hn-wave--1 {
+    stroke: var(--cyan);
+    stroke-width: 1.4;
+  }
+
+  .hn-wave--2 {
+    stroke: var(--rule);
+    stroke-width: 1.1;
+  }
+
+  .hn-route-guide {
+    fill: none;
+    stroke: rgba(28, 71, 110, 0.16);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 4;
+  }
+
+  .hn-route {
+    fill: none;
+    stroke: var(--cyan);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .hn-traveler {
+    fill: var(--cyan);
+    stroke: var(--paper-card);
+    stroke-width: 1.8;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hn-pin-ambient {
+    fill: var(--paper-card);
+    stroke: var(--rule-soft);
+    stroke-width: 1;
+  }
+
+  .hn-ico-ambient {
+    fill: var(--rule-soft);
+  }
+
+  .hn-ico-ambient-stroke {
+    stroke: var(--rule-soft);
+    stroke-width: 1.3;
+    stroke-linecap: round;
+  }
+
+  .hn-pro-ring {
+    fill: none;
+    stroke: var(--cyan);
+    stroke-width: 1.4;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hn-pro-badge {
+    fill: var(--paper-card);
+    stroke: var(--cyan);
+    stroke-width: 1.6;
+  }
+
+  .hn-pro-wrench {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .hn-pro-ok-dot {
+    fill: var(--ok);
+    stroke: var(--paper-card);
+    stroke-width: 1;
+  }
+
+  .hn-pro-ok-chk {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .hn-pro-lbl-box {
+    fill: rgba(255, 255, 255, 0.96);
+    stroke: var(--cyan);
+    stroke-width: 0.9;
+  }
+
+  .hn-pro-lbl-txt {
+    font-family: var(--mono);
+    font-size: 7.4px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    fill: var(--cyan);
+  }
+
+  .hn-house-shadow {
+    fill: rgba(28, 71, 110, 0.08);
+  }
+
+  .hn-house-body {
+    fill: var(--paper-card);
+    stroke: var(--ink);
+    stroke-width: 1.6;
+  }
+
+  .hn-house-roof {
+    fill: var(--paper-sheet);
+    stroke: var(--ink);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .hn-house-door {
+    fill: var(--paper-plate);
+    stroke: var(--ink);
+    stroke-width: 1.1;
+  }
+
+  .hn-house-win {
+    fill: color-mix(in srgb, var(--cyan) 18%, var(--paper-card));
+    stroke: var(--rule);
+    stroke-width: 0.9;
+  }
+
+  .hn-house-lbl {
+    font-family: var(--mono);
+    font-size: 7.8px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    fill: var(--ink);
+  }
+
+  .hn-alert-ring {
+    fill: none;
+    stroke: var(--mark);
+    stroke-width: 1.5;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hn-alert-badge {
+    fill: color-mix(in srgb, var(--mark) 12%, var(--paper-card));
+    stroke: var(--mark);
+    stroke-width: 1.4;
+  }
+
+  .hn-alert-ico {
+    fill: var(--mark);
+  }
+
+  .hn-done-ring {
+    fill: none;
+    stroke: var(--ok);
+    stroke-width: 1.5;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hn-done-badge {
+    fill: color-mix(in srgb, var(--ok) 13%, var(--paper-card));
+    stroke: var(--ok);
+    stroke-width: 1.5;
+  }
+
+  .hn-done-chk {
+    fill: none;
+    stroke: var(--ok);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .hn-star {
+    fill: var(--mark);
+    stroke: var(--paper-card);
+    stroke-width: 0.8;
+  }
+
+  .hn-legend text {
+    font-family: var(--mono);
+    font-size: 7.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    fill: var(--ink-mid);
+  }
+
+  .hn-dot-mark {
+    fill: var(--mark);
+  }
+
+  .hn-dot-cyan {
+    fill: var(--cyan);
+  }
+
+  .hn-dot-rule {
+    fill: var(--rule);
+  }
+
+  .hn-dot-ok {
+    fill: var(--ok);
+  }
+
+  @media print {
+    .hn-wave,
+    .hn-alert-ring,
+    .hn-pro-ring,
+    .hn-done-ring,
+    .hn-traveler,
+    [data-hn="alert"] {
+      display: none !important;
+    }
+
+    [data-hn="done"],
+    [data-hn="star"],
+    [data-hn="pro-label"],
+    [data-hn="route"] {
+      opacity: 1 !important;
+      stroke-dashoffset: 0 !important;
+    }
+  }
+</style>

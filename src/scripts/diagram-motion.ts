@@ -6806,8 +6806,489 @@ function animateCiPipeline(
   return { kill: reset };
 }
 
+/**
+ * Live neighborhood storyboard for Slide 01 (`HeroNeighborhood.astro`):
+ * Home issue -> radar waves -> nearby verified pro -> street route -> confirmed check.
+ */
+function animateHeroNeighborhood(
+  svg: SVGSVGElement,
+  opts: DiagramMotionOptions,
+): DiagramMotionHandle {
+  const q = <T extends Element>(sel: string) => svg.querySelector<T>(sel);
+  const qa = <T extends Element>(sel: string) => Array.from(svg.querySelectorAll<T>(sel));
+
+  const alert = q<SVGGElement>('[data-hn="alert"]');
+  const alertRing = q<SVGCircleElement>('[data-hn="alert-ring"]');
+  const wave1 = q<SVGCircleElement>('[data-hn="wave-1"]');
+  const wave2 = q<SVGCircleElement>('[data-hn="wave-2"]');
+  const otherPros = qa<SVGGElement>('[data-hn="other-pro"]');
+  const pro = q<SVGGElement>('[data-hn="pro"]');
+  const proRing = q<SVGCircleElement>('[data-hn="pro-ring"]');
+  const proLabel = q<SVGGElement>('[data-hn="pro-label"]');
+  const route = q<SVGPathElement>('[data-hn="route"]');
+  const traveler = q<SVGCircleElement>('[data-hn="traveler"]');
+  const done = q<SVGGElement>('[data-hn="done"]');
+  const doneRing = q<SVGCircleElement>('[data-hn="done-ring"]');
+  const star = q<SVGGElement>('[data-hn="star"]');
+
+  const routeLen = route?.getTotalLength?.() || 280;
+  const allAnimated: Element[] = [
+    alert,
+    alertRing,
+    wave1,
+    wave2,
+    ...otherPros,
+    pro,
+    proRing,
+    proLabel,
+    route,
+    traveler,
+    done,
+    doneRing,
+    star,
+  ].filter((el): el is Element => el !== null);
+
+  let loopTl: gsap.core.Timeline | null = null;
+  let startDelayCall: gsap.core.Tween | null = null;
+
+  function setRestingBaseline() {
+    if (alert) gsap.set(alert, { opacity: 0, scale: 1, transformOrigin: '50% 50%' });
+    if (alertRing) gsap.set(alertRing, { opacity: 0, scale: 1, transformOrigin: '50% 50%' });
+    if (wave1) gsap.set(wave1, { opacity: 0, scale: 1, transformOrigin: '50% 50%' });
+    if (wave2) gsap.set(wave2, { opacity: 0, scale: 1, transformOrigin: '50% 50%' });
+    if (otherPros.length) {
+      gsap.set(otherPros, { opacity: 0.72, scale: 1, transformOrigin: '50% 50%' });
+    }
+    if (pro) gsap.set(pro, { opacity: 1, scale: 1, transformOrigin: '50% 50%' });
+    if (proRing) gsap.set(proRing, { opacity: 0, scale: 1, transformOrigin: '50% 50%' });
+    if (proLabel) gsap.set(proLabel, { opacity: 1 });
+    if (route) {
+      gsap.set(route, {
+        strokeDasharray: routeLen,
+        strokeDashoffset: 0,
+        opacity: 1,
+      });
+    }
+    if (traveler) gsap.set(traveler, { opacity: 0, x: 0, y: 0 });
+    if (done) gsap.set(done, { opacity: 1, scale: 1, transformOrigin: '50% 50%' });
+    if (doneRing) gsap.set(doneRing, { opacity: 0, scale: 1, transformOrigin: '50% 50%' });
+    if (star) gsap.set(star, { opacity: 1, scale: 1, transformOrigin: '50% 50%' });
+  }
+
+  function prepCycleStart() {
+    setRestingBaseline();
+    if (proLabel) gsap.set(proLabel, { opacity: 0 });
+    if (route) {
+      gsap.set(route, {
+        strokeDasharray: routeLen,
+        strokeDashoffset: routeLen,
+        opacity: 1,
+      });
+    }
+    if (done) gsap.set(done, { opacity: 0, scale: 0.6 });
+    if (star) gsap.set(star, { opacity: 0, scale: 0.5 });
+  }
+
+  function reset() {
+    if (startDelayCall) {
+      startDelayCall.kill();
+      startDelayCall = null;
+    }
+    if (loopTl) {
+      loopTl.kill();
+      loopTl = null;
+    }
+    if (allAnimated.length) gsap.killTweensOf(allAnimated);
+    setRestingBaseline();
+  }
+
+  reset();
+
+  const initialDelay = opts.instant ? 0.6 : (opts.delay ?? 0.35);
+  startDelayCall = gsap.delayedCall(initialDelay, () => {
+    startDelayCall = null;
+    prepCycleStart();
+
+    const tl = gsap.timeline({
+      repeat: -1,
+      repeatDelay: 0.7,
+      onRepeat: prepCycleStart,
+    });
+    loopTl = tl;
+
+    // 1. Terracotta home alert pops in + double pulse
+    if (alert) {
+      tl.fromTo(
+        alert,
+        { opacity: 0, scale: 0.5, transformOrigin: '50% 50%' },
+        { opacity: 1, scale: 1, duration: 0.32, ease: 'back.out(2.2)' },
+        0,
+      );
+    }
+    if (alertRing) {
+      tl.fromTo(
+        alertRing,
+        { opacity: 0.85, scale: 1, transformOrigin: '50% 50%' },
+        { opacity: 0, scale: 1.9, duration: 0.55, ease: 'power2.out' },
+        0.1,
+      ).fromTo(
+        alertRing,
+        { opacity: 0.75, scale: 1, transformOrigin: '50% 50%' },
+        { opacity: 0, scale: 1.9, duration: 0.55, ease: 'power2.out' },
+        0.65,
+      );
+    }
+
+    // 2. Radar search waves sweep outward from the home
+    if (wave1) {
+      tl.fromTo(
+        wave1,
+        { opacity: 0.65, scale: 1, transformOrigin: '50% 50%' },
+        { opacity: 0, scale: 10.5, duration: 1.35, ease: 'power2.out' },
+        1.0,
+      );
+    }
+    if (wave2) {
+      tl.fromTo(
+        wave2,
+        { opacity: 0.55, scale: 1, transformOrigin: '50% 50%' },
+        { opacity: 0, scale: 10.5, duration: 1.35, ease: 'power2.out' },
+        1.35,
+      );
+    }
+    if (otherPros.length) {
+      tl.to(
+        otherPros,
+        { opacity: 1, scale: 1.08, duration: 0.25, stagger: 0.14, ease: 'power2.out' },
+        1.45,
+      ).to(
+        otherPros,
+        { opacity: 0.72, scale: 1, duration: 0.35, stagger: 0.14, ease: 'power1.inOut' },
+        1.8,
+      );
+    }
+
+    // 3. Verified pro locks on
+    if (pro) {
+      tl.to(pro, { scale: 1.14, duration: 0.18, ease: 'power2.out' }, 1.9).to(
+        pro,
+        { scale: 1, duration: 0.26, ease: 'back.out(2)' },
+        2.08,
+      );
+    }
+    if (proRing) {
+      tl.fromTo(
+        proRing,
+        { opacity: 0.85, scale: 0.9, transformOrigin: '50% 50%' },
+        { opacity: 0, scale: 1.95, duration: 0.65, ease: 'power2.out' },
+        1.92,
+      );
+    }
+    if (proLabel) {
+      tl.to(proLabel, { opacity: 1, duration: 0.3, ease: 'power2.out' }, 2.05);
+    }
+
+    // 4. Street route draws + traveler glides to the front door
+    if (route) {
+      tl.to(route, { strokeDashoffset: 0, duration: 1.6, ease: 'power1.inOut' }, 2.6);
+    }
+    if (traveler) {
+      tl.set(traveler, { x: 0, y: 0, opacity: 1 }, 2.6)
+        .to(traveler, { x: 0, y: 76, duration: 0.42, ease: 'none' }, 2.6)
+        .to(traveler, { x: -186, y: 76, duration: 0.84, ease: 'none' }, 3.02)
+        .to(traveler, { x: -186, y: 122, duration: 0.24, ease: 'none' }, 3.86)
+        .to(traveler, { x: -196, y: 122, duration: 0.1, ease: 'power1.out' }, 4.1);
+    }
+
+    // 5. Arrival verification badge replaces the alert
+    if (alert) {
+      tl.to(alert, { opacity: 0, scale: 0.7, duration: 0.22, ease: 'power2.in' }, 4.2);
+    }
+    if (traveler) {
+      tl.to(traveler, { opacity: 0, duration: 0.2, ease: 'power1.in' }, 4.2);
+    }
+    if (done) {
+      tl.fromTo(
+        done,
+        { opacity: 0, scale: 0.5, transformOrigin: '50% 50%' },
+        { opacity: 1, scale: 1, duration: 0.32, ease: 'back.out(2.2)' },
+        4.32,
+      );
+    }
+    if (doneRing) {
+      tl.fromTo(
+        doneRing,
+        { opacity: 0.85, scale: 1, transformOrigin: '50% 50%' },
+        { opacity: 0, scale: 1.9, duration: 0.65, ease: 'power2.out' },
+        4.38,
+      );
+    }
+    if (star) {
+      tl.fromTo(
+        star,
+        { opacity: 0, scale: 0.4, transformOrigin: '50% 50%' },
+        { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2.5)' },
+        4.52,
+      );
+    }
+
+    // 6. Smooth fade-out after hold ready for next cycle
+    const fadeTargets = [route, done, star, proLabel].filter(
+      (el): el is Element => el !== null,
+    );
+    if (fadeTargets.length) {
+      tl.to(fadeTargets, { opacity: 0, duration: 0.48, ease: 'power1.inOut' }, 6.55);
+    }
+  });
+
+  return { kill: reset };
+}
+
+/**
+ * Calm 4-vignette human storyboard for Slide 01 (`HeroStoryboard.astro`):
+ * Sequential quiet spotlight across Problem -> Search -> Door encounter -> Trust.
+ */
+function animateHeroStoryboard(
+  svg: SVGSVGElement,
+  opts: DiagramMotionOptions,
+): DiagramMotionHandle {
+  const q = <T extends Element>(sel: string) => svg.querySelector<T>(sel);
+
+  const glows = [1, 2, 3, 4]
+    .map((n) => q<SVGRectElement>(`[data-hs="glow-${n}"]`))
+    .filter((el): el is SVGRectElement => el !== null);
+  const drop = q<SVGPathElement>('[data-hs="drop"]');
+  const ripple = q<SVGEllipseElement>('[data-hs="ripple"]');
+  const spark = q<SVGPathElement>('[data-hs="spark"]');
+  const arc1 = q<SVGPathElement>('[data-hs="arc-1"]');
+  const arc2 = q<SVGPathElement>('[data-hs="arc-2"]');
+  const pin = q<SVGGElement>('[data-hs="pin"]');
+  const pinRing = q<SVGCircleElement>('[data-hs="pin-ring"]');
+  const badge = q<SVGGElement>('[data-hs="badge"]');
+  const badgeRing = q<SVGCircleElement>('[data-hs="badge-ring"]');
+  const check = q<SVGPathElement>('[data-hs="check"]');
+  const seal = q<SVGGElement>('[data-hs="seal"]');
+  const sealRing = q<SVGCircleElement>('[data-hs="seal-ring"]');
+  const stars = [1, 2, 3, 4, 5]
+    .map((n) => q<SVGPolygonElement>(`[data-hs="star-${n}"]`))
+    .filter((el): el is SVGPolygonElement => el !== null);
+
+  const checkLen = check?.getTotalLength?.() || 24;
+  const allAnimated: Element[] = [
+    ...glows,
+    drop,
+    ripple,
+    spark,
+    arc1,
+    arc2,
+    pin,
+    pinRing,
+    badge,
+    badgeRing,
+    check,
+    seal,
+    sealRing,
+    ...stars,
+  ].filter((el): el is Element => el !== null);
+
+  let loopTl: gsap.core.Timeline | null = null;
+  let startDelayCall: gsap.core.Tween | null = null;
+
+  function resetEffects() {
+    if (glows.length) gsap.set(glows, { opacity: 0 });
+    if (drop) gsap.set(drop, { y: 0, opacity: 1 });
+    if (ripple) gsap.set(ripple, { scale: 1, opacity: 0.75, transformOrigin: '50% 50%' });
+    if (spark) gsap.set(spark, { opacity: 0.9, scale: 1, transformOrigin: '50% 50%' });
+    if (arc1) gsap.set(arc1, { opacity: 0.85, scale: 1, transformOrigin: '50% 50%' });
+    if (arc2) gsap.set(arc2, { opacity: 0.75, scale: 1, transformOrigin: '50% 50%' });
+    if (pin) gsap.set(pin, { scale: 1, transformOrigin: '50% 50%' });
+    if (pinRing) gsap.set(pinRing, { opacity: 0, scale: 1, transformOrigin: '50% 50%' });
+    if (badge) gsap.set(badge, { scale: 1, transformOrigin: '50% 50%' });
+    if (badgeRing) gsap.set(badgeRing, { opacity: 0, scale: 1, transformOrigin: '50% 50%' });
+    if (check) gsap.set(check, { strokeDasharray: checkLen, strokeDashoffset: 0 });
+    if (seal) gsap.set(seal, { scale: 1, transformOrigin: '50% 50%' });
+    if (sealRing) gsap.set(sealRing, { opacity: 0, scale: 1, transformOrigin: '50% 50%' });
+    if (stars.length) gsap.set(stars, { opacity: 1, scale: 1, transformOrigin: '50% 50%' });
+  }
+
+  function reset() {
+    if (startDelayCall) {
+      startDelayCall.kill();
+      startDelayCall = null;
+    }
+    if (loopTl) {
+      loopTl.kill();
+      loopTl = null;
+    }
+    if (allAnimated.length) gsap.killTweensOf(allAnimated);
+    resetEffects();
+  }
+
+  reset();
+
+  const initialDelay = opts.instant ? 0.6 : (opts.delay ?? 0.45);
+  startDelayCall = gsap.delayedCall(initialDelay, () => {
+    startDelayCall = null;
+
+    const tl = gsap.timeline({
+      repeat: -1,
+      repeatDelay: 1.2,
+      onRepeat: resetEffects,
+    });
+    loopTl = tl;
+
+    // 1. Card 01 (0.0s - 1.8s): dripping drop + floor ripple + spark
+    const g1 = q<SVGRectElement>('[data-hs="glow-1"]');
+    if (g1) {
+      tl.to(g1, { opacity: 0.65, duration: 0.25, ease: 'power2.out' }, 0).to(
+        g1,
+        { opacity: 0, duration: 0.35, ease: 'power1.inOut' },
+        1.45,
+      );
+    }
+    [0.08, 0.86].forEach((at) => {
+      if (drop) {
+        tl.fromTo(
+          drop,
+          { y: 0, opacity: 1 },
+          { y: 24, opacity: 0.15, duration: 0.52, ease: 'power1.in' },
+          at,
+        ).set(drop, { y: 0, opacity: 1 }, at + 0.62);
+      }
+      if (ripple) {
+        tl.fromTo(
+          ripple,
+          { scale: 0.5, opacity: 0.9, transformOrigin: '50% 50%' },
+          { scale: 1.65, opacity: 0.15, duration: 0.48, ease: 'power2.out' },
+          at + 0.44,
+        );
+      }
+    });
+    if (spark) {
+      tl.fromTo(
+        spark,
+        { opacity: 0.35, scale: 0.85, transformOrigin: '50% 50%' },
+        { opacity: 1, scale: 1.12, duration: 0.3, ease: 'power2.out' },
+        0.1,
+      ).to(spark, { opacity: 0.8, scale: 1, duration: 0.35 }, 1.2);
+    }
+
+    // 2. Card 02 (1.9s - 3.7s): search arcs + verified pin pop
+    const g2 = q<SVGRectElement>('[data-hs="glow-2"]');
+    if (g2) {
+      tl.to(g2, { opacity: 0.65, duration: 0.25, ease: 'power2.out' }, 1.9).to(
+        g2,
+        { opacity: 0, duration: 0.35, ease: 'power1.inOut' },
+        3.35,
+      );
+    }
+    if (arc1) {
+      tl.fromTo(
+        arc1,
+        { opacity: 0.2, scale: 0.85, transformOrigin: '50% 50%' },
+        { opacity: 1, scale: 1.08, duration: 0.42, ease: 'power2.out' },
+        2.0,
+      ).to(arc1, { opacity: 0.85, scale: 1, duration: 0.35 }, 2.6);
+    }
+    if (arc2) {
+      tl.fromTo(
+        arc2,
+        { opacity: 0.15, scale: 0.85, transformOrigin: '50% 50%' },
+        { opacity: 1, scale: 1.08, duration: 0.45, ease: 'power2.out' },
+        2.18,
+      ).to(arc2, { opacity: 0.75, scale: 1, duration: 0.35 }, 2.75);
+    }
+    if (pin) {
+      tl.to(pin, { scale: 1.18, duration: 0.18, ease: 'power2.out' }, 2.45).to(
+        pin,
+        { scale: 1, duration: 0.28, ease: 'back.out(2)' },
+        2.63,
+      );
+    }
+    if (pinRing) {
+      tl.fromTo(
+        pinRing,
+        { opacity: 0.85, scale: 0.85, transformOrigin: '50% 50%' },
+        { opacity: 0, scale: 1.85, duration: 0.65, ease: 'power2.out' },
+        2.46,
+      );
+    }
+
+    // 3. Card 03 (3.8s - 5.6s): door verification check draws + pulse
+    const g3 = q<SVGRectElement>('[data-hs="glow-3"]');
+    if (g3) {
+      tl.to(g3, { opacity: 0.65, duration: 0.25, ease: 'power2.out' }, 3.8).to(
+        g3,
+        { opacity: 0, duration: 0.35, ease: 'power1.inOut' },
+        5.25,
+      );
+    }
+    if (badge) {
+      tl.to(badge, { scale: 1.12, duration: 0.18, ease: 'power2.out' }, 3.92).to(
+        badge,
+        { scale: 1, duration: 0.26, ease: 'back.out(2)' },
+        4.1,
+      );
+    }
+    if (check) {
+      tl.fromTo(
+        check,
+        { strokeDasharray: checkLen, strokeDashoffset: checkLen },
+        { strokeDashoffset: 0, duration: 0.45, ease: 'power2.out' },
+        3.98,
+      );
+    }
+    if (badgeRing) {
+      tl.fromTo(
+        badgeRing,
+        { opacity: 0.8, scale: 0.9, transformOrigin: '50% 50%' },
+        { opacity: 0, scale: 1.8, duration: 0.65, ease: 'power2.out' },
+        4.0,
+      );
+    }
+
+    // 4. Card 04 (5.7s - 7.5s): seal pulse + sequential stars
+    const g4 = q<SVGRectElement>('[data-hs="glow-4"]');
+    if (g4) {
+      tl.to(g4, { opacity: 0.65, duration: 0.25, ease: 'power2.out' }, 5.7).to(
+        g4,
+        { opacity: 0, duration: 0.35, ease: 'power1.inOut' },
+        7.15,
+      );
+    }
+    if (seal) {
+      tl.to(seal, { scale: 1.12, duration: 0.18, ease: 'power2.out' }, 5.82).to(
+        seal,
+        { scale: 1, duration: 0.26, ease: 'back.out(2)' },
+        6.0,
+      );
+    }
+    if (sealRing) {
+      tl.fromTo(
+        sealRing,
+        { opacity: 0.85, scale: 0.9, transformOrigin: '50% 50%' },
+        { opacity: 0, scale: 1.8, duration: 0.65, ease: 'power2.out' },
+        5.84,
+      );
+    }
+    stars.forEach((st, idx) => {
+      const at = 6.08 + idx * 0.12;
+      tl.fromTo(
+        st,
+        { opacity: 0.35, scale: 0.65, transformOrigin: '50% 50%' },
+        { opacity: 1, scale: 1.15, duration: 0.2, ease: 'back.out(2.2)' },
+        at,
+      ).to(st, { scale: 1, duration: 0.16, ease: 'power1.out' }, at + 0.2);
+    });
+  });
+
+  return { kill: reset };
+}
+
 const REGISTRY: Record<string, DiagramAnimator> = {
   'mobile-screens': animateMobileScreens,
+  'hero-neighborhood': animateHeroNeighborhood,
+  'hero-storyboard': animateHeroStoryboard,
   'problem-circuit': animateProblemCircuit,
   'roles-bridge': animateRolesBridge,
   'delivered-system': animateDeliveredSystem,

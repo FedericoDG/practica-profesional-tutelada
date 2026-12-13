@@ -1,0 +1,556 @@
+---
+/**
+ * Ilustración de portada en 4 viñetas minimalistas (opción 2):
+ * De la necesidad en casa a la búsqueda, encuentro en puerta y confianza comprobada,
+ * sin pantallas de interfaz ni flechas.
+ */
+---
+
+<figure
+  class="figure hs"
+  data-zoomable
+  data-diagram="hero-storyboard"
+  tabindex="0"
+  role="button"
+  aria-label="Ampliar storyboard: De la necesidad en casa a la confianza comprobada"
+>
+  <span class="zoom-hint" aria-hidden="true">⤢ Ampliar</span>
+  <svg
+    viewBox="0 0 510 422"
+    role="img"
+    aria-label="Cuatro viñetas minimalistas: 01 Un problema en casa, 02 Busca en su zona, 03 Encuentro verificado y 04 Confianza comprobada."
+  >
+    <!-- Cruz de registro central -->
+    <g class="hs-cross" aria-hidden="true">
+      <path d="M250 211 H260 M255 206 V216" />
+      <circle cx="255" cy="211" r="2" />
+    </g>
+
+    <!-- Viñeta 01 · El problema -->
+    <g transform="translate(11, 11)">
+      <g data-hs="card-1">
+        <rect x="0" y="0" width="236" height="192" rx="2" class="hs-card" />
+        <rect x="0" y="0" width="236" height="192" rx="2" class="hs-glow hs-glow--mark" data-hs="glow-1" />
+        <rect x="0" y="0" width="236" height="3" class="hs-bar hs-bar--mark" />
+        <line x1="0" y1="24" x2="236" y2="24" class="hs-div" />
+
+        <text x="11" y="16.5" class="hs-idx hs-idx--mark">01</text>
+        <text x="29" y="16.5" class="hs-cat">· EL PROBLEMA</text>
+        <circle cx="222" cy="13.5" r="2.6" class="hs-dot hs-dot--mark" />
+
+        <rect x="10" y="28" width="216" height="114" rx="2" class="hs-stage" />
+        <line x1="22" y1="128" x2="214" y2="128" class="hs-floor" />
+
+        <!-- Persona observando la pérdida -->
+        <g class="hs-fig">
+          <circle cx="64" cy="63" r="7.5" />
+          <path d="M53 102 V83 Q53 75 64 75 Q75 75 75 83 V102 Z" />
+          <path d="M59 102 V128 M69 102 V128" />
+          <path d="M75 83 L92 87" />
+        </g>
+
+        <!-- Pared y canilla con pérdida -->
+        <g class="hs-prop">
+          <path d="M192 44 V128" class="hs-wall" />
+          <path d="M152 78 H192" class="hs-pipe" />
+          <path d="M172 78 V70 M166 70 H178" class="hs-pipe" />
+          <path d="M152 78 Q145 78 145 86" class="hs-pipe" />
+        </g>
+
+        <!-- Rayos sutiles de alerta + gota + onda en piso -->
+        <path d="M135 73 L130 69 M139 67 L137 61 M132 80 L126 80" class="hs-spark" data-hs="spark" />
+        <ellipse cx="145" cy="128" rx="10" ry="2.5" class="hs-ripple" data-hs="ripple" />
+        <path
+          d="M145 92 C148 96 148.5 99.5 145 102 C141.5 99.5 142 96 145 92 Z"
+          class="hs-drop"
+          data-hs="drop"
+        />
+
+        <text x="12" y="160" class="hs-title">Un problema en casa</text>
+        <text x="12" y="177" class="hs-sub">PÉRDIDA · CORTE · URGENCIA</text>
+      </g>
+    </g>
+
+    <!-- Viñeta 02 · La búsqueda -->
+    <g transform="translate(263, 11)">
+      <g data-hs="card-2">
+        <rect x="0" y="0" width="236" height="192" rx="2" class="hs-card" />
+        <rect x="0" y="0" width="236" height="192" rx="2" class="hs-glow hs-glow--cyan" data-hs="glow-2" />
+        <rect x="0" y="0" width="236" height="3" class="hs-bar hs-bar--cyan" />
+        <line x1="0" y1="24" x2="236" y2="24" class="hs-div" />
+
+        <text x="11" y="16.5" class="hs-idx hs-idx--cyan">02</text>
+        <text x="29" y="16.5" class="hs-cat">· LA BÚSQUEDA</text>
+        <circle cx="222" cy="13.5" r="2.6" class="hs-dot hs-dot--cyan" />
+
+        <rect x="10" y="28" width="216" height="114" rx="2" class="hs-stage" />
+        <line x1="22" y1="128" x2="214" y2="128" class="hs-floor" />
+
+        <!-- Persona con silueta mínima de teléfono -->
+        <g class="hs-fig">
+          <circle cx="58" cy="63" r="7.5" />
+          <path d="M47 102 V83 Q47 75 58 75 Q69 75 69 83 V102 Z" />
+          <path d="M53 102 V128 M63 102 V128" />
+          <path d="M68 84 L77 88" />
+          <rect x="76" y="79" width="8" height="14" rx="1.5" class="hs-phone" />
+        </g>
+
+        <!-- Arcos concéntricos de búsqueda -->
+        <path d="M93 74 A18 18 0 0 1 93 98" class="hs-arc" data-hs="arc-1" />
+        <path d="M104 65 A28 28 0 0 1 104 107" class="hs-arc" data-hs="arc-2" />
+
+        <!-- Puntos cercanos en la zona -->
+        <circle cx="142" cy="54" r="7" class="hs-pin-muted" />
+        <circle cx="142" cy="54" r="2.2" class="hs-pin-muted-dot" />
+        <circle cx="192" cy="105" r="7" class="hs-pin-muted" />
+        <circle cx="192" cy="105" r="2.2" class="hs-pin-muted-dot" />
+
+        <circle cx="168" cy="79" r="14" class="hs-pin-ring" data-hs="pin-ring" />
+        <g data-hs="pin">
+          <circle cx="168" cy="79" r="12" class="hs-pin-active" />
+          <circle cx="168" cy="79" r="4" class="hs-pin-core" />
+        </g>
+
+        <text x="12" y="160" class="hs-title">Busca en su zona</text>
+        <text x="12" y="177" class="hs-sub">PROFESIONALES VERIFICADOS CERCA</text>
+      </g>
+    </g>
+
+    <!-- Viñeta 03 · El encuentro -->
+    <g transform="translate(11, 219)">
+      <g data-hs="card-3">
+        <rect x="0" y="0" width="236" height="192" rx="2" class="hs-card" />
+        <rect x="0" y="0" width="236" height="192" rx="2" class="hs-glow hs-glow--rule" data-hs="glow-3" />
+        <rect x="0" y="0" width="236" height="3" class="hs-bar hs-bar--rule" />
+        <line x1="0" y1="24" x2="236" y2="24" class="hs-div" />
+
+        <text x="11" y="16.5" class="hs-idx hs-idx--rule">03</text>
+        <text x="29" y="16.5" class="hs-cat">· EL ENCUENTRO</text>
+        <circle cx="222" cy="13.5" r="2.6" class="hs-dot hs-dot--rule" />
+
+        <rect x="10" y="28" width="216" height="114" rx="2" class="hs-stage" />
+        <line x1="22" y1="128" x2="214" y2="128" class="hs-floor" />
+
+        <!-- Marco de puerta en el fondo -->
+        <rect x="86" y="42" width="64" height="86" class="hs-door-frame" />
+
+        <!-- Cliente a la izquierda -->
+        <g class="hs-fig">
+          <circle cx="64" cy="65" r="7.5" />
+          <path d="M53 103 V85 Q53 77 64 77 Q75 77 75 85 V103 Z" />
+          <path d="M59 103 V128 M69 103 V128" />
+          <path d="M75 86 L92 86" />
+        </g>
+
+        <!-- Profesional con gorra y caja de herramientas a la derecha -->
+        <g class="hs-fig">
+          <circle cx="172" cy="65" r="7.5" />
+          <path d="M162 59 H179" class="hs-cap" />
+          <path d="M161 103 V85 Q161 77 172 77 Q183 77 183 85 V103 Z" />
+          <path d="M167 103 V128 M177 103 V128" />
+          <path d="M161 86 L144 86" />
+          <path d="M183 88 L190 104" />
+          <rect x="184" y="104" width="15" height="11" rx="1.5" class="hs-toolbox" />
+          <path d="M188.5 104 V101 H194.5 V104" class="hs-toolbox-hdl" />
+        </g>
+
+        <!-- Sello de verificación presencial al centro -->
+        <circle cx="118" cy="74" r="15" class="hs-badge-ring" data-hs="badge-ring" />
+        <g data-hs="badge">
+          <circle cx="118" cy="74" r="14" class="hs-badge" />
+          <path d="M111.5 74.5 L116 79 L124.5 69.5" class="hs-check" data-hs="check" />
+        </g>
+
+        <text x="12" y="160" class="hs-title">Encuentro verificado</text>
+        <text x="12" y="177" class="hs-sub">PRESENCIA REAL EN LA PUERTA</text>
+      </g>
+    </g>
+
+    <!-- Viñeta 04 · La confianza -->
+    <g transform="translate(263, 219)">
+      <g data-hs="card-4">
+        <rect x="0" y="0" width="236" height="192" rx="2" class="hs-card" />
+        <rect x="0" y="0" width="236" height="192" rx="2" class="hs-glow hs-glow--ok" data-hs="glow-4" />
+        <rect x="0" y="0" width="236" height="3" class="hs-bar hs-bar--ok" />
+        <line x1="0" y1="24" x2="236" y2="24" class="hs-div" />
+
+        <text x="11" y="16.5" class="hs-idx hs-idx--ok">04</text>
+        <text x="29" y="16.5" class="hs-cat">· LA CONFIANZA</text>
+        <circle cx="222" cy="13.5" r="2.6" class="hs-dot hs-dot--ok" />
+
+        <rect x="10" y="28" width="216" height="114" rx="2" class="hs-stage" />
+        <line x1="22" y1="128" x2="214" y2="128" class="hs-floor" />
+
+        <!-- Hogar resuelto y cliente tranquilo a la izquierda -->
+        <g>
+          <path d="M36 86 L68 58 L100 86" class="hs-house-roof" />
+          <path d="M43 81 V128 M93 81 V128" class="hs-house-wall" />
+          <g class="hs-fig">
+            <circle cx="68" cy="91" r="6" />
+            <path d="M59 116 V103 Q59 98 68 98 Q77 98 77 103 V116 Z" />
+            <path d="M64 116 V128 M72 116 V128" />
+          </g>
+        </g>
+
+        <!-- Sello verde + estrellas a la derecha -->
+        <circle cx="158" cy="70" r="16" class="hs-seal-ring" data-hs="seal-ring" />
+        <g data-hs="seal">
+          <circle cx="158" cy="70" r="15" class="hs-seal" />
+          <path d="M151 70.5 L155.5 75 L165 65" class="hs-seal-chk" />
+        </g>
+
+        <g class="hs-stars">
+          <polygon
+            data-hs="star-1"
+            points="124,99 125.4,102.6 129.2,102.8 126.2,105.2 127.2,109 124,106.8 120.8,109 121.8,105.2 118.8,102.8 122.6,102.6"
+          />
+          <polygon
+            data-hs="star-2"
+            points="141,99 142.4,102.6 146.2,102.8 143.2,105.2 144.2,109 141,106.8 137.8,109 138.8,105.2 135.8,102.8 139.6,102.6"
+          />
+          <polygon
+            data-hs="star-3"
+            points="158,99 159.4,102.6 163.2,102.8 160.2,105.2 161.2,109 158,106.8 154.8,109 155.8,105.2 152.8,102.8 156.6,102.6"
+          />
+          <polygon
+            data-hs="star-4"
+            points="175,99 176.4,102.6 180.2,102.8 177.2,105.2 178.2,109 175,106.8 171.8,109 172.8,105.2 169.8,102.8 173.6,102.6"
+          />
+          <polygon
+            data-hs="star-5"
+            points="192,99 193.4,102.6 197.2,102.8 194.2,105.2 195.2,109 192,106.8 188.8,109 189.8,105.2 186.8,102.8 190.6,102.6"
+          />
+        </g>
+
+        <text x="12" y="160" class="hs-title">Confianza comprobada</text>
+        <text x="12" y="177" class="hs-sub">RESEÑA REAL PARA EL PRÓXIMO</text>
+      </g>
+    </g>
+  </svg>
+  <figcaption class="figure__cap">
+    De la necesidad en casa a la confianza comprobada
+  </figcaption>
+</figure>
+
+<style>
+  .hs {
+    padding: 0.35rem 0.4rem 0.4rem;
+  }
+
+  .hs svg {
+    width: 100%;
+    max-height: 49vh;
+    margin: auto;
+  }
+
+  .hs-cross {
+    fill: none;
+    stroke: var(--rule-soft);
+    stroke-width: 0.9;
+  }
+
+  .hs-card {
+    fill: var(--paper-sheet);
+    stroke: rgba(28, 71, 110, 0.34);
+    stroke-width: 1.1;
+  }
+
+  .hs-glow {
+    fill: none;
+    stroke-width: 1.8;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hs-glow--mark {
+    stroke: var(--mark);
+  }
+
+  .hs-glow--cyan {
+    stroke: var(--cyan);
+  }
+
+  .hs-glow--rule {
+    stroke: var(--rule);
+  }
+
+  .hs-glow--ok {
+    stroke: var(--ok);
+  }
+
+  .hs-bar--mark {
+    fill: var(--mark);
+  }
+
+  .hs-bar--cyan {
+    fill: var(--cyan);
+  }
+
+  .hs-bar--rule {
+    fill: var(--rule);
+  }
+
+  .hs-bar--ok {
+    fill: var(--ok);
+  }
+
+  .hs-div {
+    stroke: var(--rule-faint);
+    stroke-width: 0.85;
+  }
+
+  .hs-idx {
+    font-family: var(--mono);
+    font-size: 9.8px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .hs-idx--mark {
+    fill: var(--mark);
+  }
+
+  .hs-idx--cyan {
+    fill: var(--cyan);
+  }
+
+  .hs-idx--rule {
+    fill: var(--rule);
+  }
+
+  .hs-idx--ok {
+    fill: var(--ok);
+  }
+
+  .hs-cat {
+    font-family: var(--mono);
+    font-size: 8.2px;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    fill: var(--ink-soft);
+  }
+
+  .hs-dot--mark {
+    fill: var(--mark);
+  }
+
+  .hs-dot--cyan {
+    fill: var(--cyan);
+  }
+
+  .hs-dot--rule {
+    fill: var(--rule);
+  }
+
+  .hs-dot--ok {
+    fill: var(--ok);
+  }
+
+  .hs-stage {
+    fill: var(--paper-card);
+    stroke: var(--rule-faint);
+    stroke-width: 0.85;
+  }
+
+  .hs-floor {
+    stroke: var(--rule-faint);
+    stroke-width: 1;
+  }
+
+  .hs-fig {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .hs-fig path[d*="Z"] {
+    fill: var(--paper-plate);
+  }
+
+  .hs-wall {
+    fill: none;
+    stroke: var(--rule-soft);
+    stroke-width: 1.4;
+  }
+
+  .hs-pipe {
+    fill: none;
+    stroke: var(--rule);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .hs-spark {
+    fill: none;
+    stroke: var(--mark);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+  }
+
+  .hs-ripple {
+    fill: color-mix(in srgb, var(--mark) 18%, transparent);
+    stroke: var(--mark);
+    stroke-width: 1;
+  }
+
+  .hs-drop {
+    fill: var(--mark);
+  }
+
+  .hs-phone {
+    fill: var(--paper-card);
+    stroke: var(--cyan);
+    stroke-width: 1.3;
+  }
+
+  .hs-arc {
+    fill: none;
+    stroke: var(--cyan);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+
+  .hs-pin-muted {
+    fill: var(--paper);
+    stroke: var(--rule-soft);
+    stroke-width: 1;
+  }
+
+  .hs-pin-muted-dot {
+    fill: var(--rule-soft);
+  }
+
+  .hs-pin-ring {
+    fill: none;
+    stroke: var(--cyan);
+    stroke-width: 1.4;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hs-pin-active {
+    fill: color-mix(in srgb, var(--cyan) 14%, var(--paper-card));
+    stroke: var(--cyan);
+    stroke-width: 1.5;
+  }
+
+  .hs-pin-core {
+    fill: var(--cyan);
+  }
+
+  .hs-door-frame {
+    fill: none;
+    stroke: var(--rule-faint);
+    stroke-width: 1.1;
+    stroke-dasharray: 3 3;
+  }
+
+  .hs-cap {
+    stroke: var(--rule);
+    stroke-width: 2;
+  }
+
+  .hs-toolbox {
+    fill: var(--paper-plate);
+    stroke: var(--rule);
+    stroke-width: 1.3;
+  }
+
+  .hs-toolbox-hdl {
+    fill: none;
+    stroke: var(--rule);
+    stroke-width: 1.2;
+  }
+
+  .hs-badge-ring {
+    fill: none;
+    stroke: var(--rule);
+    stroke-width: 1.4;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hs-badge {
+    fill: var(--paper-card);
+    stroke: var(--rule);
+    stroke-width: 1.5;
+  }
+
+  .hs-check {
+    fill: none;
+    stroke: var(--ok);
+    stroke-width: 2.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .hs-house-roof {
+    fill: none;
+    stroke: var(--rule);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .hs-house-wall {
+    fill: none;
+    stroke: var(--rule-soft);
+    stroke-width: 1.3;
+  }
+
+  .hs-seal-ring {
+    fill: none;
+    stroke: var(--ok);
+    stroke-width: 1.4;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .hs-seal {
+    fill: color-mix(in srgb, var(--ok) 13%, var(--paper-card));
+    stroke: var(--ok);
+    stroke-width: 1.6;
+  }
+
+  .hs-seal-chk {
+    fill: none;
+    stroke: var(--ok);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .hs-stars polygon {
+    fill: var(--mark);
+    stroke: var(--mark);
+    stroke-width: 0.6;
+    stroke-linejoin: round;
+  }
+
+  .hs-title {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    fill: var(--ink);
+  }
+
+  .hs-sub {
+    font-family: var(--mono);
+    font-size: 7.6px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    fill: var(--ink-mid);
+  }
+
+  @media print {
+    .hs-glow,
+    .hs-pin-ring,
+    .hs-badge-ring,
+    .hs-seal-ring {
+      display: none !important;
+    }
+  }
+</style>
