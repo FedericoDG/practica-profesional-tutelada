@@ -1,5 +1,7 @@
 ---
 import Slide from '../Slide.astro';
+import DebtMatrix from '../DebtMatrix.astro';
+import DebtOrder from '../DebtOrder.astro';
 ---
 
 <Slide id="deuda" matter="Lo que falta">
@@ -13,21 +15,6 @@ import Slide from '../Slide.astro';
     </p>
   </div>
 
-  <div class="summary-strip" aria-label="Resumen de deuda técnica">
-    <div class="summary-strip__item">
-      <span class="summary-strip__k">06 mejoras</span>
-      <span class="summary-strip__v">Priorizadas para la próxima iteración</span>
-    </div>
-    <div class="summary-strip__item">
-      <span class="summary-strip__k">4 frentes</span>
-      <span class="summary-strip__v">Pruebas · Deploy · Monitoreo · Producto</span>
-    </div>
-    <div class="summary-strip__item">
-      <span class="summary-strip__k">Foco</span>
-      <span class="summary-strip__v">Confiabilidad operativa sin sobrediseño</span>
-    </div>
-  </div>
-
   <div class="tablewrap">
     <table class="spec">
       <thead>
@@ -39,32 +26,32 @@ import Slide from '../Slide.astro';
       </thead>
       <tbody>
         <tr>
-          <td>Pruebas E2E automatizadas</td>
-          <td>Cambios en pagos o estados de visita dependen hoy de validación manual antes de publicar.</td>
-          <td class="is-mark">Automatizar el recorrido crítico completo (búsqueda → visita → reseña) en el pipeline.</td>
-        </tr>
-        <tr>
-          <td>Despliegue sin pausa (registro de imágenes)</td>
-          <td>Compilar las imágenes en el mismo VPS genera una breve ventana de despliegue.</td>
-          <td class="is-mark">Publicar imágenes precompiladas en un registro de imágenes externo para actualizar en segundos.</td>
-        </tr>
-        <tr>
-          <td>Observabilidad y alertas</td>
+          <td><span class="deuda-id deuda-id--mark">01</span>Observabilidad y alertas</td>
           <td>Los incidentes en producción hoy se revisan en logs en lugar de disparar avisos automáticos.</td>
           <td class="is-mark">Integrar seguimiento de errores (Sentry) y métricas básicas de latencia.</td>
         </tr>
         <tr>
-          <td>Protección perimetral ante picos</td>
+          <td><span class="deuda-id deuda-id--mark">02</span>Protección perimetral ante picos</td>
           <td>Ante un crecimiento rápido o tráfico automatizado, un VPS chico puede saturarse.</td>
           <td class="is-mark">Sumar Cloudflare (WAF y caché en borde) delante de Nginx.</td>
         </tr>
         <tr>
-          <td>Modo sin conexión en la aplicación</td>
+          <td><span class="deuda-id deuda-id--cyan">03</span>Despliegue sin pausa (registro de imágenes)</td>
+          <td>Compilar las imágenes en el mismo VPS genera una breve ventana de despliegue.</td>
+          <td class="is-mark">Publicar imágenes ya compiladas en un registro de imágenes externo para actualizar en segundos.</td>
+        </tr>
+        <tr>
+          <td><span class="deuda-id deuda-id--cyan">04</span>Pruebas E2E automatizadas</td>
+          <td>Cambios en pagos o estados de visita dependen hoy de validación manual antes de publicar.</td>
+          <td class="is-mark">Automatizar el recorrido crítico completo (búsqueda → visita → reseña) en el pipeline.</td>
+        </tr>
+        <tr>
+          <td><span class="deuda-id deuda-id--rule">05</span>Modo sin conexión en la aplicación</td>
           <td>En zonas con poca señal, el profesional no puede consultar su agenda ni chats recientes.</td>
           <td class="is-mark">Caché local de la última búsqueda, conversaciones y agenda del día.</td>
         </tr>
         <tr>
-          <td>Réplica a la reseña</td>
+          <td><span class="deuda-id deuda-id--rule">06</span>Réplica a la reseña</td>
           <td>Ante una calificación injusta, el profesional no tiene un espacio visible para aclarar.</td>
           <td class="is-mark">Habilitar una única respuesta pública por reseña bajo las mismas reglas de moderación.</td>
         </tr>
@@ -72,8 +59,53 @@ import Slide from '../Slide.astro';
     </table>
   </div>
 
+  <div class="deuda-diagrams cols">
+    <DebtMatrix />
+    <DebtOrder />
+  </div>
+
   <p class="note note--anchor">
     <strong>Lo que no es deuda:</strong> favoritos, cotizaciones o agenda por hora.
     Eso es alcance, no deuda.
   </p>
 </Slide>
+
+<style>
+  .deuda-diagrams {
+    grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.92fr);
+    align-items: stretch;
+  }
+
+  .deuda-id {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 0.16rem 0.34rem;
+    margin-right: 0.45rem;
+    border-radius: 2px;
+    color: #ffffff;
+    vertical-align: 1px;
+  }
+
+  .deuda-id--mark {
+    background: var(--mark);
+  }
+
+  .deuda-id--cyan {
+    background: var(--cyan);
+  }
+
+  .deuda-id--rule {
+    background: var(--rule);
+  }
+
+  @media (max-width: 900px) {
+    .deuda-diagrams {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

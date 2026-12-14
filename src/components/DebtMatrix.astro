@@ -1,0 +1,336 @@
+---
+/**
+ * Matriz técnica ("Impacto vs. Esfuerzo") para la lámina 17 (`Deuda.astro`):
+ * Evalúa las 6 mejoras pendientes con criterio de esfuerzo realista.
+ */
+---
+
+<figure
+  class="figure pm"
+  data-zoomable
+  data-diagram="debt-matrix"
+  tabindex="0"
+  role="button"
+  aria-label="Ampliar diagrama: Matriz impacto versus esfuerzo"
+>
+  <span class="zoom-hint" aria-hidden="true">⤢ Ampliar</span>
+  <svg
+    viewBox="0 0 820 228"
+    role="img"
+    aria-label="Matriz impacto versus esfuerzo: 01 Observabilidad Sentry en impacto alto y esfuerzo alto; 02 Cloudflare WAF en impacto alto y esfuerzo bajo; 03 Registro de imágenes en impacto alto y esfuerzo medio; 04 Pruebas E2E en impacto alto y esfuerzo muy alto; 05 Modo sin conexión en impacto medio y esfuerzo alto; 06 Réplica a la reseña en impacto medio y esfuerzo bajo a medio."
+  >
+    <defs>
+      <marker id="pm-arw-axis" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M0 0 L8 4 L0 8 z" class="pm-axis-head" />
+      </marker>
+    </defs>
+
+    <!-- Marco exterior del plano -->
+    <rect x="6" y="6" width="808" height="216" rx="2" class="pm-panel" />
+
+    <!-- Fondos de los 4 cuadrantes (área útil: x=76..804, y=16..190) -->
+    <rect x="76" y="16" width="364" height="87" class="pm-q-quick" />
+    <rect x="440" y="16" width="364" height="87" class="pm-q-struct" />
+    <rect x="76" y="103" width="364" height="87" class="pm-q-inc" />
+    <rect x="440" y="103" width="364" height="87" class="pm-q-mob" />
+
+    <!-- Retícula de dibujo técnico -->
+    <g class="pm-grid">
+      <line x1="167" y1="16" x2="167" y2="190" />
+      <line x1="258" y1="16" x2="258" y2="190" />
+      <line x1="349" y1="16" x2="349" y2="190" />
+      <line x1="531" y1="16" x2="531" y2="190" />
+      <line x1="622" y1="16" x2="622" y2="190" />
+      <line x1="713" y1="16" x2="713" y2="190" />
+      <line x1="76" y1="59.5" x2="804" y2="59.5" />
+      <line x1="76" y1="146.5" x2="804" y2="146.5" />
+    </g>
+
+    <!-- Curva sutil de frontera rápida -->
+    <path d="M 76 128 Q 225 112 360 16" class="pm-contour pm-contour--mark" />
+
+    <!-- Escuadra en el cuadrante superior izquierdo -->
+    <path d="M 76 28 V 16 H 88" class="pm-corner-mark" />
+
+    <!-- Líneas divisorias centrales y borde del área útil -->
+    <line x1="440" y1="16" x2="440" y2="190" class="pm-midline" />
+    <line x1="76" y1="103" x2="804" y2="103" class="pm-midline" />
+    <rect x="76" y="16" width="728" height="174" class="pm-plot-border" />
+
+    <!-- Títulos de cuadrantes -->
+    <text x="86" y="29" class="pm-q-lbl pm-q-lbl--mark">ACCIÓN RÁPIDA</text>
+    <text x="794" y="29" text-anchor="end" class="pm-q-lbl pm-q-lbl--cyan">INVERSIÓN ESTRUCTURAL</text>
+    <text x="86" y="117" class="pm-q-lbl pm-q-lbl--soft">INCREMENTAL</text>
+    <text x="794" y="117" text-anchor="end" class="pm-q-lbl pm-q-lbl--soft">EVOLUCIÓN MÓVIL</text>
+
+    <!-- Ejes coordenados con flecha -->
+    <line x1="76" y1="190" x2="76" y2="10" class="pm-axis" marker-end="url(#pm-arw-axis)" />
+    <line x1="76" y1="190" x2="808" y2="190" class="pm-axis" marker-end="url(#pm-arw-axis)" />
+
+    <!-- Etiquetas de eje Y -->
+    <text x="24" y="103" text-anchor="middle" transform="rotate(-90 24 103)" class="pm-axis-title">IMPACTO</text>
+    <text x="68" y="28" text-anchor="end" class="pm-tick">ALTO</text>
+    <text x="68" y="184" text-anchor="end" class="pm-tick">MEDIO</text>
+
+    <!-- Etiquetas de eje X -->
+    <text x="88" y="203" text-anchor="start" class="pm-tick">BAJO</text>
+    <text x="440" y="203" text-anchor="middle" class="pm-tick">MEDIO</text>
+    <text x="792" y="203" text-anchor="end" class="pm-tick">ALTO</text>
+    <text x="440" y="216" text-anchor="middle" class="pm-axis-title">ESFUERZO DE IMPLEMENTACIÓN</text>
+
+    <!-- =========================================================
+         6 NODOS (ORDEN 01→06 COINCIDENTE CON LA TABLA)
+         ========================================================= -->
+
+    <!-- 01 · Observabilidad · Sentry (Alto impacto · Esfuerzo alto) -->
+    <g class="pm-node">
+      <line x1="692" y1="31" x2="692" y2="61" class="pm-cross" />
+      <line x1="677" y1="46" x2="707" y2="46" class="pm-cross" />
+      <circle cx="692" cy="46" r="10" class="pm-halo pm-halo--mark" data-pm="halo-1" />
+      <circle cx="692" cy="46" r="10" class="pm-dot pm-dot--mark" />
+      <text x="692" y="49.5" text-anchor="middle" class="pm-dot-num">01</text>
+      <rect x="510" y="35.5" width="166" height="21" rx="2" class="pm-pill pm-pill--mark" />
+      <text x="519" y="49.5" class="pm-pill-txt">Observabilidad · Sentry</text>
+    </g>
+
+    <!-- 02 · Cloudflare · WAF (Alto impacto · Esfuerzo bajo) -->
+    <g class="pm-node">
+      <line x1="158" y1="45" x2="158" y2="75" class="pm-cross" />
+      <line x1="143" y1="60" x2="173" y2="60" class="pm-cross" />
+      <circle cx="158" cy="60" r="10" class="pm-halo pm-halo--mark" data-pm="halo-2" />
+      <circle cx="158" cy="60" r="10" class="pm-dot pm-dot--mark" />
+      <text x="158" y="63.5" text-anchor="middle" class="pm-dot-num">02</text>
+      <rect x="174" y="49.5" width="136" height="21" rx="2" class="pm-pill pm-pill--mark" />
+      <text x="183" y="63.5" class="pm-pill-txt">Cloudflare · WAF</text>
+    </g>
+
+    <!-- 03 · Registro de imágenes (Alto impacto · Esfuerzo medio) -->
+    <g class="pm-node">
+      <line x1="468" y1="57" x2="468" y2="87" class="pm-cross" />
+      <line x1="453" y1="72" x2="483" y2="72" class="pm-cross" />
+      <circle cx="468" cy="72" r="10" class="pm-halo pm-halo--cyan" data-pm="halo-3" />
+      <circle cx="468" cy="72" r="10" class="pm-dot pm-dot--cyan" />
+      <text x="468" y="75.5" text-anchor="middle" class="pm-dot-num">03</text>
+      <rect x="484" y="61.5" width="150" height="21" rx="2" class="pm-pill pm-pill--cyan" />
+      <text x="493" y="75.5" class="pm-pill-txt">Registro de imágenes</text>
+    </g>
+
+    <!-- 04 · Pruebas E2E (Alto impacto · Esfuerzo muy alto) -->
+    <g class="pm-node">
+      <line x1="768" y1="71" x2="768" y2="101" class="pm-cross" />
+      <line x1="753" y1="86" x2="783" y2="86" class="pm-cross" />
+      <circle cx="768" cy="86" r="10" class="pm-halo pm-halo--cyan" data-pm="halo-4" />
+      <circle cx="768" cy="86" r="10" class="pm-dot pm-dot--cyan" />
+      <text x="768" y="89.5" text-anchor="middle" class="pm-dot-num">04</text>
+      <rect x="652" y="75.5" width="100" height="21" rx="2" class="pm-pill pm-pill--cyan" />
+      <text x="661" y="89.5" class="pm-pill-txt">Pruebas E2E</text>
+    </g>
+
+    <!-- 05 · Modo sin conexión (Impacto medio · Esfuerzo alto) -->
+    <g class="pm-node">
+      <line x1="736" y1="139" x2="736" y2="169" class="pm-cross" />
+      <line x1="721" y1="154" x2="751" y2="154" class="pm-cross" />
+      <circle cx="736" cy="154" r="10" class="pm-halo pm-halo--rule" data-pm="halo-5" />
+      <circle cx="736" cy="154" r="10" class="pm-dot pm-dot--rule" />
+      <text x="736" y="157.5" text-anchor="middle" class="pm-dot-num">05</text>
+      <rect x="578" y="143.5" width="142" height="21" rx="2" class="pm-pill pm-pill--rule" />
+      <text x="587" y="157.5" class="pm-pill-txt">Modo sin conexión</text>
+    </g>
+
+    <!-- 06 · Réplica a la reseña (Impacto medio · Esfuerzo bajo-medio) -->
+    <g class="pm-node">
+      <line x1="220" y1="141" x2="220" y2="171" class="pm-cross" />
+      <line x1="205" y1="156" x2="235" y2="156" class="pm-cross" />
+      <circle cx="220" cy="156" r="10" class="pm-halo pm-halo--rule" data-pm="halo-6" />
+      <circle cx="220" cy="156" r="10" class="pm-dot pm-dot--rule" />
+      <text x="220" y="159.5" text-anchor="middle" class="pm-dot-num">06</text>
+      <rect x="236" y="145.5" width="142" height="21" rx="2" class="pm-pill pm-pill--rule" />
+      <text x="245" y="159.5" class="pm-pill-txt">Réplica a la reseña</text>
+    </g>
+  </svg>
+  <figcaption class="figure__cap">
+    Matriz impacto vs. esfuerzo · complejidad técnica frente al valor operativo
+  </figcaption>
+</figure>
+
+<style>
+  .pm {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .pm svg {
+    width: 100%;
+    max-height: 25vh;
+    margin: auto;
+  }
+
+  .pm-panel {
+    fill: var(--paper-plate);
+    stroke: rgba(28, 71, 110, 0.28);
+    stroke-width: 1;
+  }
+
+  .pm-q-quick {
+    fill: color-mix(in srgb, var(--mark) 6%, var(--paper-card));
+  }
+
+  .pm-q-struct {
+    fill: color-mix(in srgb, var(--cyan) 6%, var(--paper-card));
+  }
+
+  .pm-q-inc {
+    fill: var(--paper-card);
+  }
+
+  .pm-q-mob {
+    fill: color-mix(in srgb, var(--paper-plate) 50%, var(--paper-card));
+  }
+
+  .pm-grid line {
+    stroke: var(--rule);
+    stroke-opacity: 0.08;
+    stroke-width: 0.8;
+  }
+
+  .pm-contour {
+    fill: none;
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+    stroke-opacity: 0.34;
+  }
+
+  .pm-contour--mark {
+    stroke: var(--mark-line);
+  }
+
+  .pm-corner-mark {
+    fill: none;
+    stroke: var(--mark-line);
+    stroke-width: 2;
+  }
+
+  .pm-midline {
+    stroke: rgba(28, 71, 110, 0.26);
+    stroke-width: 1;
+    stroke-dasharray: 4 3;
+  }
+
+  .pm-plot-border {
+    fill: none;
+    stroke: rgba(28, 71, 110, 0.22);
+    stroke-width: 0.9;
+  }
+
+  .pm-q-lbl {
+    font-family: var(--mono);
+    font-size: 8.6px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .pm-q-lbl--mark {
+    fill: var(--mark);
+  }
+
+  .pm-q-lbl--cyan {
+    fill: var(--cyan);
+  }
+
+  .pm-q-lbl--soft {
+    fill: var(--ink-soft);
+  }
+
+  .pm-axis {
+    stroke: var(--rule);
+    stroke-width: 1.5;
+  }
+
+  .pm-axis-head {
+    fill: var(--rule);
+  }
+
+  .pm-axis-title {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    fill: var(--ink);
+  }
+
+  .pm-tick {
+    font-family: var(--mono);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    fill: var(--ink-soft);
+  }
+
+  .pm-cross {
+    stroke: var(--rule);
+    stroke-opacity: 0.28;
+    stroke-width: 0.8;
+  }
+
+  .pm-halo {
+    fill: none;
+    stroke-width: 1.6;
+    opacity: 0;
+  }
+
+  .pm-halo--mark {
+    stroke: var(--mark-line);
+  }
+
+  .pm-halo--cyan {
+    stroke: var(--cyan);
+  }
+
+  .pm-halo--rule {
+    stroke: var(--rule);
+  }
+
+  .pm-dot--mark {
+    fill: var(--mark);
+  }
+
+  .pm-dot--cyan {
+    fill: var(--cyan);
+  }
+
+  .pm-dot--rule {
+    fill: var(--rule);
+  }
+
+  .pm-dot-num {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    fill: #ffffff;
+  }
+
+  .pm-pill {
+    fill: var(--paper-card);
+    stroke-width: 1;
+  }
+
+  .pm-pill--mark {
+    stroke: rgba(162, 57, 15, 0.42);
+  }
+
+  .pm-pill--cyan {
+    stroke: rgba(11, 108, 130, 0.42);
+  }
+
+  .pm-pill--rule {
+    stroke: rgba(28, 71, 110, 0.36);
+  }
+
+  .pm-pill-txt {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    fill: var(--ink);
+  }
+</style>

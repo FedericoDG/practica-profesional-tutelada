@@ -16,7 +16,7 @@
   <svg
     viewBox="0 0 1120 296"
     role="img"
-    aria-label="Modelo de datos: Usuario uno a uno con Profesional (ancla PostGIS con ubicacion geography), que es uno a uno con Suscripción y muchos a muchos con Categoría; Suscripción uno a muchos con Pago; Usuario uno a muchos con Chat, que es uno a uno con Visita y uno a muchos con Mensaje; Visita uno a uno con Reseña."
+    aria-label="Modelo de datos: Usuario uno a uno con Profesional (ancla PostGIS con ubicacion GEOGRAPHY(Point)), que es uno a uno con Suscripción y muchos a muchos con Categoría; Suscripción uno a muchos con Pago; Usuario uno a muchos con Chat, que es uno a uno con Visita y uno a muchos con Mensaje; Visita uno a uno con Reseña."
   >
     <defs>
       <marker id="dm-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -49,9 +49,12 @@
       <rect x="20" y="16" width="228" height="30" rx="2" class="dm-hdr" />
       <line x1="20" y1="46" x2="248" y2="46" class="dm-sep" />
       <text x="32" y="36" class="dm-name">Usuario</text>
-      <text x="32" y="66" class="dm-field">id · email · rol</text>
-      <text x="32" y="84" class="dm-field">activo · verificado</text>
-      <text x="32" y="102" class="dm-field">eliminadoEn</text>
+      <text x="32" y="66" class="dm-field">email</text>
+      <text x="236" y="66" text-anchor="end" class="dm-type">VARCHAR</text>
+      <text x="32" y="84" class="dm-field">rol</text>
+      <text x="236" y="84" text-anchor="end" class="dm-type">ENUM</text>
+      <text x="32" y="102" class="dm-field">activo</text>
+      <text x="236" y="102" text-anchor="end" class="dm-type">BOOLEAN</text>
     </g>
 
     <!-- PerfilProveedor (PostGIS) -->
@@ -65,9 +68,12 @@
         <text x="494" y="34" text-anchor="middle" class="dm-tag-txt">POSTGIS</text>
       </g>
       <rect x="310" y="54" width="216" height="17" rx="2" class="dm-key-hi" data-dm="key-hi" />
-      <text x="316" y="66" class="dm-field-key">ubicacion · geography</text>
-      <text x="316" y="84" class="dm-field">radioAccionKm · dniEstado</text>
-      <text x="316" y="102" class="dm-field">rating · activo · disponible</text>
+      <text x="316" y="66" class="dm-field-key">ubicacion</text>
+      <text x="520" y="66" text-anchor="end" class="dm-type-key">GEOGRAPHY(Point)</text>
+      <text x="316" y="84" class="dm-field">radioAccionKm</text>
+      <text x="520" y="84" text-anchor="end" class="dm-type">INT</text>
+      <text x="316" y="102" class="dm-field">rating</text>
+      <text x="520" y="102" text-anchor="end" class="dm-type">DECIMAL</text>
       <rect x="304" y="16" width="228" height="102" rx="3" class="dm-pro-halo" data-dm="pro-halo" />
       <rect x="304" y="16" width="228" height="102" rx="2" class="dm-pro-trace" data-dm="pro-trace" />
     </g>
@@ -78,9 +84,12 @@
       <rect x="588" y="16" width="228" height="30" rx="2" class="dm-hdr" />
       <line x1="588" y1="46" x2="816" y2="46" class="dm-sep" />
       <text x="600" y="36" class="dm-name">Suscripción</text>
-      <text x="600" y="66" class="dm-field">estado · monto</text>
-      <text x="600" y="84" class="dm-field">proximoCobro</text>
-      <text x="600" y="102" class="dm-field">mpPreapprovalId</text>
+      <text x="600" y="66" class="dm-field">estado</text>
+      <text x="804" y="66" text-anchor="end" class="dm-type">ENUM</text>
+      <text x="600" y="84" class="dm-field">monto</text>
+      <text x="804" y="84" text-anchor="end" class="dm-type">DECIMAL</text>
+      <text x="600" y="102" class="dm-field">proximoCobro</text>
+      <text x="804" y="102" text-anchor="end" class="dm-type">TIMESTAMP</text>
     </g>
 
     <!-- Pago -->
@@ -89,9 +98,12 @@
       <rect x="872" y="16" width="228" height="30" rx="2" class="dm-hdr" />
       <line x1="872" y1="46" x2="1100" y2="46" class="dm-sep" />
       <text x="884" y="36" class="dm-name">Pago</text>
-      <text x="884" y="66" class="dm-field">monto · periodo</text>
-      <text x="884" y="84" class="dm-field">estado · fechaPago</text>
-      <text x="884" y="102" class="dm-field">mpPaymentId</text>
+      <text x="884" y="66" class="dm-field">monto</text>
+      <text x="1088" y="66" text-anchor="end" class="dm-type">DECIMAL</text>
+      <text x="884" y="84" class="dm-field">estado</text>
+      <text x="1088" y="84" text-anchor="end" class="dm-type">ENUM</text>
+      <text x="884" y="102" class="dm-field">fechaPago</text>
+      <text x="1088" y="102" text-anchor="end" class="dm-type">TIMESTAMP</text>
     </g>
 
     <!-- Fila 2: Chat, Visita, ReseñaVisita, Categoría -->
@@ -101,9 +113,12 @@
       <rect x="20" y="178" width="228" height="30" rx="2" class="dm-hdr" />
       <line x1="20" y1="208" x2="248" y2="208" class="dm-sep" />
       <text x="32" y="198" class="dm-name">Chat</text>
-      <text x="32" y="228" class="dm-field">clienteId + proveedorId</text>
-      <text x="32" y="246" class="dm-field">unread · cerrado</text>
-      <text x="32" y="264" class="dm-field">Mensaje 1:N</text>
+      <text x="32" y="228" class="dm-field">unread</text>
+      <text x="236" y="228" text-anchor="end" class="dm-type">INT</text>
+      <text x="32" y="246" class="dm-field">cerrado</text>
+      <text x="236" y="246" text-anchor="end" class="dm-type">BOOLEAN</text>
+      <text x="32" y="264" class="dm-field">creadoEn</text>
+      <text x="236" y="264" text-anchor="end" class="dm-type">TIMESTAMP</text>
     </g>
 
     <!-- Visita -->
@@ -112,9 +127,12 @@
       <rect x="304" y="178" width="228" height="30" rx="2" class="dm-hdr" />
       <line x1="304" y1="208" x2="532" y2="208" class="dm-sep" />
       <text x="316" y="198" class="dm-name">Visita</text>
-      <text x="316" y="228" class="dm-field">estado · fecha</text>
-      <text x="316" y="246" class="dm-field">codigoVerificacion</text>
+      <text x="316" y="228" class="dm-field">estado</text>
+      <text x="520" y="228" text-anchor="end" class="dm-type">ENUM</text>
+      <text x="316" y="246" class="dm-field">codigo</text>
+      <text x="520" y="246" text-anchor="end" class="dm-type">VARCHAR</text>
       <text x="316" y="264" class="dm-field">verificadaEn</text>
+      <text x="520" y="264" text-anchor="end" class="dm-type">TIMESTAMP</text>
     </g>
 
     <!-- ReseñaVisita -->
@@ -123,9 +141,12 @@
       <rect x="588" y="178" width="228" height="30" rx="2" class="dm-hdr" />
       <line x1="588" y1="208" x2="816" y2="208" class="dm-sep" />
       <text x="600" y="198" class="dm-name">Reseña</text>
-      <text x="600" y="228" class="dm-field">puntaje · comentario</text>
-      <text x="600" y="246" class="dm-field">oculto · moderada</text>
-      <text x="600" y="264" class="dm-field">ventana de 3 días</text>
+      <text x="600" y="228" class="dm-field">puntaje</text>
+      <text x="804" y="228" text-anchor="end" class="dm-type">INT</text>
+      <text x="600" y="246" class="dm-field">comentario</text>
+      <text x="804" y="246" text-anchor="end" class="dm-type">TEXT</text>
+      <text x="600" y="264" class="dm-field">creadaEn</text>
+      <text x="804" y="264" text-anchor="end" class="dm-type">TIMESTAMP</text>
     </g>
 
     <!-- Categoría -->
@@ -134,9 +155,12 @@
       <rect x="872" y="178" width="228" height="30" rx="2" class="dm-hdr" />
       <line x1="872" y1="208" x2="1100" y2="208" class="dm-sep" />
       <text x="884" y="198" class="dm-name">Categoría</text>
-      <text x="884" y="228" class="dm-field">nombre · slug</text>
-      <text x="884" y="246" class="dm-field">activa</text>
-      <text x="884" y="264" class="dm-field">N:M con el perfil</text>
+      <text x="884" y="228" class="dm-field">nombre</text>
+      <text x="1088" y="228" text-anchor="end" class="dm-type">VARCHAR</text>
+      <text x="884" y="246" class="dm-field">slug</text>
+      <text x="1088" y="246" text-anchor="end" class="dm-type">VARCHAR</text>
+      <text x="884" y="264" class="dm-field">activa</text>
+      <text x="1088" y="264" text-anchor="end" class="dm-type">BOOLEAN</text>
     </g>
 
     <!-- Cardinalidades centradas en los huecos -->
@@ -245,16 +269,32 @@
 
   .dm-field {
     font-family: var(--mono);
-    font-size: 10.5px;
+    font-size: 10.2px;
     letter-spacing: 0.01em;
     fill: var(--ink-mid);
   }
 
   .dm-field-key {
     font-family: var(--mono);
-    font-size: 10.5px;
+    font-size: 10.2px;
     font-weight: 700;
     letter-spacing: 0.01em;
+    fill: var(--cyan);
+  }
+
+  .dm-type {
+    font-family: var(--mono);
+    font-size: 9.2px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    fill: var(--ink-soft);
+  }
+
+  .dm-type-key {
+    font-family: var(--mono);
+    font-size: 9.4px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
     fill: var(--cyan);
   }
 

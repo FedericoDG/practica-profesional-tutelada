@@ -7280,6 +7280,177 @@ function animateHeroStoryboard(
   return { kill: reset };
 }
 
+/**
+ * Prioritization matrix "Impacto vs. Esfuerzo" (Slide 17 · `DebtMatrix.astro`):
+ * Cycles through the 3 execution waves, pulsing each wave's plotted nodes and legend card.
+ */
+function animateDebtMatrix(
+  svg: SVGSVGElement,
+  opts: DiagramMotionOptions,
+): DiagramMotionHandle {
+  const q = <T extends Element>(sel: string) => svg.querySelector<T>(sel);
+
+  const bands = [
+    q<SVGRectElement>('[data-pm="band-1"]'),
+    q<SVGRectElement>('[data-pm="band-2"]'),
+    q<SVGRectElement>('[data-pm="band-3"]'),
+  ];
+
+  const waveHalos = [
+    [q<SVGCircleElement>('[data-pm="halo-1"]'), q<SVGCircleElement>('[data-pm="halo-2"]')],
+    [q<SVGCircleElement>('[data-pm="halo-3"]'), q<SVGCircleElement>('[data-pm="halo-4"]')],
+    [q<SVGCircleElement>('[data-pm="halo-5"]'), q<SVGCircleElement>('[data-pm="halo-6"]')],
+  ];
+
+  const allBands = bands.filter((el): el is SVGRectElement => el !== null);
+  const allHalos = waveHalos.flat().filter((el): el is SVGCircleElement => el !== null);
+
+  let waveTl: gsap.core.Timeline | null = null;
+  let startDelayCall: gsap.core.Tween | null = null;
+
+  function resetEffects() {
+    if (allBands.length) gsap.set(allBands, { opacity: 0 });
+    if (allHalos.length) {
+      gsap.set(allHalos, { opacity: 0, scale: 1, transformOrigin: '50% 50%' });
+    }
+  }
+
+  function reset() {
+    if (startDelayCall) {
+      startDelayCall.kill();
+      startDelayCall = null;
+    }
+    if (waveTl) {
+      waveTl.kill();
+      waveTl = null;
+    }
+    if (allBands.length) gsap.killTweensOf(allBands);
+    if (allHalos.length) gsap.killTweensOf(allHalos);
+    resetEffects();
+  }
+
+  reset();
+
+  const initialDelay = opts.instant ? 0.9 : (opts.delay ?? 0.55);
+  startDelayCall = gsap.delayedCall(initialDelay, () => {
+    startDelayCall = null;
+    const tl = gsap.timeline({
+      repeat: -1,
+      repeatDelay: 2.6,
+      onRepeat: resetEffects,
+    });
+    waveTl = tl;
+
+    [0, 1, 2].forEach((idx) => {
+      const at = idx * 1.55;
+      const band = bands[idx];
+      const halos = waveHalos[idx].filter((el): el is SVGCircleElement => el !== null);
+
+      if (band) {
+        tl.to(band, { opacity: 1, duration: 0.24, ease: 'power2.out' }, at).to(
+          band,
+          { opacity: 0, duration: 0.35, ease: 'power1.inOut' },
+          at + 0.95,
+        );
+      }
+
+      if (halos.length) {
+        tl.fromTo(
+          halos,
+          { opacity: 0.72, scale: 1, transformOrigin: '50% 50%' },
+          {
+            opacity: 0,
+            scale: 2.15,
+            duration: 0.85,
+            ease: 'power2.out',
+            stagger: 0.14,
+          },
+          at + 0.08,
+        );
+      }
+    });
+  });
+
+  return { kill: reset };
+}
+
+/**
+ * Execution order timeline (Slide 17 · `DebtOrder.astro`):
+ * Synchronized with `animateDebtMatrix` to highlight waves 1 -> 2 -> 3 and connector flows.
+ */
+function animateDebtOrder(
+  svg: SVGSVGElement,
+  opts: DiagramMotionOptions,
+): DiagramMotionHandle {
+  const q = <T extends Element>(sel: string) => svg.querySelector<T>(sel);
+
+  const bands = [
+    q<SVGRectElement>('[data-do="band-1"]'),
+    q<SVGRectElement>('[data-do="band-2"]'),
+    q<SVGRectElement>('[data-do="band-3"]'),
+  ];
+  const flows = [
+    q<SVGPathElement>('[data-do="flow-1"]'),
+    q<SVGPathElement>('[data-do="flow-2"]'),
+  ];
+
+  const allBands = bands.filter((el): el is SVGRectElement => el !== null);
+  const allFlows = flows.filter((el): el is SVGPathElement => el !== null);
+
+  const DO_OFFSET = 32;
+  let waveTl: gsap.core.Timeline | null = null;
+  let startDelayCall: gsap.core.Tween | null = null;
+
+  function resetEffects() {
+    if (allBands.length) gsap.set(allBands, { opacity: 0 });
+    allFlows.forEach((f) => resetFlowStream(f, DO_OFFSET));
+  }
+
+  function reset() {
+    if (startDelayCall) {
+      startDelayCall.kill();
+      startDelayCall = null;
+    }
+    if (waveTl) {
+      waveTl.kill();
+      waveTl = null;
+    }
+    if (allBands.length) gsap.killTweensOf(allBands);
+    if (allFlows.length) gsap.killTweensOf(allFlows);
+    resetEffects();
+  }
+
+  reset();
+
+  const initialDelay = opts.instant ? 0.9 : (opts.delay ?? 0.55);
+  startDelayCall = gsap.delayedCall(initialDelay, () => {
+    startDelayCall = null;
+    const tl = gsap.timeline({
+      repeat: -1,
+      repeatDelay: 2.6,
+      onRepeat: resetEffects,
+    });
+    waveTl = tl;
+
+    [0, 1, 2].forEach((idx) => {
+      const at = idx * 1.55;
+      const band = bands[idx];
+      if (band) {
+        tl.to(band, { opacity: 1, duration: 0.24, ease: 'power2.out' }, at).to(
+          band,
+          { opacity: 0, duration: 0.35, ease: 'power1.inOut' },
+          at + 0.95,
+        );
+      }
+      if (idx < 2 && flows[idx]) {
+        addFlowArrowPulse(tl, flows[idx], at + 1.05, 0.5, DO_OFFSET);
+      }
+    });
+  });
+
+  return { kill: reset };
+}
+
 const REGISTRY: Record<string, DiagramAnimator> = {
   'mobile-screens': animateMobileScreens,
   'hero-neighborhood': animateHeroNeighborhood,
@@ -7305,6 +7476,8 @@ const REGISTRY: Record<string, DiagramAnimator> = {
   'data-model': animateDataModel,
   'complexity-figure': animateComplexityFigure,
   'infra-topology': animateInfraTopology,
+  'debt-matrix': animateDebtMatrix,
+  'debt-order': animateDebtOrder,
 };
 
 export function hasCustomDiagramMotion(figureEl: Element): boolean {
