@@ -1,0 +1,282 @@
+---
+/**
+ * Comparativa comercial (Slide 06 · `Negocio.astro`):
+ * Contrasta comisión por trabajo (descartada) contra suscripción mensual fija MOFI (elegida).
+ */
+---
+
+<figure
+  class="figure pc"
+  data-zoomable
+  data-diagram="pricing-comparison"
+  tabindex="0"
+  role="button"
+  aria-label="Ampliar diagrama: Comparativa comisión por trabajo versus suscripción fija MOFI"
+>
+  <span class="zoom-hint" aria-hidden="true">⤢ Ampliar</span>
+  <svg
+    viewBox="0 0 580 326"
+    role="img"
+    aria-label="Comparativa comercial: Comisión por trabajo descartada por incentivo a arreglar por fuera, cobro intermediado e ingreso volátil; Suscripción mensual fija elegida porque deja cien por ciento para el oficio, permite acuerdo directo sin fricción y genera MRR predecible."
+  >
+    <!-- Marco exterior y encabezado -->
+    <rect x="6" y="6" width="568" height="314" rx="2" class="pc-panel" />
+    <rect x="6" y="6" width="568" height="28" rx="1" class="pc-hd" />
+    <text x="20" y="23.5" class="pc-hd-title">COMISIÓN VS. SUSCRIPCIÓN FIJA</text>
+    <text x="560" y="23.5" text-anchor="end" class="pc-hd-tag">MODELO COMERCIAL</text>
+
+    <!-- =========================================================
+         BLOQUE SUPERIOR · COMISIÓN POR TRABAJO (DESCARTADA)
+         ========================================================= -->
+    <g>
+      <rect x="20" y="46" width="540" height="118" rx="2" class="pc-plate pc-plate--mark" />
+      <rect x="20" y="46" width="540" height="118" rx="2" class="pc-plate-hi pc-plate-hi--mark" data-pc="rejected" />
+      <rect x="20" y="46" width="4" height="118" rx="1" class="pc-bar--mark" />
+
+      <text x="34" y="64" class="pc-plate-k pc-plate-k--mark">COMISIÓN POR TRABAJO</text>
+      <rect x="466" y="52" width="82" height="16" rx="1.5" class="pc-badge pc-badge--mark" />
+      <text x="507" y="63" text-anchor="middle" class="pc-badge-txt pc-badge-txt--mark">✕ DESCARTADA</text>
+
+      <!-- 3 razones de descarte -->
+      <g>
+        <rect x="32" y="76" width="164" height="76" rx="2" class="pc-mini pc-mini--mark" />
+        <text x="43" y="95" class="pc-mini-t">Arreglo por fuera</text>
+        <text x="43" y="114" class="pc-mini-p">El porcentaje incentiva</text>
+        <text x="43" y="129" class="pc-mini-p">a saltarse la plataforma.</text>
+      </g>
+
+      <g>
+        <rect x="208" y="76" width="164" height="76" rx="2" class="pc-mini pc-mini--mark" />
+        <text x="219" y="95" class="pc-mini-t">Cobro intermediado</text>
+        <text x="219" y="114" class="pc-mini-p">Exige retener y liquidar</text>
+        <text x="219" y="129" class="pc-mini-p">pagos de cada trabajo.</text>
+      </g>
+
+      <g>
+        <rect x="384" y="76" width="164" height="76" rx="2" class="pc-mini pc-mini--mark" />
+        <text x="395" y="95" class="pc-mini-t">Ingreso volátil</text>
+        <text x="395" y="114" class="pc-mini-p">Depende de trabajos</text>
+        <text x="395" y="129" class="pc-mini-p">declarados cada mes.</text>
+      </g>
+    </g>
+
+    <!-- Divisor central -->
+    <line x1="20" y1="176" x2="560" y2="176" class="pc-divider" />
+    <rect x="234" y="167" width="112" height="18" rx="2" class="pc-vs-pill" />
+    <text x="290" y="179" text-anchor="middle" class="pc-vs-txt">ELECCIÓN MOFI</text>
+
+    <!-- =========================================================
+         BLOQUE INFERIOR · SUSCRIPCIÓN MENSUAL FIJA (ELEGIDA)
+         ========================================================= -->
+    <g>
+      <rect x="20" y="188" width="540" height="120" rx="2" class="pc-plate pc-plate--ok" />
+      <rect x="20" y="188" width="540" height="120" rx="2" class="pc-plate-hi pc-plate-hi--ok" data-pc="chosen" />
+      <rect x="20" y="188" width="4" height="120" rx="1" class="pc-bar--ok" />
+
+      <text x="34" y="206" class="pc-plate-k pc-plate-k--ok">SUSCRIPCIÓN MENSUAL FIJA</text>
+      <rect x="478" y="194" width="70" height="16" rx="1.5" class="pc-badge pc-badge--ok" />
+      <text x="513" y="205" text-anchor="middle" class="pc-badge-txt pc-badge-txt--ok">✓ ELEGIDA</text>
+
+      <!-- 3 ventajas clave -->
+      <g>
+        <rect x="32" y="218" width="164" height="78" rx="2" class="pc-mini pc-mini--ok" />
+        <rect x="32" y="218" width="164" height="78" rx="2" class="pc-mini-hi" data-pc="win-1" />
+        <text x="43" y="237" class="pc-mini-t">100% para el oficio</text>
+        <text x="43" y="256" class="pc-mini-p">El profesional conserva</text>
+        <text x="43" y="271" class="pc-mini-p">todo lo que cobra.</text>
+      </g>
+
+      <g>
+        <rect x="208" y="218" width="164" height="78" rx="2" class="pc-mini pc-mini--ok" />
+        <rect x="208" y="218" width="164" height="78" rx="2" class="pc-mini-hi" data-pc="win-2" />
+        <text x="219" y="237" class="pc-mini-t">Acuerdo directo</text>
+        <text x="219" y="256" class="pc-mini-p">Negocian por chat sin</text>
+        <text x="219" y="271" class="pc-mini-p">fricción ni comisiones.</text>
+      </g>
+
+      <g>
+        <rect x="384" y="218" width="164" height="78" rx="2" class="pc-mini pc-mini--ok" />
+        <rect x="384" y="218" width="164" height="78" rx="2" class="pc-mini-hi" data-pc="win-3" />
+        <text x="395" y="237" class="pc-mini-t">MRR predecible</text>
+        <text x="395" y="256" class="pc-mini-p">Ingreso mensual estable</text>
+        <text x="395" y="271" class="pc-mini-p">y medible en el panel.</text>
+      </g>
+    </g>
+  </svg>
+  <figcaption class="figure__cap">
+    Decisión comercial · por qué suscripción fija y no comisión
+  </figcaption>
+</figure>
+
+<style>
+  .pc {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .pc svg {
+    width: 100%;
+    max-height: 36vh;
+    margin: auto;
+  }
+
+  .pc-panel {
+    fill: var(--paper-plate);
+    stroke: rgba(28, 71, 110, 0.28);
+    stroke-width: 1;
+  }
+
+  .pc-hd {
+    fill: var(--rule);
+  }
+
+  .pc-hd-title {
+    font-family: var(--mono);
+    font-size: 9.8px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    fill: #ffffff;
+  }
+
+  .pc-hd-tag {
+    font-family: var(--mono);
+    font-size: 8.6px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    fill: rgba(255, 255, 255, 0.85);
+  }
+
+  .pc-plate {
+    fill: var(--paper-card);
+    stroke-width: 1;
+  }
+
+  .pc-plate--mark {
+    stroke: rgba(162, 57, 15, 0.34);
+  }
+
+  .pc-plate--ok {
+    stroke: rgba(12, 107, 79, 0.44);
+  }
+
+  .pc-plate-hi {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .pc-plate-hi--mark {
+    fill: color-mix(in srgb, var(--mark) 6%, transparent);
+    stroke: var(--mark-line);
+    stroke-width: 1.4;
+  }
+
+  .pc-plate-hi--ok {
+    fill: color-mix(in srgb, var(--ok) 6%, transparent);
+    stroke: var(--ok);
+    stroke-width: 1.4;
+  }
+
+  .pc-bar--mark {
+    fill: var(--mark);
+  }
+
+  .pc-bar--ok {
+    fill: var(--ok);
+  }
+
+  .pc-plate-k {
+    font-family: var(--mono);
+    font-size: 8.8px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+  }
+
+  .pc-plate-k--mark {
+    fill: var(--mark);
+  }
+
+  .pc-plate-k--ok {
+    fill: var(--ok);
+  }
+
+  .pc-badge--mark {
+    fill: color-mix(in srgb, var(--mark) 10%, var(--paper-card));
+    stroke: rgba(162, 57, 15, 0.42);
+    stroke-width: 0.9;
+  }
+
+  .pc-badge--ok {
+    fill: var(--ok);
+  }
+
+  .pc-badge-txt {
+    font-family: var(--mono);
+    font-size: 8.2px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .pc-badge-txt--mark {
+    fill: var(--mark);
+  }
+
+  .pc-badge-txt--ok {
+    fill: #ffffff;
+  }
+
+  .pc-mini {
+    stroke-width: 0.9;
+  }
+
+  .pc-mini--mark {
+    fill: color-mix(in srgb, var(--paper-plate) 55%, var(--paper-card));
+    stroke: rgba(162, 57, 15, 0.22);
+  }
+
+  .pc-mini--ok {
+    fill: color-mix(in srgb, var(--ok) 5%, var(--paper-card));
+    stroke: rgba(12, 107, 79, 0.28);
+  }
+
+  .pc-mini-hi {
+    fill: color-mix(in srgb, var(--ok) 11%, transparent);
+    stroke: var(--ok);
+    stroke-width: 1.4;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .pc-mini-t {
+    font-family: var(--sans);
+    font-size: 12.6px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  .pc-mini-p {
+    font-family: var(--sans);
+    font-size: 10.6px;
+    fill: var(--ink-mid);
+  }
+
+  .pc-divider {
+    stroke: rgba(28, 71, 110, 0.24);
+    stroke-width: 1;
+    stroke-dasharray: 4 3;
+  }
+
+  .pc-vs-pill {
+    fill: var(--paper-card);
+    stroke: var(--ok);
+    stroke-width: 1;
+  }
+
+  .pc-vs-txt {
+    font-family: var(--mono);
+    font-size: 8.2px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    fill: var(--ok);
+  }
+</style>

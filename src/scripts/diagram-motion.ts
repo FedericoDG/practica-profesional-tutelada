@@ -7451,6 +7451,157 @@ function animateDebtOrder(
   return { kill: reset };
 }
 
+/**
+ * Subscription pricing tiers diagram (Slide 06 · `SubscriptionPricing.astro`):
+ * Steps through the 3 tiers (base, +1 extra, cap) and pulses the blocked 4th category.
+ */
+function animateSubscriptionPricing(
+  svg: SVGSVGElement,
+  opts: DiagramMotionOptions,
+): DiagramMotionHandle {
+  const q = <T extends Element>(sel: string) => svg.querySelector<T>(sel);
+
+  const cols = [
+    q<SVGRectElement>('[data-sp="col-1"]'),
+    q<SVGRectElement>('[data-sp="col-2"]'),
+    q<SVGRectElement>('[data-sp="col-3"]'),
+  ];
+  const blocked = q<SVGRectElement>('[data-sp="blocked"]');
+
+  const allCols = cols.filter((el): el is SVGRectElement => el !== null);
+  let waveTl: gsap.core.Timeline | null = null;
+  let startDelayCall: gsap.core.Tween | null = null;
+
+  function resetEffects() {
+    if (allCols.length) gsap.set(allCols, { opacity: 0 });
+    if (blocked) gsap.set(blocked, { opacity: 1 });
+  }
+
+  function reset() {
+    if (startDelayCall) {
+      startDelayCall.kill();
+      startDelayCall = null;
+    }
+    if (waveTl) {
+      waveTl.kill();
+      waveTl = null;
+    }
+    if (allCols.length) gsap.killTweensOf(allCols);
+    if (blocked) gsap.killTweensOf(blocked);
+    resetEffects();
+  }
+
+  reset();
+
+  const initialDelay = opts.instant ? 0.9 : (opts.delay ?? 0.55);
+  startDelayCall = gsap.delayedCall(initialDelay, () => {
+    startDelayCall = null;
+    const tl = gsap.timeline({
+      repeat: -1,
+      repeatDelay: 2.6,
+      onRepeat: resetEffects,
+    });
+    waveTl = tl;
+
+    cols.forEach((col, idx) => {
+      if (!col) return;
+      const at = idx * 0.95;
+      tl.to(col, { opacity: 1, duration: 0.24, ease: 'power2.out' }, at).to(
+        col,
+        { opacity: 0, duration: 0.3, ease: 'power1.inOut' },
+        at + 0.65,
+      );
+    });
+
+    if (blocked) {
+      tl.to(blocked, { opacity: 0.35, duration: 0.16, yoyo: true, repeat: 3 }, 2.95);
+    }
+  });
+
+  return { kill: reset };
+}
+
+/**
+ * Commercial comparison diagram (Slide 06 · `PricingComparison.astro`):
+ * Briefly pulses rejected commission block, then emphasizes chosen fixed subscription and its 3 pillars.
+ */
+function animatePricingComparison(
+  svg: SVGSVGElement,
+  opts: DiagramMotionOptions,
+): DiagramMotionHandle {
+  const q = <T extends Element>(sel: string) => svg.querySelector<T>(sel);
+
+  const rejected = q<SVGRectElement>('[data-pc="rejected"]');
+  const chosen = q<SVGRectElement>('[data-pc="chosen"]');
+  const wins = [
+    q<SVGRectElement>('[data-pc="win-1"]'),
+    q<SVGRectElement>('[data-pc="win-2"]'),
+    q<SVGRectElement>('[data-pc="win-3"]'),
+  ];
+
+  const all = [rejected, chosen, ...wins].filter((el): el is SVGRectElement => el !== null);
+  let waveTl: gsap.core.Timeline | null = null;
+  let startDelayCall: gsap.core.Tween | null = null;
+
+  function resetEffects() {
+    if (all.length) gsap.set(all, { opacity: 0 });
+  }
+
+  function reset() {
+    if (startDelayCall) {
+      startDelayCall.kill();
+      startDelayCall = null;
+    }
+    if (waveTl) {
+      waveTl.kill();
+      waveTl = null;
+    }
+    if (all.length) gsap.killTweensOf(all);
+    resetEffects();
+  }
+
+  reset();
+
+  const initialDelay = opts.instant ? 0.9 : (opts.delay ?? 0.55);
+  startDelayCall = gsap.delayedCall(initialDelay, () => {
+    startDelayCall = null;
+    const tl = gsap.timeline({
+      repeat: -1,
+      repeatDelay: 2.8,
+      onRepeat: resetEffects,
+    });
+    waveTl = tl;
+
+    if (rejected) {
+      tl.to(rejected, { opacity: 1, duration: 0.24, ease: 'power2.out' }, 0).to(
+        rejected,
+        { opacity: 0, duration: 0.3, ease: 'power1.inOut' },
+        0.75,
+      );
+    }
+
+    if (chosen) {
+      tl.to(chosen, { opacity: 1, duration: 0.28, ease: 'power2.out' }, 1.15).to(
+        chosen,
+        { opacity: 0, duration: 0.35, ease: 'power1.inOut' },
+        3.55,
+      );
+    }
+
+    wins.forEach((win, idx) => {
+      if (!win) return;
+      const at = 1.35 + idx * 0.65;
+      tl.to(win, { opacity: 1, duration: 0.22, ease: 'power2.out' }, at).to(
+        win,
+        { opacity: 0, duration: 0.28, ease: 'power1.inOut' },
+        at + 0.52,
+      );
+    });
+  });
+
+  return { kill: reset };
+}
+
 const REGISTRY: Record<string, DiagramAnimator> = {
   'mobile-screens': animateMobileScreens,
   'hero-neighborhood': animateHeroNeighborhood,
@@ -7478,6 +7629,8 @@ const REGISTRY: Record<string, DiagramAnimator> = {
   'infra-topology': animateInfraTopology,
   'debt-matrix': animateDebtMatrix,
   'debt-order': animateDebtOrder,
+  'subscription-pricing': animateSubscriptionPricing,
+  'pricing-comparison': animatePricingComparison,
 };
 
 export function hasCustomDiagramMotion(figureEl: Element): boolean {

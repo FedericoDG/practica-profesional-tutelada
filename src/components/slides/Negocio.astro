@@ -1,5 +1,7 @@
 ---
 import Slide from '../Slide.astro';
+import SubscriptionPricing from '../SubscriptionPricing.astro';
+import PricingComparison from '../PricingComparison.astro';
 import { kickerNumber } from '../../data/slides';
 ---
 
@@ -8,86 +10,65 @@ import { kickerNumber } from '../../data/slides';
     <p class="kicker">Idea del equipo · {kickerNumber('negocio')}</p>
     <h2 class="pull">Modelo de negocio: suscripción mensual con categorías adicionales.</h2>
     <p class="lede">
-      El profesional paga una suscripción fija por estar visible: un plan base
-      con categorías incluidas y un extra escalable por rubro adicional, todo
-      configurable desde el panel de administración.
+      El profesional paga un abono fijo por visibilidad: plan base con rubros
+      incluidos y un adicional escalable por categoría extra, sin comisiones por
+      trabajo.
     </p>
   </div>
 
-  <div class="split cols">
-    <div class="stack">
-      <div class="tablewrap">
-        <table class="spec">
-          <thead>
-            <tr>
-              <th scope="col">Concepto</th>
-              <th scope="col">Regla</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Plan base</td>
-              <td>Monto mensual con un cupo base de categorías incluidas (precio y cantidad configurables en el panel).</td>
-            </tr>
-            <tr>
-              <td>Categoría extra</td>
-              <td>Adicional por cada categoría extra, hasta el tope configurado por el administrador.</td>
-            </tr>
-            <tr>
-              <td>Total</td>
-              <td><span class="mono-cell">monto = monto base + cantidad de cat. extra × monto cat. extra</span>, recalculado en el servidor.</td>
-            </tr>
-            <tr>
-              <td>Período de prueba</td>
-              <td>Los días de prueba los controla nuestro backend (no Mercado Pago) y su duración se ajusta en el panel; si vence sin suscripción, el perfil deja de mostrarse automáticamente.</td>
-            </tr>
-            <tr>
-              <td>Cambio de categorías</td>
-              <td>Sumar categorías exige re-suscribirse: la autorización vieja no cubre el nuevo monto.</td>
-            </tr>
-            <tr>
-              <td>Configuración</td>
-              <td>Cupo incluido, precio base, precio de extras y días de prueba viven en la base y se ajustan desde el panel.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note">
-        El tope de categorías evita que un perfil se anote en todos los rubros
-        solo para aparecer en más búsquedas sin especialidad real.
+  <div class="cols cols-3">
+    <div class="card card--anchor">
+      <p class="card__kicker">Modelo escalable</p>
+      <h3 class="card__title">Plan base + categorías extra</h3>
+      <p class="card__text">
+        El abono incluye 2 rubros base y cobra un adicional por cada oficio extra,
+        hasta un tope que evita perfiles “todólogos”.
       </p>
+      <p class="card__meta">Total recalculado en servidor</p>
     </div>
 
-    <div class="stack">
-      <div class="card card--anchor">
-        <p class="card__kicker">Por qué así</p>
-        <h3 class="card__title">Evitar perfiles en todos los rubros</h3>
-        <p class="card__text">
-          Si sumar categorías fuera gratis, cualquiera se anotaría en todos los
-          oficios y las búsquedas se llenarían de perfiles que dicen hacer de
-          todo.
-        </p>
-      </div>
+    <div class="card">
+      <p class="card__kicker">Prueba y cambios</p>
+      <h3 class="card__title">Prueba en backend y re-suscripción</h3>
+      <p class="card__text">
+        Los días de prueba no dependen de Mercado Pago; si vencen sin plan el
+        perfil se oculta solo, y sumar rubros exige nueva suscripción.
+      </p>
+      <p class="card__meta">Visibilidad sincronizada con el pago</p>
+    </div>
 
-      <div class="card">
-        <p class="card__kicker">Métricas del negocio</p>
-        <h3 class="card__title">Indicadores automáticos en el panel</h3>
-        <p class="card__text">
-          El panel calcula en tiempo real el ingreso mensual recurrente (MRR),
-          el ingreso promedio por profesional y la proyección mensual, sin
-          planillas manuales.
-        </p>
-        <p class="card__meta">Datos en vivo desde el backend</p>
-      </div>
-
-      <div class="card card--sunk">
-        <p class="card__kicker">Comunicación</p>
-        <h3 class="card__title">Tres mails, tres momentos</h3>
-        <p class="card__text">
-          Bienvenida, vencimiento y perfil no visible. Avisos operativos, no
-          campañas.
-        </p>
-      </div>
+    <div class="card">
+      <p class="card__kicker">Métricas en tiempo real</p>
+      <h3 class="card__title">Indicadores en vivo en el panel</h3>
+      <p class="card__text">
+        El panel calcula automáticamente el ingreso mensual recurrente (MRR), el
+        ticket promedio por profesional y la proyección mensual.
+      </p>
+      <p class="card__meta">Datos en vivo · sin planillas manuales</p>
     </div>
   </div>
+
+  <div class="negocio-diagrams cols">
+    <SubscriptionPricing />
+    <PricingComparison />
+  </div>
+
+  <p class="note note--anchor">
+    <strong>Configuración en vivo:</strong> cupo base, precio mensual, valor por
+    categoría extra, tope máximo y días de prueba viven en la base de datos y se
+    ajustan desde el panel sin tocar código.
+  </p>
 </Slide>
+
+<style>
+  .negocio-diagrams {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    align-items: stretch;
+  }
+
+  @media (max-width: 900px) {
+    .negocio-diagrams {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

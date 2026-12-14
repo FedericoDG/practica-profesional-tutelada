@@ -1,0 +1,318 @@
+---
+/**
+ * Estructura del abono mensual (Slide 06 · `Negocio.astro`):
+ * Tres perfiles escalonados mostrando plan base + categorías extra + tope máximo anti-spam.
+ */
+---
+
+<figure
+  class="figure sp"
+  data-zoomable
+  data-diagram="subscription-pricing"
+  tabindex="0"
+  role="button"
+  aria-label="Ampliar diagrama: Estructura del abono mensual con categorías extra"
+>
+  <span class="zoom-hint" aria-hidden="true">⤢ Ampliar</span>
+  <svg
+    viewBox="0 0 740 326"
+    role="img"
+    aria-label="Estructura del abono mensual con ejemplo cupo base igual a dos y tope igual a cuatro: perfil de hasta dos rubros paga solo monto base; perfil de tres rubros paga base más una categoría extra; perfil en tope con cuatro rubros paga base más dos extras y el quinto rubro queda bloqueado."
+  >
+    <!-- Marco exterior y encabezado -->
+    <rect x="6" y="6" width="728" height="314" rx="2" class="sp-panel" />
+    <rect x="6" y="6" width="728" height="28" rx="1" class="sp-hd" />
+    <text x="20" y="23.5" class="sp-hd-title">ESTRUCTURA DEL ABONO MENSUAL</text>
+    <text x="720" y="23.5" text-anchor="end" class="sp-hd-tag">EJEMPLO · CUPO BASE = 2 · TOPE = 4</text>
+
+    <!-- Guías horizontales sutiles de altura -->
+    <g class="sp-guides">
+      <line x1="22" y1="182" x2="718" y2="182" />
+      <line x1="22" y1="134" x2="718" y2="134" />
+      <line x1="22" y1="86" x2="718" y2="86" />
+    </g>
+
+    <!-- Línea de tope máximo -->
+    <line x1="22" y1="80" x2="718" y2="80" class="sp-cap-line" />
+    <text x="44" y="72" class="sp-cap-lbl">TOPE MÁXIMO · FRENO A PERFILES TODÓLOGOS</text>
+
+    <!-- Línea base -->
+    <line x1="22" y1="236" x2="718" y2="236" class="sp-baseline" />
+
+    <!-- =========================================================
+         COLUMNA 1 · HASTA 2 RUBROS (BASE)
+         ========================================================= -->
+    <g>
+      <rect x="44" y="154" width="184" height="20" rx="2" class="sp-pill sp-pill--rule" />
+      <text x="136" y="167.5" text-anchor="middle" class="sp-pill-txt sp-pill-txt--rule">Monto base</text>
+
+      <rect x="44" y="182" width="184" height="54" rx="2" class="sp-blk sp-blk--rule" />
+      <rect x="44" y="182" width="184" height="54" rx="2" class="sp-blk-hi sp-blk-hi--rule" data-sp="col-1" />
+      <text x="136" y="205" text-anchor="middle" class="sp-blk-k sp-blk-k--rule">PLAN BASE</text>
+      <text x="136" y="222" text-anchor="middle" class="sp-blk-v">2 rubros incluidos</text>
+
+      <text x="136" y="252" text-anchor="middle" class="sp-col-title">Hasta 2 rubros</text>
+      <text x="136" y="267" text-anchor="middle" class="sp-col-sub">Ej.: Plomería + Gas</text>
+    </g>
+
+    <!-- =========================================================
+         COLUMNA 2 · TRES RUBROS (BASE + 1 EXTRA)
+         ========================================================= -->
+    <g>
+      <rect x="278" y="106" width="184" height="20" rx="2" class="sp-pill sp-pill--cyan" />
+      <text x="370" y="119.5" text-anchor="middle" class="sp-pill-txt sp-pill-txt--cyan">Base + 1 × extra</text>
+
+      <rect x="278" y="134" width="184" height="44" rx="2" class="sp-blk sp-blk--cyan" />
+      <rect x="278" y="134" width="184" height="44" rx="2" class="sp-blk-hi sp-blk-hi--cyan" data-sp="col-2" />
+      <text x="370" y="153" text-anchor="middle" class="sp-blk-k sp-blk-k--cyan">+1 CATEGORÍA EXTRA</text>
+      <text x="370" y="168" text-anchor="middle" class="sp-blk-v">Climatización</text>
+
+      <rect x="278" y="182" width="184" height="54" rx="2" class="sp-blk sp-blk--rule" />
+      <text x="370" y="205" text-anchor="middle" class="sp-blk-k sp-blk-k--rule">PLAN BASE</text>
+      <text x="370" y="222" text-anchor="middle" class="sp-blk-v">Plomería + Gas</text>
+
+      <text x="370" y="252" text-anchor="middle" class="sp-col-title">Tres rubros</text>
+      <text x="370" y="267" text-anchor="middle" class="sp-col-sub">Ej.: + Climatización</text>
+    </g>
+
+    <!-- =========================================================
+         COLUMNA 3 · TOPE CONFIGURADO (BASE + 2 EXTRAS + BLOQUEO)
+         ========================================================= -->
+    <g>
+      <!-- 5.º rubro bloqueado sobre el tope -->
+      <rect x="512" y="40" width="184" height="28" rx="2" class="sp-blocked" data-sp="blocked" />
+      <text x="604" y="57.5" text-anchor="middle" class="sp-blocked-txt">✕ 5.º rubro bloqueado</text>
+
+      <rect x="512" y="86" width="184" height="44" rx="2" class="sp-blk sp-blk--cyan" />
+      <rect x="512" y="86" width="184" height="44" rx="2" class="sp-blk-hi sp-blk-hi--cyan" data-sp="col-3" />
+      <text x="604" y="105" text-anchor="middle" class="sp-blk-k sp-blk-k--cyan">+2 EXTRA · TOPE</text>
+      <text x="604" y="120" text-anchor="middle" class="sp-blk-v">Electricidad</text>
+
+      <rect x="512" y="134" width="184" height="44" rx="2" class="sp-blk sp-blk--cyan" />
+      <text x="604" y="153" text-anchor="middle" class="sp-blk-k sp-blk-k--cyan">+1 CATEGORÍA EXTRA</text>
+      <text x="604" y="168" text-anchor="middle" class="sp-blk-v">Climatización</text>
+
+      <rect x="512" y="182" width="184" height="54" rx="2" class="sp-blk sp-blk--rule" />
+      <text x="604" y="205" text-anchor="middle" class="sp-blk-k sp-blk-k--rule">PLAN BASE</text>
+      <text x="604" y="222" text-anchor="middle" class="sp-blk-v">Plomería + Gas</text>
+
+      <text x="604" y="252" text-anchor="middle" class="sp-col-title">Tope configurado</text>
+      <text x="604" y="267" text-anchor="middle" class="sp-col-sub">Ej.: + Electricidad</text>
+    </g>
+
+    <!-- Barra inferior de fórmula -->
+    <rect x="18" y="282" width="704" height="28" rx="2" class="sp-formula-box" />
+    <rect x="18" y="282" width="4" height="28" rx="1" class="sp-formula-bar" />
+    <text x="32" y="299.5" class="sp-formula-k">FÓRMULA</text>
+    <text x="98" y="299.5" class="sp-formula-eq">total = montoBase + (catExtra × montoExtra)</text>
+    <text x="708" y="299.5" text-anchor="end" class="sp-formula-srv">RECALCULADO EN BACKEND</text>
+  </svg>
+  <figcaption class="figure__cap">
+    Estructura del abono · plan base escalable con tope anti-spam
+  </figcaption>
+</figure>
+
+<style>
+  .sp {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .sp svg {
+    width: 100%;
+    max-height: 36vh;
+    margin: auto;
+  }
+
+  .sp-panel {
+    fill: var(--paper-plate);
+    stroke: rgba(28, 71, 110, 0.28);
+    stroke-width: 1;
+  }
+
+  .sp-hd {
+    fill: var(--rule);
+  }
+
+  .sp-hd-title {
+    font-family: var(--mono);
+    font-size: 9.8px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    fill: #ffffff;
+  }
+
+  .sp-hd-tag {
+    font-family: var(--mono);
+    font-size: 8.6px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    fill: rgba(255, 255, 255, 0.85);
+  }
+
+  .sp-guides line {
+    stroke: var(--rule);
+    stroke-opacity: 0.09;
+    stroke-width: 0.8;
+  }
+
+  .sp-cap-line {
+    stroke: var(--mark-line);
+    stroke-width: 1.4;
+    stroke-dasharray: 5 4;
+  }
+
+  .sp-cap-lbl {
+    font-family: var(--mono);
+    font-size: 8.4px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    fill: var(--mark);
+  }
+
+  .sp-baseline {
+    stroke: var(--rule);
+    stroke-width: 1.4;
+  }
+
+  .sp-pill {
+    fill: var(--paper-card);
+    stroke-width: 1;
+  }
+
+  .sp-pill--rule {
+    stroke: rgba(28, 71, 110, 0.42);
+  }
+
+  .sp-pill--cyan {
+    stroke: rgba(11, 108, 130, 0.45);
+  }
+
+  .sp-pill-txt {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 700;
+  }
+
+  .sp-pill-txt--rule {
+    fill: var(--rule);
+  }
+
+  .sp-pill-txt--cyan {
+    fill: var(--cyan);
+  }
+
+  .sp-blk {
+    fill: var(--paper-card);
+    stroke-width: 1.2;
+  }
+
+  .sp-blk--rule {
+    stroke: var(--rule);
+  }
+
+  .sp-blk--cyan {
+    stroke: var(--cyan);
+    fill: color-mix(in srgb, var(--cyan) 6%, var(--paper-card));
+  }
+
+  .sp-blk-hi {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .sp-blk-hi--rule {
+    fill: color-mix(in srgb, var(--rule) 12%, transparent);
+    stroke: var(--rule);
+    stroke-width: 1.8;
+  }
+
+  .sp-blk-hi--cyan {
+    fill: color-mix(in srgb, var(--cyan) 12%, transparent);
+    stroke: var(--cyan);
+    stroke-width: 1.8;
+  }
+
+  .sp-blk-k {
+    font-family: var(--mono);
+    font-size: 8.8px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .sp-blk-k--rule {
+    fill: var(--rule);
+  }
+
+  .sp-blk-k--cyan {
+    fill: var(--cyan);
+  }
+
+  .sp-blk-v {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  .sp-blocked {
+    fill: color-mix(in srgb, var(--mark) 8%, var(--paper-card));
+    stroke: var(--mark-line);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 3;
+  }
+
+  .sp-blocked-txt {
+    font-family: var(--mono);
+    font-size: 9.6px;
+    font-weight: 700;
+    fill: var(--mark);
+  }
+
+  .sp-col-title {
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  .sp-col-sub {
+    font-family: var(--mono);
+    font-size: 9.2px;
+    fill: var(--ink-soft);
+  }
+
+  .sp-formula-box {
+    fill: var(--paper-card);
+    stroke: rgba(28, 71, 110, 0.3);
+    stroke-width: 1;
+  }
+
+  .sp-formula-bar {
+    fill: var(--mark);
+  }
+
+  .sp-formula-k {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    fill: var(--mark);
+  }
+
+  .sp-formula-eq {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  .sp-formula-srv {
+    font-family: var(--mono);
+    font-size: 8.6px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    fill: var(--cyan);
+  }
+</style>

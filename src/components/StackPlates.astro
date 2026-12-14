@@ -1,0 +1,357 @@
+---
+/**
+ * Tira decorativa de 8 placas técnicas del stack elegido (Slide 10 · `Stack.astro`).
+ * Agrupa las tecnologías por ecosistema: TypeScript (web y API), PostgreSQL y Dart (móvil).
+ */
+---
+
+<figure
+  class="figure st"
+  data-zoomable
+  data-diagram="stack-plates"
+  tabindex="0"
+  role="button"
+  aria-label="Ampliar lámina: Placas técnicas del stack elegido"
+>
+  <span class="zoom-hint" aria-hidden="true">⤢ Ampliar</span>
+  <svg
+    viewBox="0 0 1160 198"
+    role="img"
+    aria-label="Placas técnicas del stack MOFI: ecosistema TypeScript (TypeScript, Express 5, Prisma, Next 16, Astro), datos (PostgreSQL) y Dart móvil (Flutter, Cubit)."
+  >
+    <!-- Fondo plano técnico -->
+    <rect x="6" y="6" width="1148" height="186" rx="2" class="st-panel" />
+
+    <!-- =========================================================
+         LLAVES SUPERIORES DE ECOSISTEMA
+         ========================================================= -->
+    <!-- TypeScript · Web y API (placas 01..05: x=20..698) -->
+    <g>
+      <path d="M 20 39 V 32 H 698 V 39" class="st-bracket st-bracket--rule" />
+      <rect x="272" y="21" width="174" height="17" rx="1.5" class="st-bpill" />
+      <text x="359" y="32.5" text-anchor="middle" class="st-blbl st-blbl--rule">TYPESCRIPT · WEB Y API</text>
+    </g>
+
+    <!-- Datos (placa 06: x=724..850) -->
+    <g>
+      <path d="M 724 39 V 32 H 850 V 39" class="st-bracket st-bracket--cyan" />
+      <rect x="756" y="21" width="62" height="17" rx="1.5" class="st-bpill" />
+      <text x="787" y="32.5" text-anchor="middle" class="st-blbl st-blbl--cyan">DATOS</text>
+    </g>
+
+    <!-- Dart · Móvil (placas 07..08: x=876..1140) -->
+    <g>
+      <path d="M 876 39 V 32 H 1140 V 39" class="st-bracket st-bracket--mark" />
+      <rect x="944" y="21" width="128" height="17" rx="1.5" class="st-bpill" />
+      <text x="1008" y="32.5" text-anchor="middle" class="st-blbl st-blbl--mark">DART · MÓVIL</text>
+    </g>
+
+    <!-- =========================================================
+         8 PLACAS TÉCNICAS (126 × 130, y=48..178)
+         ========================================================= -->
+
+    <!-- 01 · TypeScript -->
+    <g>
+      <rect x="20" y="48" width="126" height="130" rx="2" class="st-card st-card--rule" />
+      <rect x="20" y="48" width="126" height="3.5" rx="1" class="st-top--rule" />
+      <text x="31" y="66" class="st-idx st-idx--rule">01</text>
+      <path d="M 134 59 H 139 V 64" class="st-tick" />
+      <!-- Ícono cuadrado TS -->
+      <g class="st-ico st-ico--rule">
+        <rect x="65" y="76" width="36" height="36" rx="2" />
+        <text x="83" y="101" text-anchor="middle" class="st-mono-glyph st-mono-glyph--rule">TS</text>
+      </g>
+      <text x="83" y="145" text-anchor="middle" class="st-name">TypeScript</text>
+      <text x="83" y="162" text-anchor="middle" class="st-role">LENGUAJE</text>
+    </g>
+
+    <!-- 02 · Express 5 -->
+    <g>
+      <rect x="158" y="48" width="126" height="130" rx="2" class="st-card st-card--rule" />
+      <rect x="158" y="48" width="126" height="3.5" rx="1" class="st-top--rule" />
+      <text x="169" y="66" class="st-idx st-idx--rule">02</text>
+      <path d="M 272 59 H 277 V 64" class="st-tick" />
+      <!-- Ícono pipeline / enrutador -->
+      <g class="st-ico st-ico--rule">
+        <circle cx="204" cy="94" r="4.5" />
+        <line x1="208.5" y1="94" x2="233" y2="94" />
+        <polyline points="227,88 234,94 227,100" />
+        <line x1="204" y1="81" x2="238" y2="81" class="st-ico-thin" />
+        <line x1="204" y1="107" x2="238" y2="107" class="st-ico-thin" />
+      </g>
+      <text x="221" y="145" text-anchor="middle" class="st-name">Express 5</text>
+      <text x="221" y="162" text-anchor="middle" class="st-role">API REST</text>
+    </g>
+
+    <!-- 03 · Prisma -->
+    <g>
+      <rect x="296" y="48" width="126" height="130" rx="2" class="st-card st-card--rule" />
+      <rect x="296" y="48" width="126" height="3.5" rx="1" class="st-top--rule" />
+      <text x="307" y="66" class="st-idx st-idx--rule">03</text>
+      <path d="M 410 59 H 415 V 64" class="st-tick" />
+      <!-- Ícono prisma geométrico -->
+      <g class="st-ico st-ico--rule">
+        <polygon points="359,75 341,106 361,113 376,105" />
+        <line x1="359" y1="75" x2="361" y2="113" class="st-ico-thin" />
+      </g>
+      <text x="359" y="145" text-anchor="middle" class="st-name">Prisma</text>
+      <text x="359" y="162" text-anchor="middle" class="st-role">ORM · TIPOS</text>
+    </g>
+
+    <!-- 04 · Next 16 -->
+    <g>
+      <rect x="434" y="48" width="126" height="130" rx="2" class="st-card st-card--rule" />
+      <rect x="434" y="48" width="126" height="3.5" rx="1" class="st-top--rule" />
+      <text x="445" y="66" class="st-idx st-idx--rule">04</text>
+      <path d="M 548 59 H 553 V 64" class="st-tick" />
+      <!-- Ícono círculo + N -->
+      <g class="st-ico st-ico--rule">
+        <circle cx="497" cy="94" r="18.5" />
+        <polyline points="490,103 490,85 506,106" />
+        <line x1="504" y1="85" x2="504" y2="96" />
+      </g>
+      <text x="497" y="145" text-anchor="middle" class="st-name">Next 16</text>
+      <text x="497" y="162" text-anchor="middle" class="st-role">PANEL ADMINISTRACIÓN</text>
+    </g>
+
+    <!-- 05 · Astro -->
+    <g>
+      <rect x="572" y="48" width="126" height="130" rx="2" class="st-card st-card--rule" />
+      <rect x="572" y="48" width="126" height="3.5" rx="1" class="st-top--rule" />
+      <text x="583" y="66" class="st-idx st-idx--rule">05</text>
+      <path d="M 686 59 H 691 V 64" class="st-tick" />
+      <!-- Ícono Astro geométrico (A + llama) -->
+      <g class="st-ico st-ico--rule">
+        <path d="M 624 106 L 633 77 H 637 L 646 106" />
+        <line x1="628" y1="97" x2="642" y2="97" />
+        <path d="M 631 110 Q 635 117 639 110" class="st-ico-thin" />
+      </g>
+      <text x="635" y="145" text-anchor="middle" class="st-name">Astro</text>
+      <text x="635" y="162" text-anchor="middle" class="st-role">SITIO WEB</text>
+    </g>
+
+    <!-- 06 · PostgreSQL -->
+    <g>
+      <rect x="724" y="48" width="126" height="130" rx="2" class="st-card st-card--cyan" />
+      <rect x="724" y="48" width="126" height="3.5" rx="1" class="st-top--cyan" />
+      <text x="735" y="66" class="st-idx st-idx--cyan">06</text>
+      <path d="M 838 59 H 843 V 64" class="st-tick st-tick--cyan" />
+      <!-- Ícono cilindro base de datos -->
+      <g class="st-ico st-ico--cyan">
+        <ellipse cx="787" cy="81" rx="16" ry="5.5" />
+        <path d="M 771 81 V 107 C 771 110.5 803 110.5 803 107 V 81" />
+        <path d="M 771 94 C 771 97.5 803 97.5 803 94" class="st-ico-thin" />
+      </g>
+      <text x="787" y="145" text-anchor="middle" class="st-name">PostgreSQL</text>
+      <text x="787" y="162" text-anchor="middle" class="st-role st-role--cyan">BASE DE DATOS</text>
+    </g>
+
+    <!-- 07 · Flutter -->
+    <g>
+      <rect x="876" y="48" width="126" height="130" rx="2" class="st-card st-card--mark" />
+      <rect x="876" y="48" width="126" height="3.5" rx="1" class="st-top--mark" />
+      <text x="887" y="66" class="st-idx st-idx--mark">07</text>
+      <path d="M 990 59 H 995 V 64" class="st-tick st-tick--mark" />
+      <!-- Ícono Flutter doble chevrón -->
+      <g class="st-ico st-ico--mark">
+        <polygon points="942,76 924,94 930,100 954,76" />
+        <polygon points="942,95 933,104 942,113 953,113 944,104 953,95" />
+      </g>
+      <text x="939" y="145" text-anchor="middle" class="st-name">Flutter</text>
+      <text x="939" y="162" text-anchor="middle" class="st-role st-role--mark">APP MÓVIL</text>
+    </g>
+
+    <!-- 08 · Cubit -->
+    <g>
+      <rect x="1014" y="48" width="126" height="130" rx="2" class="st-card st-card--mark" />
+      <rect x="1014" y="48" width="126" height="3.5" rx="1" class="st-top--mark" />
+      <text x="1025" y="66" class="st-idx st-idx--mark">08</text>
+      <path d="M 1128 59 H 1133 V 64" class="st-tick st-tick--mark" />
+      <!-- Ícono cubo isométrico de estado -->
+      <g class="st-ico st-ico--mark">
+        <polygon points="1077,76 1094,85.5 1094,104.5 1077,114 1060,104.5 1060,85.5" />
+        <polyline points="1060,85.5 1077,95 1094,85.5" class="st-ico-thin" />
+        <line x1="1077" y1="95" x2="1077" y2="114" class="st-ico-thin" />
+      </g>
+      <text x="1077" y="145" text-anchor="middle" class="st-name">Cubit</text>
+      <text x="1077" y="162" text-anchor="middle" class="st-role st-role--mark">MANEJO DE ESTADO</text>
+    </g>
+  </svg>
+  <figcaption class="figure__cap">
+    Stack elegido · 8 piezas en 2 lenguajes sobre PostgreSQL
+  </figcaption>
+</figure>
+
+<style>
+  .st svg {
+    width: 100%;
+    max-height: 22vh;
+    margin: auto;
+  }
+
+  .st-panel {
+    fill: var(--paper-plate);
+    stroke: rgba(28, 71, 110, 0.28);
+    stroke-width: 1;
+  }
+
+  .st-bracket {
+    fill: none;
+    stroke-width: 1.2;
+  }
+
+  .st-bracket--rule {
+    stroke: rgba(28, 71, 110, 0.45);
+  }
+
+  .st-bracket--cyan {
+    stroke: rgba(11, 108, 130, 0.55);
+  }
+
+  .st-bracket--mark {
+    stroke: rgba(162, 57, 15, 0.52);
+  }
+
+  .st-bpill {
+    fill: var(--paper-plate);
+  }
+
+  .st-blbl {
+    font-family: var(--mono);
+    font-size: 8.6px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .st-blbl--rule {
+    fill: var(--rule);
+  }
+
+  .st-blbl--cyan {
+    fill: var(--cyan);
+  }
+
+  .st-blbl--mark {
+    fill: var(--mark);
+  }
+
+  .st-card {
+    fill: var(--paper-card);
+    stroke-width: 1;
+  }
+
+  .st-card--rule {
+    stroke: rgba(28, 71, 110, 0.34);
+  }
+
+  .st-card--cyan {
+    stroke: rgba(11, 108, 130, 0.44);
+  }
+
+  .st-card--mark {
+    stroke: rgba(162, 57, 15, 0.38);
+  }
+
+  .st-top--rule {
+    fill: var(--rule);
+  }
+
+  .st-top--cyan {
+    fill: var(--cyan);
+  }
+
+  .st-top--mark {
+    fill: var(--mark);
+  }
+
+  .st-idx {
+    font-family: var(--mono);
+    font-size: 8.8px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .st-idx--rule {
+    fill: var(--rule);
+  }
+
+  .st-idx--cyan {
+    fill: var(--cyan);
+  }
+
+  .st-idx--mark {
+    fill: var(--mark);
+  }
+
+  .st-tick {
+    fill: none;
+    stroke: rgba(28, 71, 110, 0.32);
+    stroke-width: 1;
+  }
+
+  .st-tick--cyan {
+    stroke: rgba(11, 108, 130, 0.4);
+  }
+
+  .st-tick--mark {
+    stroke: rgba(162, 57, 15, 0.36);
+  }
+
+  .st-ico {
+    fill: none;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .st-ico--rule {
+    stroke: var(--rule);
+  }
+
+  .st-ico--cyan {
+    stroke: var(--cyan);
+  }
+
+  .st-ico--mark {
+    stroke: var(--mark);
+  }
+
+  .st-ico-thin {
+    stroke-width: 1.25;
+    opacity: 0.72;
+  }
+
+  .st-mono-glyph {
+    font-family: var(--mono);
+    font-size: 16px;
+    font-weight: 700;
+    stroke: none;
+  }
+
+  .st-mono-glyph--rule {
+    fill: var(--rule);
+  }
+
+  .st-name {
+    font-family: var(--sans);
+    font-size: 13.6px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  .st-role {
+    font-family: var(--mono);
+    font-size: 7.4px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    fill: var(--ink-soft);
+  }
+
+  .st-role--cyan {
+    fill: var(--cyan);
+  }
+
+  .st-role--mark {
+    fill: var(--mark);
+  }
+</style>
