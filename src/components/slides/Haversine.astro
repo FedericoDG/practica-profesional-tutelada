@@ -24,7 +24,6 @@ import HaversineFigure from '../HaversineFigure.astro';
         <p class="card__kicker">Por qué lo descartamos</p>
         <ul class="list">
           <li>No usa índice: hay que <strong>traer los perfiles</strong> y descartar en memoria.</li>
-          <li>La misma regla escrita en API y en aplicación se desincroniza.</li>
           <li>Ordenar y paginar exige calcular todas las distancias antes.</li>
           <li>Esfera ideal: se rompe en el antimeridiano y en los polos.</li>
         </ul>
@@ -36,7 +35,6 @@ import HaversineFigure from '../HaversineFigure.astro';
           <li>Filtrar por distancia <strong>dentro de la base</strong>, sin traer toda la tabla a memoria.</li>
           <li>Contar con un <strong>índice espacial</strong> que escale al crecer los perfiles.</li>
           <li>Combinar orden, paginación y filtros en una sola consulta.</li>
-          <li>Una única fuente de verdad en el servidor, sin duplicar lógica en el móvil.</li>
         </ul>
       </div>
     </div>

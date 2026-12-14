@@ -5669,12 +5669,8 @@ function animateComplexityFigure(
   }
 
   function yLog(x: number): number {
-    if (x <= 90) {
-      const t = (-24 + Math.sqrt(576 + 80 * Math.max(0, x - 46))) / 40;
-      const u = 1 - t;
-      return u * u * 154 + 2 * u * t * 134 + t * t * 131;
-    }
-    return 131 - 5 * ((x - 90) / 252);
+    const u = Math.max(0, Math.min(1, (x - 46) / 296));
+    return 154 - 50 * (Math.log(1 + 9 * u) / Math.LN10);
   }
 
   function updateScanner(x: number) {
