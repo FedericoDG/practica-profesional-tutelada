@@ -7064,16 +7064,16 @@ function animateHeroStoryboard(
   const arc2 = q<SVGPathElement>('[data-hs="arc-2"]');
   const pin = q<SVGGElement>('[data-hs="pin"]');
   const pinRing = q<SVGCircleElement>('[data-hs="pin-ring"]');
-  const badge = q<SVGGElement>('[data-hs="badge"]');
-  const badgeRing = q<SVGCircleElement>('[data-hs="badge-ring"]');
-  const check = q<SVGPathElement>('[data-hs="check"]');
+  const client = q<SVGGElement>('[data-hs="client"]');
+  const armL = q<SVGPathElement>('[data-hs="arm-l"]');
+  const armR = q<SVGPathElement>('[data-hs="arm-r"]');
+  const wrench = q<SVGGElement>('[data-hs="wrench"]');
   const seal = q<SVGGElement>('[data-hs="seal"]');
   const sealRing = q<SVGCircleElement>('[data-hs="seal-ring"]');
   const stars = [1, 2, 3, 4, 5]
     .map((n) => q<SVGPolygonElement>(`[data-hs="star-${n}"]`))
     .filter((el): el is SVGPolygonElement => el !== null);
 
-  const checkLen = check?.getTotalLength?.() || 24;
   const allAnimated: Element[] = [
     ...glows,
     drop,
@@ -7083,9 +7083,10 @@ function animateHeroStoryboard(
     arc2,
     pin,
     pinRing,
-    badge,
-    badgeRing,
-    check,
+    client,
+    armL,
+    armR,
+    wrench,
     seal,
     sealRing,
     ...stars,
@@ -7103,9 +7104,10 @@ function animateHeroStoryboard(
     if (arc2) gsap.set(arc2, { opacity: 0.75, scale: 1, transformOrigin: '50% 50%' });
     if (pin) gsap.set(pin, { scale: 1, transformOrigin: '50% 50%' });
     if (pinRing) gsap.set(pinRing, { opacity: 0, scale: 1, transformOrigin: '50% 50%' });
-    if (badge) gsap.set(badge, { scale: 1, transformOrigin: '50% 50%' });
-    if (badgeRing) gsap.set(badgeRing, { opacity: 0, scale: 1, transformOrigin: '50% 50%' });
-    if (check) gsap.set(check, { strokeDasharray: checkLen, strokeDashoffset: 0 });
+    if (client) gsap.set(client, { y: 0 });
+    if (armL) gsap.set(armL, { rotation: 0, transformOrigin: '100% 0%' });
+    if (armR) gsap.set(armR, { rotation: 0, transformOrigin: '0% 0%' });
+    if (wrench) gsap.set(wrench, { rotation: 0, transformOrigin: '80% 20%' });
     if (seal) gsap.set(seal, { scale: 1, transformOrigin: '50% 50%' });
     if (sealRing) gsap.set(sealRing, { opacity: 0, scale: 1, transformOrigin: '50% 50%' });
     if (stars.length) gsap.set(stars, { opacity: 1, scale: 1, transformOrigin: '50% 50%' });
@@ -7214,7 +7216,7 @@ function animateHeroStoryboard(
       );
     }
 
-    // 3. Card 03 (3.8s - 5.6s): door verification check draws + pulse
+    // 3. Card 03 (3.8s - 5.6s): wrench tightens pipe -> client raises arms and hops with joy
     const g3 = q<SVGRectElement>('[data-hs="glow-3"]');
     if (g3) {
       tl.to(g3, { opacity: 0.65, duration: 0.25, ease: 'power2.out' }, 3.8).to(
@@ -7223,28 +7225,25 @@ function animateHeroStoryboard(
         5.25,
       );
     }
-    if (badge) {
-      tl.to(badge, { scale: 1.12, duration: 0.18, ease: 'power2.out' }, 3.92).to(
-        badge,
-        { scale: 1, duration: 0.26, ease: 'back.out(2)' },
-        4.1,
-      );
+    if (wrench) {
+      tl.to(wrench, { rotation: -14, duration: 0.2, transformOrigin: '80% 20%', ease: 'power2.out' }, 3.86)
+        .to(wrench, { rotation: 10, duration: 0.2, ease: 'power1.inOut' }, 4.06)
+        .to(wrench, { rotation: -6, duration: 0.15, ease: 'power1.inOut' }, 4.26)
+        .to(wrench, { rotation: 0, duration: 0.15, ease: 'power2.out' }, 4.41);
     }
-    if (check) {
-      tl.fromTo(
-        check,
-        { strokeDasharray: checkLen, strokeDashoffset: checkLen },
-        { strokeDashoffset: 0, duration: 0.45, ease: 'power2.out' },
-        3.98,
-      );
+    if (armL) {
+      tl.to(armL, { rotation: 110, duration: 0.18, transformOrigin: '100% 0%', ease: 'back.out(1.7)' }, 4.54)
+        .to(armL, { rotation: 0, duration: 0.22, ease: 'power2.inOut' }, 5.32);
     }
-    if (badgeRing) {
-      tl.fromTo(
-        badgeRing,
-        { opacity: 0.8, scale: 0.9, transformOrigin: '50% 50%' },
-        { opacity: 0, scale: 1.8, duration: 0.65, ease: 'power2.out' },
-        4.0,
-      );
+    if (armR) {
+      tl.to(armR, { rotation: -110, duration: 0.18, transformOrigin: '0% 0%', ease: 'back.out(1.7)' }, 4.54)
+        .to(armR, { rotation: 0, duration: 0.22, ease: 'power2.inOut' }, 5.32);
+    }
+    if (client) {
+      tl.to(client, { y: -11, duration: 0.18, ease: 'power2.out' }, 4.58)
+        .to(client, { y: 0, duration: 0.2, ease: 'power2.in' }, 4.76)
+        .to(client, { y: -9, duration: 0.16, ease: 'power2.out' }, 4.96)
+        .to(client, { y: 0, duration: 0.18, ease: 'power2.in' }, 5.12);
     }
 
     // 4. Card 04 (5.7s - 7.5s): seal pulse + sequential stars

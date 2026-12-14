@@ -31,7 +31,7 @@ import { kickerNumber } from '../../data/slides';
           <td class="mono-cell">30 % · 15 % hasta USD 1 M/año · 15 % en suscripciones desde el mes 13</td>
         </tr>
         <tr>
-          <td>Google Play Store</td>
+          <td>Play Store</td>
           <td>La facturación de Play Store es obligatoria para bienes y servicios digitales.</td>
           <td class="mono-cell">15 % hasta USD 1 M/año · 30 % arriba · 15 % en suscripciones</td>
         </tr>
@@ -42,19 +42,31 @@ import { kickerNumber } from '../../data/slides';
   <div class="split cols">
     <TiendasChart />
 
-    <div class="card card--anchor">
-      <p class="card__kicker">La salida permitida</p>
-      <ul class="list">
-        <li>Sin botones ni enlaces de cobro dentro de la aplicación móvil.</li>
-        <li>El alta y el pago ocurren en <strong>nuestro sitio web</strong>, con aviso previo por correo electrónico.</li>
-        <li>La aplicación solo refleja el estado de la suscripción, cumpliendo las políticas de ambas tiendas.</li>
-      </ul>
+    <div class="stack">
+      <div class="card card--anchor">
+        <p class="card__kicker">La salida permitida</p>
+        <ul class="list">
+          <li>Sin botones ni enlaces de cobro dentro de la aplicación móvil.</li>
+          <li>El alta y el pago ocurren en <strong>nuestro sitio web</strong>, con aviso previo por correo electrónico.</li>
+          <li>La aplicación solo refleja el estado de la suscripción, cumpliendo las políticas de ambas tiendas.</li>
+        </ul>
+      </div>
+
+      <div class="card card--sunk">
+        <p class="card__kicker">Qué resignamos y qué ganamos</p>
+        <h3 class="card__title">Conversión vs. comisión</h3>
+        <p class="card__text">
+          Salir al navegador y volver suma fricción en el alta, pero evita el
+          15–30 % de Apple y Google: solo se paga la comisión de Mercado Pago
+          (~5 % con IVA).
+        </p>
+      </div>
     </div>
   </div>
 
-  <p class="note">
-    Cumplimos las políticas separando responsabilidades: la aplicación móvil
-    informa el estado y el sitio web gestiona el cobro, monitoreando cambios
-    normativos en cada actualización.
+  <p class="note note--ink">
+    <strong>Cómo se sincroniza:</strong> enlace por correo → cobro en el sitio
+    web (Mercado Pago) → webhook con secreto re-verificado contra la API de MP →
+    estado actualizado en vivo en la aplicación por socket.
   </p>
 </Slide>
