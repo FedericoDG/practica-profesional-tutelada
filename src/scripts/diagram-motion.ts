@@ -3309,14 +3309,14 @@ function animateArchDiagram(
 ): DiagramMotionHandle {
   const q = <T extends Element>(sel: string) => svg.querySelector<T>(sel);
 
-  const appNginx = q<SVGPathElement>('[data-ad="app-nginx"]');
-  const webNginx = q<SVGPathElement>('[data-ad="web-nginx"]');
-  const adminNginx = q<SVGPathElement>('[data-ad="admin-nginx"]');
-  const nginxApi = q<SVGPathElement>('[data-ad="nginx-api"]');
-  const apiNeon = q<SVGPathElement>('[data-ad="api-neon"]');
-  const apiMp = q<SVGPathElement>('[data-ad="api-mp"]');
-  const mpApi = q<SVGPathElement>('[data-ad="mp-api"]');
-  const apiR2 = q<SVGPathElement>('[data-ad="api-r2"]');
+  const appNginx = q<SVGPathElement>('[data-arch="app-nginx"]');
+  const webNginx = q<SVGPathElement>('[data-arch="web-nginx"]');
+  const adminNginx = q<SVGPathElement>('[data-arch="admin-nginx"]');
+  const nginxApi = q<SVGPathElement>('[data-arch="nginx-api"]');
+  const apiNeon = q<SVGPathElement>('[data-arch="api-neon"]');
+  const apiMp = q<SVGPathElement>('[data-arch="api-mp"]');
+  const mpApi = q<SVGPathElement>('[data-arch="mp-api"]');
+  const apiR2 = q<SVGPathElement>('[data-arch="api-r2"]');
 
   const allStreams = [
     appNginx,
