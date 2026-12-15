@@ -62,7 +62,7 @@ export function slideMeta(id: string): SlideMeta {
 export const project = {
   name: 'MOFI',
   longName: 'Mercado de Oficios',
-  claim: 'Aplicación para conseguir profesionales que resuelvan problemas del hogar.',
+  claim: 'Aplicación para encontrar profesionales que resuelvan problemas del hogar.',
   chair: 'Práctica Profesional Tutelada',
   professor: 'Lic. Viviana Gasull',
   career: 'Tecnicatura Universitaria en Desarrollo de Software',
