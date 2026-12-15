@@ -23,7 +23,7 @@ const labels: Record<SlideKind, string> = {
 ---
 
 <section
-  class="slide"
+  class:list={['slide', { 'is-active': n === 1 }]}
   id={id}
   data-slide
   aria-roledescription="diapositiva"

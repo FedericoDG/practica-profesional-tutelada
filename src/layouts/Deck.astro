@@ -1,6 +1,8 @@
 ---
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/jetbrains-mono';
+import spaceGroteskLatin from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import jetbrainsMonoLatin from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
 import '../styles/blueprint.css';
 
 import { slides, totalSlides } from '../data/slides';
@@ -34,6 +36,8 @@ const drawerGroups = [
       content="Presentación de MOFI, Mercado de Oficios: decisiones técnicas y de producto de una aplicación real para encontrar profesionales que resuelvan problemas del hogar. Práctica Profesional Tutelada, Tecnicatura Universitaria en Desarrollo de Software, Universidad de La Punta."
     />
     <meta name="theme-color" content="#f4f2ea" />
+    <link rel="preload" href={spaceGroteskLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={jetbrainsMonoLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
@@ -46,6 +50,44 @@ const drawerGroups = [
         <slot />
       </div>
     </main>
+
+    <script is:inline>
+      (function () {
+        var slides = document.querySelectorAll('[data-slide]');
+        var m = /^#\/(\d+)$/.exec(window.location.hash);
+        if (m) {
+          var n = parseInt(m[1], 10);
+          if (n > 1 && slides[n - 1]) {
+            if (slides[0]) slides[0].classList.remove('is-active');
+            slides[n - 1].classList.add('is-active');
+          }
+        }
+        if (window.matchMedia('(max-width: 700px)').matches) return;
+        var bodies = [];
+        for (var k = 0; k < slides.length; k += 1) {
+          var b = slides[k].querySelector('.sheet__body');
+          if (b) bodies.push(b);
+        }
+        var desborda = function () {
+          for (var j = 0; j < bodies.length; j += 1) {
+            if (bodies[j].scrollHeight - bodies[j].clientHeight > 2) return true;
+          }
+          return false;
+        };
+        if (!desborda()) return;
+        var root = document.documentElement;
+        var base = parseFloat(getComputedStyle(root).fontSize);
+        var lo = base * 0.7;
+        var hi = base;
+        for (var i = 0; i < 7; i += 1) {
+          var mid = (lo + hi) * 0.5;
+          root.style.fontSize = mid.toFixed(2) + 'px';
+          if (desborda()) hi = mid;
+          else lo = mid;
+        }
+        root.style.fontSize = lo.toFixed(2) + 'px';
+      })();
+    </script>
 
     <div class="drawer-backdrop" data-drawer-backdrop aria-hidden="true"></div>
     <aside
@@ -603,12 +645,12 @@ const drawerGroups = [
         { passive: true },
       );
 
-      // Enlace profundo: #/N entra directo, sin animación desde la portada.
+      // Enlace profundo: #/N entra directo; la portada inicial tambien se muestra armada sin re-animar bloques.
       const fromHash = Number(window.location.hash.replace('#/', ''));
       if (Number.isInteger(fromHash) && fromHash >= 1) {
         go(fromHash - 1, { hash: false, force: true, instant: true, from: null });
       } else {
-        go(0, { hash: false, force: true, from: null });
+        go(0, { hash: false, force: true, instant: true, from: null });
       }
 
       window.addEventListener('hashchange', () => {
@@ -618,7 +660,7 @@ const drawerGroups = [
 
       // Ajuste de escala medido: la formula vw/vh acierta en las proporciones
       // típicas, pero en ventanas intermedias el texto envuelve de más y la
-      // lámina se desborda. Acá se baja la raíz en pasos hasta que entra.
+      // lámina se desborda. Búsqueda binaria en 7 pasos para evitar reflows en cadena.
       const rootEl = document.documentElement;
       let fitTimer = 0;
 
@@ -636,14 +678,17 @@ const drawerGroups = [
           return;
         }
         rootEl.style.fontSize = '';
-        let size = parseFloat(getComputedStyle(rootEl).fontSize);
-        const piso = size * 0.7;
-        let pasos = 0;
-        while (desborda() && size > piso && pasos < 40) {
-          size -= 0.3;
-          rootEl.style.fontSize = size + 'px';
-          pasos += 1;
+        if (!desborda()) return;
+        const base = parseFloat(getComputedStyle(rootEl).fontSize);
+        let lo = base * 0.7;
+        let hi = base;
+        for (let i = 0; i < 7; i += 1) {
+          const mid = (lo + hi) * 0.5;
+          rootEl.style.fontSize = mid.toFixed(2) + 'px';
+          if (desborda()) hi = mid;
+          else lo = mid;
         }
+        rootEl.style.fontSize = lo.toFixed(2) + 'px';
       }
 
       window.addEventListener('resize', () => {
@@ -652,9 +697,18 @@ const drawerGroups = [
       });
 
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(ajustarEscala);
+        let fontsDone = false;
+        const fallback = window.setTimeout(() => {
+          if (!fontsDone) ajustarEscala();
+        }, 180);
+        document.fonts.ready.then(() => {
+          fontsDone = true;
+          window.clearTimeout(fallback);
+          ajustarEscala();
+        });
+      } else {
+        requestAnimationFrame(ajustarEscala);
       }
-      requestAnimationFrame(ajustarEscala);
 
       // Gancho mínimo para las herramientas de verificación (capturas y medición).
       (window as Window & { __deck?: { go: (n: number) => void; fit: () => void } }).__deck = {
