@@ -7602,6 +7602,85 @@ function animatePricingComparison(
   return { kill: reset };
 }
 
+/**
+ * Progressive onboarding comparison (Slide 03 · `OnboardingCompare.astro`):
+ * Steps softly through MOFI's entry tag, 3 progressive stages, and connectors.
+ */
+function animateOnboardingCompare(
+  svg: SVGSVGElement,
+  opts: DiagramMotionOptions,
+): DiagramMotionHandle {
+  const q = <T extends Element>(sel: string) => svg.querySelector<T>(sel);
+
+  const steps = [
+    q<SVGRectElement>('[data-oc="step-0"]'),
+    q<SVGRectElement>('[data-oc="step-1"]'),
+    q<SVGRectElement>('[data-oc="step-2"]'),
+    q<SVGRectElement>('[data-oc="step-3"]'),
+  ];
+  const s0 = q<SVGPathElement>('[data-oc="s0"]');
+  const s1 = q<SVGPathElement>('[data-oc="s1"]');
+  const s2 = q<SVGPathElement>('[data-oc="s2"]');
+
+  const allSteps = steps.filter((el): el is SVGRectElement => el !== null);
+  const streams = [s0, s1, s2].filter((el): el is SVGPathElement => el !== null);
+
+  const OC_OFFSET = 32;
+  let waveTl: gsap.core.Timeline | null = null;
+  let startDelayCall: gsap.core.Tween | null = null;
+
+  function resetEffects() {
+    if (allSteps.length) gsap.set(allSteps, { opacity: 0 });
+    streams.forEach((s) => resetFlowStream(s, OC_OFFSET));
+  }
+
+  function reset() {
+    if (startDelayCall) {
+      startDelayCall.kill();
+      startDelayCall = null;
+    }
+    if (waveTl) {
+      waveTl.kill();
+      waveTl = null;
+    }
+    if (allSteps.length) gsap.killTweensOf(allSteps);
+    if (streams.length) gsap.killTweensOf(streams);
+    resetEffects();
+  }
+
+  reset();
+
+  const initialDelay = opts.instant ? 0.9 : (opts.delay ?? 0.55);
+  startDelayCall = gsap.delayedCall(initialDelay, () => {
+    startDelayCall = null;
+    const tl = gsap.timeline({
+      repeat: -1,
+      repeatDelay: 2.8,
+      onRepeat: resetEffects,
+    });
+    waveTl = tl;
+
+    const pulseStep = (el: SVGRectElement | null, at: number, hold = 0.72) => {
+      if (!el) return;
+      tl.to(el, { opacity: 1, duration: 0.22, ease: 'power2.out' }, at).to(
+        el,
+        { opacity: 0, duration: 0.3, ease: 'power1.inOut' },
+        at + hold,
+      );
+    };
+
+    pulseStep(steps[0], 0, 0.62);
+    addFlowArrowPulse(tl, s0, 0.68, 0.4, OC_OFFSET);
+    pulseStep(steps[1], 1.02);
+    addFlowArrowPulse(tl, s1, 1.78, 0.45, OC_OFFSET);
+    pulseStep(steps[2], 2.2);
+    addFlowArrowPulse(tl, s2, 2.96, 0.45, OC_OFFSET);
+    pulseStep(steps[3], 3.38);
+  });
+
+  return { kill: reset };
+}
+
 const REGISTRY: Record<string, DiagramAnimator> = {
   'mobile-screens': animateMobileScreens,
   'hero-neighborhood': animateHeroNeighborhood,
@@ -7631,6 +7710,7 @@ const REGISTRY: Record<string, DiagramAnimator> = {
   'debt-order': animateDebtOrder,
   'subscription-pricing': animateSubscriptionPricing,
   'pricing-comparison': animatePricingComparison,
+  'onboarding-compare': animateOnboardingCompare,
 };
 
 export function hasCustomDiagramMotion(figureEl: Element): boolean {

@@ -1,40 +1,40 @@
 ---
 import Slide from '../Slide.astro';
-import RolesBridge from '../RolesBridge.astro';
+import OnboardingCompare from '../OnboardingCompare.astro';
 ---
 
 <Slide id="propuesta" matter="Qué construimos">
   <div class="stack">
     <p class="kicker">Qué es MOFI</p>
-    <h2 class="pull">Una aplicación, dos roles.</h2>
+    <h2 class="pull">Una aplicación, sin fricción: todos nacen clientes.</h2>
     <p class="lede">
-      Clientes y profesionales comparten una misma aplicación móvil: los
-      clientes buscan y eligen sin costo, y los profesionales se verifican y se
-      suscriben para tener visibilidad.
+      Mientras apps similares obligan a elegir rol y completar formularios
+      eternos antes de ver nada, en MOFI se explora sin cuenta, todo usuario
+      registrado es cliente y quien ofrece un oficio solo suma unos pasos más.
     </p>
   </div>
 
   <div class="cols cols-3">
     <article class="card">
-      <p class="card__kicker">Rol 01</p>
-      <h3 class="card__title">Cliente</h3>
+      <p class="card__kicker">Base común · Cliente</p>
+      <h3 class="card__title">Todo usuario registrado es cliente</h3>
       <ul class="list">
-        <li>Busca por <strong>categoría</strong> y por <strong>cercanía</strong>.</li>
-        <li>Abre un chat 1:1 con el profesional.</li>
-        <li>Acepta una propuesta de visita y entrega un código una vez realizada.</li>
-        <li>Califica la visita y deja una reseña.</li>
+        <li>Abre la aplicación y <strong>explora sin iniciar sesión</strong>.</li>
+        <li>Alta liviana recién al chatear: <strong>todos entran como clientes</strong>.</li>
+        <li>Sin elegir rol de antemano ni completar formularios eternos.</li>
+        <li>Acuerda la visita, entrega el código y deja su reseña.</li>
       </ul>
-      <p class="card__meta">No paga: el trabajo se acuerda en el chat</p>
+      <p class="card__meta">Gratis · acceso inmediato sin muros</p>
     </article>
 
     <article class="card">
-      <p class="card__kicker">Rol 02</p>
-      <h3 class="card__title">Profesional</h3>
+      <p class="card__kicker">Extensión · Profesional</p>
+      <h3 class="card__title">Un cliente que suma su oficio</h3>
       <ul class="list">
+        <li><strong>Sigue siendo cliente</strong>; solo completa unos pasos extra para ofrecer servicios.</li>
         <li>Se verifica con <strong>DNI</strong> y acepta una declaración jurada.</li>
-        <li>Define sus categorías y radio de acción.</li>
-        <li>Mantiene una suscripción para aparecer en búsquedas.</li>
-        <li>Propone la visita y la cierra con el código del cliente.</li>
+        <li>Define categorías, radio de acción y mantiene su suscripción.</li>
+        <li>Propone la visita y la cierra con el código presencial.</li>
       </ul>
       <p class="card__meta">Paga por visibilidad, no por contacto</p>
     </article>
@@ -51,34 +51,7 @@ import RolesBridge from '../RolesBridge.astro';
     </article>
   </div>
 
-  <RolesBridge />
-
-  <div class="stack stack--tight">
-    <p class="kicker kicker--ink">Tres piezas, un sistema</p>
-    <div class="piezas">
-      <div class="pieza">
-        <span class="pieza__n">01</span>
-        <div class="pieza__body">
-          <strong>Aplicación móvil</strong>
-          <span>Cliente y profesional en la misma aplicación.</span>
-        </div>
-      </div>
-      <div class="pieza">
-        <span class="pieza__n">02</span>
-        <div class="pieza__body">
-          <strong>Sitio web</strong>
-          <span>Landing promocional y cobro de la suscripción.</span>
-        </div>
-      </div>
-      <div class="pieza">
-        <span class="pieza__n">03</span>
-        <div class="pieza__body">
-          <strong>Panel admin</strong>
-          <span>DNI, suscripciones, reportes y operación.</span>
-        </div>
-      </div>
-    </div>
-  </div>
+  <OnboardingCompare />
 
   <p class="note">
     <strong>Decisión temprana:</strong> el dinero del trabajo <strong>nunca</strong> pasa
@@ -86,58 +59,3 @@ import RolesBridge from '../RolesBridge.astro';
     resolver disputas, ni asumir responsabilidad por una obra mal hecha.
   </p>
 </Slide>
-
-<style>
-  .piezas {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1px;
-    border: 1px solid rgba(28, 71, 110, 0.36);
-    border-top: 2px solid var(--rule);
-    background: rgba(28, 71, 110, 0.22);
-    box-shadow: 3px 3px 0 rgba(28, 71, 110, 0.08);
-  }
-
-  .pieza {
-    display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
-    padding: 0.44rem 0.64rem;
-    background: var(--paper-card);
-  }
-
-  .pieza__n {
-    font-family: var(--mono);
-    font-size: var(--fs-mono);
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--mark);
-    flex: 0 0 auto;
-  }
-
-  @media print {
-    .piezas {
-      box-shadow: none;
-    }
-  }
-
-  .pieza__body {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.15rem 0.45rem;
-    font-size: var(--fs-small);
-    line-height: 1.35;
-    color: var(--ink-mid);
-  }
-
-  .pieza__body strong {
-    color: var(--ink);
-  }
-
-  @media (max-width: 620px) {
-    .piezas {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-</style>
