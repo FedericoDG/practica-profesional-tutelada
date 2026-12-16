@@ -1,68 +1,64 @@
 ---
 import Slide from '../Slide.astro';
 import SubscriptionPricing from '../SubscriptionPricing.astro';
-import PricingComparison from '../PricingComparison.astro';
+import ComerciosMap from '../ComerciosMap.astro';
 import { kickerNumber } from '../../data/slides';
 ---
 
-<Slide id="negocio" matter="Suscripción base + extras">
+<Slide id="negocio" matter="Modelo de negocio">
   <div class="stack">
     <p class="kicker">Idea del equipo · {kickerNumber('negocio')}</p>
-    <h2 class="pull">Modelo de negocio: suscripción mensual con categorías adicionales.</h2>
+    <h2 class="pull">Modelo de negocio: suscripción de profesionales y comercios en el mapa.</h2>
     <p class="lede">
-      El profesional paga un abono fijo por visibilidad: plan base con rubros
-      incluidos y un adicional escalable por categoría extra, sin comisiones por
-      trabajo.
+      Dos vías de ingreso sin comisiones por trabajo: el abono mensual de
+      profesionales como base del sistema y el espacio en mapa para comercios
+      locales del rubro.
     </p>
   </div>
 
   <div class="cols cols-3">
     <div class="card card--anchor">
-      <p class="card__kicker">Modelo escalable</p>
+      <p class="card__kicker">Vía principal · Profesionales</p>
       <h3 class="card__title">Plan base + categorías extra</h3>
       <p class="card__text">
-        El abono incluye 2 rubros base y cobra un adicional por cada oficio extra,
-        hasta un tope que evita perfiles “todólogos”.
+        Abono mensual fijo (0% comisión por trabajo): incluye 2 rubros base y suma
+        un adicional por oficio extra hasta el tope anti-“todólogos”.
       </p>
-      <p class="card__meta">Total recalculado en servidor</p>
+      <p class="card__meta">Total recalculado en servidor · configurable en panel</p>
     </div>
 
     <div class="card">
-      <p class="card__kicker">Prueba y cambios</p>
-      <h3 class="card__title">Prueba en backend y re-suscripción</h3>
+      <p class="card__kicker">Segunda vía · Comercios</p>
+      <h3 class="card__title">Comercios locales en radio de 10 km</h3>
       <p class="card__text">
-        Los días de prueba no dependen de Mercado Pago; si vencen sin plan el
-        perfil se oculta solo, y sumar rubros exige nueva suscripción.
+        Ferreterías y sanitarios visibles con pago al día (abono manual de 1 a
+        24 meses desde el panel), galería, estado “abierto ahora” y contacto
+        directo.
       </p>
-      <p class="card__meta">Visibilidad sincronizada con el pago</p>
+      <p class="card__meta">Captación desde la app vía “Sumá tu comercio”</p>
     </div>
 
     <div class="card">
-      <p class="card__kicker">Métricas en tiempo real</p>
-      <h3 class="card__title">Indicadores en vivo en el panel</h3>
+      <p class="card__kicker">Control y métricas</p>
+      <h3 class="card__title">Prueba en backend y MRR en vivo</h3>
       <p class="card__text">
-        El panel calcula automáticamente el ingreso mensual recurrente (MRR), el
-        ticket promedio por profesional y la proyección mensual.
+        Los días de prueba no dependen de Mercado Pago (se oculta solo al
+        vencer); sumar rubros exige re-suscribirse. El panel ajusta precios y
+        calcula MRR y proyección.
       </p>
-      <p class="card__meta">Datos en vivo · sin planillas manuales</p>
+      <p class="card__meta">Sin despliegues para cambiar precios o topes</p>
     </div>
   </div>
 
   <div class="negocio-diagrams cols">
     <SubscriptionPricing />
-    <PricingComparison />
+    <ComerciosMap />
   </div>
-
-  <p class="note note--anchor">
-    <strong>Configuración en vivo:</strong> cupo base, precio mensual, valor por
-    categoría extra, tope máximo y días de prueba viven en la base de datos y se
-    ajustan desde el panel sin tocar código.
-  </p>
 </Slide>
 
 <style>
   .negocio-diagrams {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
     align-items: stretch;
   }
 

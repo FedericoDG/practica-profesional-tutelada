@@ -7681,6 +7681,85 @@ function animateOnboardingCompare(
   return { kill: reset };
 }
 
+/**
+ * 5-screen circuit diagram (Slide 04 · `CircuitFlow.astro`):
+ * Sequentially highlights the 5 steps (Buscar -> Conversar -> Proponer -> Verificar -> Reseñar).
+ */
+function animateCircuitFlow(
+  svg: SVGSVGElement,
+  opts: DiagramMotionOptions,
+): DiagramMotionHandle {
+  const q = <T extends Element>(sel: string) => svg.querySelector<T>(sel);
+
+  const phones = [1, 2, 3, 4, 5].map((n) => q<SVGRectElement>(`[data-fl="p${n}"]`));
+  const code = q<SVGRectElement>('[data-fl="code"]');
+  const streams = [1, 2, 3, 4].map((n) => q<SVGPathElement>(`[data-fl="s${n}"]`));
+
+  const allPhones = phones.filter((el): el is SVGRectElement => el !== null);
+  const allStreams = streams.filter((el): el is SVGPathElement => el !== null);
+
+  const FL_OFFSET = 32;
+  let waveTl: gsap.core.Timeline | null = null;
+  let startDelayCall: gsap.core.Tween | null = null;
+
+  function resetEffects() {
+    if (allPhones.length) gsap.set(allPhones, { opacity: 0 });
+    if (code) gsap.set(code, { opacity: 0 });
+    allStreams.forEach((s) => resetFlowStream(s, FL_OFFSET));
+  }
+
+  function reset() {
+    if (startDelayCall) {
+      startDelayCall.kill();
+      startDelayCall = null;
+    }
+    if (waveTl) {
+      waveTl.kill();
+      waveTl = null;
+    }
+    if (allPhones.length) gsap.killTweensOf(allPhones);
+    if (code) gsap.killTweensOf(code);
+    if (allStreams.length) gsap.killTweensOf(allStreams);
+    resetEffects();
+  }
+
+  reset();
+
+  const initialDelay = opts.instant ? 0.9 : (opts.delay ?? 0.55);
+  startDelayCall = gsap.delayedCall(initialDelay, () => {
+    startDelayCall = null;
+    const tl = gsap.timeline({
+      repeat: -1,
+      repeatDelay: 2.8,
+      onRepeat: resetEffects,
+    });
+    waveTl = tl;
+
+    phones.forEach((phone, idx) => {
+      const at = idx * 1.1;
+      if (phone) {
+        tl.to(phone, { opacity: 1, duration: 0.22, ease: 'power2.out' }, at).to(
+          phone,
+          { opacity: 0, duration: 0.28, ease: 'power1.inOut' },
+          at + 0.7,
+        );
+      }
+      if (idx === 3 && code) {
+        tl.to(code, { opacity: 1, duration: 0.22, ease: 'power2.out' }, at + 0.12).to(
+          code,
+          { opacity: 0, duration: 0.3, ease: 'power1.inOut' },
+          at + 0.68,
+        );
+      }
+      if (idx < 4 && streams[idx]) {
+        addFlowArrowPulse(tl, streams[idx], at + 0.72, 0.44, FL_OFFSET);
+      }
+    });
+  });
+
+  return { kill: reset };
+}
+
 const REGISTRY: Record<string, DiagramAnimator> = {
   'mobile-screens': animateMobileScreens,
   'hero-neighborhood': animateHeroNeighborhood,
@@ -7711,6 +7790,7 @@ const REGISTRY: Record<string, DiagramAnimator> = {
   'subscription-pricing': animateSubscriptionPricing,
   'pricing-comparison': animatePricingComparison,
   'onboarding-compare': animateOnboardingCompare,
+  'circuit-flow': animateCircuitFlow,
 };
 
 export function hasCustomDiagramMotion(figureEl: Element): boolean {

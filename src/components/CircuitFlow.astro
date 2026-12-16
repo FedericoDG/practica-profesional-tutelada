@@ -1,0 +1,781 @@
+---
+/**
+ * Circuito completo en 5 pantallas (Slide 04 · `Flujo.astro`):
+ * 01 Buscar -> 02 Conversar -> 03 Proponer -> 04 Verificar -> 05 Reseñar.
+ */
+---
+
+<figure
+  class="figure fl5"
+  data-zoomable
+  data-diagram="circuit-flow"
+  tabindex="0"
+  role="button"
+  aria-label="Ampliar diagrama: Cinco pantallas del circuito completo de MOFI"
+>
+  <span class="zoom-hint" aria-hidden="true">⤢ Ampliar</span>
+  <svg
+    viewBox="0 0 1160 336"
+    role="img"
+    aria-label="Esquema en cinco pantallas: 01 Buscar profesional verificado por radio y rubro; 02 Conversar en un hilo único con texto e imágenes; 03 Proponer visita con chat en pausa hasta aceptar o rechazar; 04 Verificar visita con código presencial de seis caracteres; 05 Reseñar con puntaje firme en ventana de tres días."
+  >
+    <defs>
+      <marker id="fl5-arw-rule" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M0 0 L8 4 L0 8 z" class="fl5-head--rule" />
+      </marker>
+      <marker id="fl5-arw-mark" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M0 0 L8 4 L0 8 z" class="fl5-head--mark" />
+      </marker>
+      <marker id="fl5-arw-ok" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M0 0 L8 4 L0 8 z" class="fl5-head--ok" />
+      </marker>
+      <marker id="fl5-arw-cyan" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto">
+        <path d="M0 0 L8 4 L0 8 z" class="fl5-head--cyan" />
+      </marker>
+      <clipPath id="fl5-map-clip">
+        <rect x="36" y="33" width="152" height="82" rx="4" />
+      </clipPath>
+    </defs>
+
+    <!-- =========================================================
+         01 · BUSCAR
+         ========================================================= -->
+    <g>
+      <rect x="24" y="14" width="176" height="276" rx="13" class="fl5-phone" />
+      <rect x="30" y="20" width="164" height="264" rx="9" class="fl5-screen" />
+      <rect x="24" y="14" width="176" height="276" rx="13" class="fl5-hi fl5-hi--rule" data-fl="p1" />
+      <rect x="90" y="24" width="44" height="4" rx="2" class="fl5-notch" />
+
+      <!-- 1/3 superior: Mapa con una única ubicación (cliente) -->
+      <g clip-path="url(#fl5-map-clip)">
+        <rect x="36" y="33" width="152" height="82" class="fl5-map-bg" />
+        <g class="fl5-map-streets">
+          <line x1="36" y1="53" x2="188" y2="49" />
+          <line x1="36" y1="76" x2="188" y2="80" />
+          <line x1="36" y1="99" x2="188" y2="95" />
+          <line x1="68" y1="33" x2="64" y2="115" />
+          <line x1="112" y1="33" x2="115" y2="115" />
+          <line x1="154" y1="33" x2="150" y2="115" />
+        </g>
+        <!-- Radio y único pin: ubicación del cliente -->
+        <circle cx="112" cy="70" r="27" class="fl5-map-rad" />
+        <circle cx="112" cy="70" r="7.5" class="fl5-pin-halo" />
+        <circle cx="112" cy="70" r="4.2" class="fl5-pin-core" />
+        <rect x="42" y="96" width="66" height="14" rx="2" class="fl5-map-tag" />
+        <text x="75" y="105.5" text-anchor="middle" class="fl5-map-tag-txt">Tu ubicación</text>
+      </g>
+      <rect x="36" y="33" width="152" height="82" rx="4" class="fl5-map-border" />
+
+      <!-- Encabezado lista -->
+      <text x="38" y="127" class="fl5-sub-soft">PROFESIONALES EN TU ZONA</text>
+
+      <!-- 2/3 inferiores: Cards a todo el ancho -->
+      <!-- Card 1 -->
+      <rect x="36" y="134" width="152" height="44" rx="4" class="fl5-card fl5-card--focus" />
+      <text x="44" y="151" class="fl5-name-sm">Martín Rodríguez</text>
+      <text x="44" y="167" class="fl5-sub">Plomería · Gas</text>
+      <text x="180" y="167" text-anchor="end" class="fl5-stars-txt">★★★★★</text>
+
+      <!-- Card 2 -->
+      <rect x="36" y="184" width="152" height="44" rx="4" class="fl5-card" />
+      <text x="44" y="201" class="fl5-name-sm">Lucas Gómez</text>
+      <text x="44" y="217" class="fl5-sub">Plomería</text>
+      <text x="180" y="217" text-anchor="end" class="fl5-stars-txt">★★★★<tspan class="fl5-star-dim">☆</tspan></text>
+
+      <!-- Card 3 -->
+      <rect x="36" y="234" width="152" height="44" rx="4" class="fl5-card" />
+      <text x="44" y="251" class="fl5-name-sm">Carla Méndez</text>
+      <text x="44" y="267" class="fl5-sub">Plomería · Clima</text>
+      <text x="180" y="267" text-anchor="end" class="fl5-stars-txt">★★★★★</text>
+    </g>
+
+    <!-- Flecha s1: 01 -> 02 -->
+    <g>
+      <text x="229" y="140" text-anchor="middle" class="fl5-arw-lbl fl5-arw-lbl--mark">chatear</text>
+      <path d="M 204 152 H 253" class="fl5-wire fl5-wire--mark" marker-end="url(#fl5-arw-mark)" />
+      <path d="M 204 152 H 253" class="fl5-stream fl5-stream--mark" marker-end="url(#fl5-arw-mark)" data-fl="s1" />
+    </g>
+
+    <!-- =========================================================
+         02 · CONVERSAR
+         ========================================================= -->
+    <g>
+      <rect x="258" y="14" width="176" height="276" rx="13" class="fl5-phone" />
+      <rect x="264" y="20" width="164" height="264" rx="9" class="fl5-screen" />
+      <rect x="258" y="14" width="176" height="276" rx="13" class="fl5-hi fl5-hi--rule" data-fl="p2" />
+      <rect x="324" y="24" width="44" height="4" rx="2" class="fl5-notch" />
+
+      <!-- Header chat -->
+      <rect x="272" y="34" width="148" height="22" rx="4" class="fl5-headbar" />
+      <circle cx="283" cy="45" r="4.5" class="fl5-dot-ok" />
+      <text x="293" y="48.5" class="fl5-name-sm">Martín R.</text>
+      <text x="412" y="48" text-anchor="end" class="fl5-sub-soft">1:1</text>
+
+      <!-- Burbuja cliente -->
+      <rect x="272" y="64" width="122" height="22" rx="5" class="fl5-bubble-in" />
+      <text x="280" y="78" class="fl5-msg">Tengo pérdida en cocina</text>
+
+      <!-- Adjunto imagen -->
+      <rect x="272" y="92" width="108" height="48" rx="5" class="fl5-bubble-in" />
+      <rect x="280" y="99" width="38" height="34" rx="3" class="fl5-img-box" />
+      <polyline points="283,128 292,118 299,124 307,114 315,128" class="fl5-ico-line" />
+      <text x="325" y="114" class="fl5-msg-bold">foto.jpg</text>
+      <text x="325" y="127" class="fl5-sub-soft">imagen 1:1</text>
+
+      <!-- Burbuja profesional -->
+      <rect x="294" y="148" width="126" height="22" rx="5" class="fl5-bubble-out" />
+      <text x="302" y="162" class="fl5-msg">Paso hoy 15:00 hs ✓✓</text>
+
+      <!-- Burbuja cliente -->
+      <rect x="272" y="178" width="118" height="22" rx="5" class="fl5-bubble-in" />
+      <text x="280" y="192" class="fl5-msg">Dale, te paso dirección</text>
+
+      <!-- Nota hilo único -->
+      <text x="346" y="226" text-anchor="middle" class="fl5-sub-soft">Un solo hilo por par</text>
+
+      <!-- Composer activo -->
+      <rect x="272" y="244" width="148" height="30" rx="5" class="fl5-input" />
+      <text x="282" y="262.5" class="fl5-sub-soft">Escribí un mensaje…</text>
+      <circle cx="405" cy="259" r="8" class="fl5-send-btn" />
+      <polyline points="402,259 408,259" class="fl5-send-arw" />
+      <polyline points="405,256 408,259 405,262" class="fl5-send-arw" />
+    </g>
+
+    <!-- Flecha s2: 02 -> 03 -->
+    <g>
+      <text x="463" y="140" text-anchor="middle" class="fl5-arw-lbl fl5-arw-lbl--rule">propone</text>
+      <path d="M 438 152 H 487" class="fl5-wire fl5-wire--rule" marker-end="url(#fl5-arw-rule)" />
+      <path d="M 438 152 H 487" class="fl5-stream fl5-stream--rule" marker-end="url(#fl5-arw-rule)" data-fl="s2" />
+    </g>
+
+    <!-- =========================================================
+         03 · PROPONER
+         ========================================================= -->
+    <g>
+      <rect x="492" y="14" width="176" height="276" rx="13" class="fl5-phone" />
+      <rect x="498" y="20" width="164" height="264" rx="9" class="fl5-screen" />
+      <rect x="492" y="14" width="176" height="276" rx="13" class="fl5-hi fl5-hi--mark" data-fl="p3" />
+      <rect x="558" y="24" width="44" height="4" rx="2" class="fl5-notch" />
+
+      <!-- Header -->
+      <rect x="506" y="34" width="148" height="22" rx="4" class="fl5-headbar" />
+      <circle cx="517" cy="45" r="4.5" class="fl5-avatar" />
+      <text x="527" y="48.5" class="fl5-name-sm">Martín R.</text>
+
+      <!-- Mensaje previo -->
+      <rect x="530" y="64" width="124" height="22" rx="5" class="fl5-bubble-out" />
+      <text x="538" y="78" class="fl5-msg">¿Confirmo jueves 15h?</text>
+
+      <!-- Tarjeta Propuesta -->
+      <rect x="506" y="96" width="148" height="92" rx="5" class="fl5-prop" />
+      <text x="580" y="114" text-anchor="middle" class="fl5-prop-k">PROPUESTA DE VISITA</text>
+      <text x="580" y="134" text-anchor="middle" class="fl5-prop-v">Jueves · 15:00 hs</text>
+      <text x="580" y="148" text-anchor="middle" class="fl5-sub-soft">enviada por profesional</text>
+      <rect x="514" y="158" width="62" height="21" rx="3.5" class="fl5-btn-ok" />
+      <text x="545" y="172" text-anchor="middle" class="fl5-ok-txt">Aceptar</text>
+      <rect x="584" y="158" width="62" height="21" rx="3.5" class="fl5-btn-no" />
+      <text x="615" y="172" text-anchor="middle" class="fl5-no-txt">Rechazar</text>
+
+      <!-- Aviso pausa -->
+      <rect x="506" y="198" width="148" height="34" rx="4" class="fl5-card-soft" />
+      <text x="580" y="213" text-anchor="middle" class="fl5-mono">Chat en pausa</text>
+      <text x="580" y="225" text-anchor="middle" class="fl5-sub-soft">hasta aceptar o rechazar</text>
+
+      <!-- Composer bloqueado -->
+      <rect x="506" y="244" width="148" height="30" rx="5" class="fl5-locked" />
+      <text x="580" y="262.5" text-anchor="middle" class="fl5-sub-soft">esperando respuesta…</text>
+    </g>
+
+    <!-- Flecha s3: 03 -> 04 -->
+    <g>
+      <text x="697" y="140" text-anchor="middle" class="fl5-arw-lbl fl5-arw-lbl--ok">acepta</text>
+      <path d="M 672 152 H 721" class="fl5-wire fl5-wire--ok" marker-end="url(#fl5-arw-ok)" />
+      <path d="M 672 152 H 721" class="fl5-stream fl5-stream--ok" marker-end="url(#fl5-arw-ok)" data-fl="s3" />
+    </g>
+
+    <!-- =========================================================
+         04 · VERIFICAR
+         ========================================================= -->
+    <g>
+      <rect x="726" y="14" width="176" height="276" rx="13" class="fl5-phone" />
+      <rect x="732" y="20" width="164" height="264" rx="9" class="fl5-screen" />
+      <rect x="726" y="14" width="176" height="276" rx="13" class="fl5-hi fl5-hi--ok" data-fl="p4" />
+      <rect x="792" y="24" width="44" height="4" rx="2" class="fl5-notch" />
+
+      <!-- Header -->
+      <text x="742" y="49" class="fl5-name">Visita</text>
+      <rect x="808" y="36" width="80" height="17" rx="8.5" class="fl5-ok-pill" />
+      <text x="848" y="47.5" text-anchor="middle" class="fl5-ok-txt">CONFIRMADA</text>
+
+      <!-- Resumen -->
+      <rect x="740" y="64" width="148" height="46" rx="5" class="fl5-card-soft" />
+      <text x="749" y="83" class="fl5-name-sm">Martín R. · Jue 15:00</text>
+      <text x="749" y="99" class="fl5-sub-soft">solo visible al cliente</text>
+
+      <!-- Código presencial -->
+      <rect x="740" y="120" width="148" height="78" rx="5" class="fl5-code" />
+      <rect x="740" y="120" width="148" height="78" rx="5" class="fl5-code-hi" data-fl="code" />
+      <text x="814" y="140" text-anchor="middle" class="fl5-code-k">CÓDIGO AL FINALIZAR</text>
+      <text x="814" y="168" text-anchor="middle" class="fl5-code-val">A7K 92P</text>
+      <text x="814" y="186" text-anchor="middle" class="fl5-sub-soft">6 caracteres · único</text>
+
+      <text x="814" y="218" text-anchor="middle" class="fl5-sub-soft">Validado en persona</text>
+      <text x="814" y="231" text-anchor="middle" class="fl5-sub-soft">(sin botón fácil ni GPS)</text>
+
+      <!-- Pie verificado -->
+      <rect x="740" y="244" width="148" height="30" rx="5" class="fl5-ok-box" />
+      <text x="814" y="263" text-anchor="middle" class="fl5-ok-txt-lg">✓ Visita verificada</text>
+    </g>
+
+    <!-- Flecha s4: 04 -> 05 -->
+    <g>
+      <text x="931" y="140" text-anchor="middle" class="fl5-arw-lbl fl5-arw-lbl--cyan">verifica</text>
+      <path d="M 906 152 H 955" class="fl5-wire fl5-wire--cyan" marker-end="url(#fl5-arw-cyan)" />
+      <path d="M 906 152 H 955" class="fl5-stream fl5-stream--cyan" marker-end="url(#fl5-arw-cyan)" data-fl="s4" />
+    </g>
+
+    <!-- =========================================================
+         05 · RESEÑAR
+         ========================================================= -->
+    <g>
+      <rect x="960" y="14" width="176" height="276" rx="13" class="fl5-phone" />
+      <rect x="966" y="20" width="164" height="264" rx="9" class="fl5-screen" />
+      <rect x="960" y="14" width="176" height="276" rx="13" class="fl5-hi fl5-hi--cyan" data-fl="p5" />
+      <rect x="1026" y="24" width="44" height="4" rx="2" class="fl5-notch" />
+
+      <!-- Header -->
+      <text x="976" y="49" class="fl5-name">Calificar</text>
+      <rect x="1058" y="36" width="64" height="17" rx="8.5" class="fl5-cyan-pill" />
+      <text x="1090" y="47.5" text-anchor="middle" class="fl5-cyan-txt">3 DÍAS</text>
+
+      <!-- Profesional verificado -->
+      <rect x="974" y="64" width="148" height="42" rx="5" class="fl5-card-soft" />
+      <text x="983" y="81" class="fl5-name-sm">Martín R.</text>
+      <text x="983" y="96" class="fl5-ok-txt">✓ Trabajo verificado</text>
+
+      <!-- 5 estrellas -->
+      <g transform="translate(993, 120)" class="fl5-stars">
+        <polygon points="10,1 12.6,6.8 19,7.5 14.2,11.8 15.6,18 10,14.7 4.4,18 5.8,11.8 1,7.5 7.4,6.8" />
+        <polygon transform="translate(23,0)" points="10,1 12.6,6.8 19,7.5 14.2,11.8 15.6,18 10,14.7 4.4,18 5.8,11.8 1,7.5 7.4,6.8" />
+        <polygon transform="translate(46,0)" points="10,1 12.6,6.8 19,7.5 14.2,11.8 15.6,18 10,14.7 4.4,18 5.8,11.8 1,7.5 7.4,6.8" />
+        <polygon transform="translate(69,0)" points="10,1 12.6,6.8 19,7.5 14.2,11.8 15.6,18 10,14.7 4.4,18 5.8,11.8 1,7.5 7.4,6.8" />
+        <polygon transform="translate(92,0)" points="10,1 12.6,6.8 19,7.5 14.2,11.8 15.6,18 10,14.7 4.4,18 5.8,11.8 1,7.5 7.4,6.8" />
+      </g>
+
+      <!-- Comentario -->
+      <rect x="974" y="152" width="148" height="58" rx="5" class="fl5-card" />
+      <text x="983" y="172" class="fl5-msg">"Llegó puntual y resolvió</text>
+      <text x="983" y="187" class="fl5-msg">la pérdida en una hora."</text>
+      <text x="983" y="202" class="fl5-sub-soft">5.0 / 5 · puntaje firme</text>
+
+      <text x="1048" y="229" text-anchor="middle" class="fl5-sub-soft">No se puede editar ni borrar</text>
+
+      <!-- Publicar -->
+      <rect x="974" y="244" width="148" height="30" rx="5" class="fl5-cyan-box" />
+      <text x="1048" y="263" text-anchor="middle" class="fl5-cyan-txt-lg">Publicar reseña</text>
+    </g>
+
+    <!-- =========================================================
+         RÓTULOS INFERIORES DE LOS 5 PASOS
+         ========================================================= -->
+    <g class="fl5-labels">
+      <text x="112" y="317" text-anchor="middle"><tspan class="fl5-lbl-n">01</tspan> · BUSCAR</text>
+      <text x="346" y="317" text-anchor="middle"><tspan class="fl5-lbl-n">02</tspan> · CONVERSAR</text>
+      <text x="580" y="317" text-anchor="middle"><tspan class="fl5-lbl-n">03</tspan> · PROPONER</text>
+      <text x="814" y="317" text-anchor="middle"><tspan class="fl5-lbl-n">04</tspan> · VERIFICAR</text>
+      <text x="1048" y="317" text-anchor="middle"><tspan class="fl5-lbl-n">05</tspan> · RESEÑAR</text>
+    </g>
+  </svg>
+  <figcaption class="figure__cap">
+    De la búsqueda a la reseña · un hilo por par · código presencial de 6 caracteres · ventana firme de 3 días
+  </figcaption>
+</figure>
+
+<style>
+  .fl5 {
+    padding: 0.35rem 0.45rem 0.4rem;
+  }
+
+  .fl5 svg {
+    width: 100%;
+    max-height: 49vh;
+    margin: auto;
+  }
+
+  .fl5-phone {
+    fill: var(--paper-sheet);
+    stroke: var(--rule);
+    stroke-width: 1.5;
+  }
+
+  .fl5-screen {
+    fill: var(--paper-card);
+    stroke: var(--rule-faint);
+    stroke-width: 0.9;
+  }
+
+  .fl5-hi {
+    fill: none;
+    stroke-width: 2.2;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .fl5-hi--rule {
+    stroke: var(--rule);
+  }
+
+  .fl5-hi--mark {
+    stroke: var(--mark);
+  }
+
+  .fl5-hi--ok {
+    stroke: var(--ok);
+  }
+
+  .fl5-hi--cyan {
+    stroke: var(--cyan);
+  }
+
+  .fl5-notch {
+    fill: var(--rule-soft);
+  }
+
+  .fl5-headbar {
+    fill: var(--paper-sunk);
+    stroke: var(--rule-faint);
+    stroke-width: 0.8;
+  }
+
+  .fl5-card {
+    fill: var(--paper-card);
+    stroke: rgba(28, 71, 110, 0.28);
+    stroke-width: 0.9;
+  }
+
+  .fl5-card-soft {
+    fill: var(--paper-sunk);
+    stroke: var(--rule-faint);
+    stroke-width: 0.8;
+  }
+
+  .fl5-avatar {
+    fill: var(--paper-sunk);
+    stroke: var(--rule);
+    stroke-width: 1;
+  }
+
+  .fl5-ico-line {
+    fill: none;
+    stroke: var(--rule);
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .fl5-dot-ok {
+    fill: var(--ok);
+  }
+
+  .fl5-name {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  .fl5-name-sm {
+    font-family: var(--sans);
+    font-size: 9.8px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  .fl5-name-soft {
+    font-family: var(--sans);
+    font-size: 9.6px;
+    font-weight: 600;
+    fill: var(--ink-mid);
+  }
+
+  .fl5-sub {
+    font-family: var(--mono);
+    font-size: 8px;
+    fill: var(--ink-mid);
+  }
+
+  .fl5-sub-soft {
+    font-family: var(--mono);
+    font-size: 7.4px;
+    fill: var(--ink-soft);
+  }
+
+  .fl5-mono {
+    font-family: var(--mono);
+    font-size: 8px;
+    font-weight: 600;
+    fill: var(--ink-mid);
+  }
+
+  .fl5-ok-pill,
+  .fl5-ok-box {
+    fill: color-mix(in srgb, var(--ok) 12%, var(--paper-card));
+    stroke: var(--ok);
+    stroke-width: 1;
+  }
+
+  .fl5-ok-txt {
+    font-family: var(--mono);
+    font-size: 7.6px;
+    font-weight: 700;
+    fill: var(--ok);
+  }
+
+  .fl5-ok-txt-lg {
+    font-family: var(--sans);
+    font-size: 10.2px;
+    font-weight: 700;
+    fill: var(--ok);
+  }
+
+  .fl5-cyan-pill,
+  .fl5-cyan-box {
+    fill: color-mix(in srgb, var(--cyan) 11%, var(--paper-card));
+    stroke: var(--cyan);
+    stroke-width: 1.1;
+  }
+
+  .fl5-cyan-txt {
+    font-family: var(--mono);
+    font-size: 7.6px;
+    font-weight: 700;
+    fill: var(--cyan);
+  }
+
+  .fl5-cyan-txt-lg {
+    font-family: var(--sans);
+    font-size: 10.2px;
+    font-weight: 700;
+    fill: var(--cyan);
+  }
+
+  .fl5-chip-box {
+    fill: var(--paper-sunk);
+    stroke: var(--rule-faint);
+    stroke-width: 0.8;
+  }
+
+  .fl5-chip {
+    fill: var(--paper-sheet);
+    stroke: var(--rule-soft);
+    stroke-width: 0.9;
+  }
+
+  .fl5-chip-txt {
+    font-family: var(--mono);
+    font-size: 7.8px;
+    fill: var(--ink-mid);
+  }
+
+  .fl5-cta {
+    fill: color-mix(in srgb, var(--mark) 10%, var(--paper-card));
+    stroke: var(--mark-line);
+    stroke-width: 1.3;
+  }
+
+  .fl5-cta-txt {
+    font-family: var(--sans);
+    font-size: 10.6px;
+    font-weight: 700;
+    fill: var(--mark);
+  }
+
+  .fl5-bubble-in {
+    fill: var(--paper-sunk);
+    stroke: var(--rule-soft);
+    stroke-width: 0.8;
+  }
+
+  .fl5-bubble-out {
+    fill: color-mix(in srgb, var(--rule) 9%, var(--paper-card));
+    stroke: var(--rule);
+    stroke-width: 0.8;
+  }
+
+  .fl5-img-box {
+    fill: var(--paper-card);
+    stroke: var(--rule-soft);
+    stroke-width: 0.8;
+  }
+
+  .fl5-msg {
+    font-family: var(--mono);
+    font-size: 7.5px;
+    fill: var(--ink-mid);
+  }
+
+  .fl5-msg-bold {
+    font-family: var(--mono);
+    font-size: 7.8px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  .fl5-input {
+    fill: var(--paper-card);
+    stroke: var(--rule-soft);
+    stroke-width: 1;
+  }
+
+  .fl5-send-btn {
+    fill: var(--rule);
+  }
+
+  .fl5-send-arw {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .fl5-prop {
+    fill: color-mix(in srgb, var(--mark) 7%, var(--paper-card));
+    stroke: var(--mark-line);
+    stroke-width: 1.2;
+  }
+
+  .fl5-prop-k {
+    font-family: var(--mono);
+    font-size: 7.6px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    fill: var(--mark);
+  }
+
+  .fl5-prop-v {
+    font-family: var(--sans);
+    font-size: 10.6px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  .fl5-btn-ok {
+    fill: color-mix(in srgb, var(--ok) 14%, var(--paper-card));
+    stroke: var(--ok);
+    stroke-width: 0.9;
+  }
+
+  .fl5-btn-no {
+    fill: var(--paper-card);
+    stroke: var(--rule-soft);
+    stroke-width: 0.8;
+  }
+
+  .fl5-no-txt {
+    font-family: var(--mono);
+    font-size: 7.6px;
+    fill: var(--ink-soft);
+  }
+
+  .fl5-locked {
+    fill: var(--paper-sunk);
+    stroke: var(--rule-soft);
+    stroke-width: 0.9;
+    stroke-dasharray: 3 2;
+  }
+
+  .fl5-code {
+    fill: var(--paper-sunk);
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+
+  .fl5-code-hi {
+    fill: color-mix(in srgb, var(--ok) 11%, transparent);
+    stroke: var(--ok);
+    stroke-width: 1.6;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .fl5-code-k {
+    font-family: var(--mono);
+    font-size: 7.4px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    fill: var(--ink-mid);
+  }
+
+  .fl5-code-val {
+    font-family: var(--mono);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    fill: var(--ink);
+  }
+
+  .fl5-stars polygon {
+    fill: var(--mark);
+  }
+
+  .fl5-wire {
+    fill: none;
+    stroke-width: 1.4;
+    opacity: 0.55;
+  }
+
+  .fl5-wire--rule {
+    stroke: var(--rule);
+  }
+
+  .fl5-wire--mark {
+    stroke: var(--mark-line);
+  }
+
+  .fl5-wire--ok {
+    stroke: var(--ok);
+  }
+
+  .fl5-wire--cyan {
+    stroke: var(--cyan);
+  }
+
+  .fl5-head--rule {
+    fill: var(--rule);
+  }
+
+  .fl5-head--mark {
+    fill: var(--mark-line);
+  }
+
+  .fl5-head--ok {
+    fill: var(--ok);
+  }
+
+  .fl5-head--cyan {
+    fill: var(--cyan);
+  }
+
+  .fl5-stream {
+    fill: none;
+    stroke-width: 2;
+    stroke-dasharray: 5 5;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .fl5-stream--rule {
+    stroke: var(--rule);
+  }
+
+  .fl5-stream--mark {
+    stroke: var(--mark);
+  }
+
+  .fl5-stream--ok {
+    stroke: var(--ok);
+  }
+
+  .fl5-stream--cyan {
+    stroke: var(--cyan);
+  }
+
+  .fl5-arw-lbl {
+    font-family: var(--mono);
+    font-size: 8.6px;
+    font-weight: 700;
+  }
+
+  .fl5-arw-lbl--rule {
+    fill: var(--rule);
+  }
+
+  .fl5-arw-lbl--mark {
+    fill: var(--mark);
+  }
+
+  .fl5-arw-lbl--ok {
+    fill: var(--ok);
+  }
+
+  .fl5-arw-lbl--cyan {
+    fill: var(--cyan);
+  }
+
+  .fl5-labels {
+    font-family: var(--mono);
+    font-size: 10.6px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    fill: var(--ink);
+  }
+
+  .fl5-lbl-n {
+    fill: var(--mark);
+  }
+
+  .fl5-map-bg {
+    fill: var(--paper-plate);
+  }
+
+  .fl5-map-streets line {
+    stroke: var(--rule);
+    stroke-opacity: 0.16;
+    stroke-width: 1.1;
+  }
+
+  .fl5-map-rad {
+    fill: color-mix(in srgb, var(--cyan) 9%, transparent);
+    stroke: var(--cyan);
+    stroke-opacity: 0.48;
+    stroke-width: 1;
+    stroke-dasharray: 3 2;
+  }
+
+  .fl5-pin-halo {
+    fill: color-mix(in srgb, var(--cyan) 22%, transparent);
+  }
+
+  .fl5-pin-core {
+    fill: var(--cyan);
+    stroke: var(--paper-card);
+    stroke-width: 1.4;
+  }
+
+  .fl5-map-tag {
+    fill: var(--paper-card);
+    stroke: rgba(11, 108, 130, 0.4);
+    stroke-width: 0.8;
+  }
+
+  .fl5-map-tag-txt {
+    font-family: var(--mono);
+    font-size: 7.4px;
+    font-weight: 700;
+    fill: var(--cyan);
+  }
+
+  .fl5-map-border {
+    fill: none;
+    stroke: rgba(28, 71, 110, 0.28);
+    stroke-width: 0.9;
+  }
+
+  .fl5-card--focus {
+    stroke: var(--mark-line);
+    stroke-width: 1.2;
+  }
+
+  .fl5-stars-txt {
+    font-family: var(--sans);
+    font-size: 8.6px;
+    letter-spacing: 0.04em;
+    fill: var(--mark);
+  }
+
+  .fl5-star-dim {
+    fill: var(--ink-soft);
+    opacity: 0.45;
+  }
+</style>

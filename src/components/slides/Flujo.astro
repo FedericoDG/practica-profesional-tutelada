@@ -1,37 +1,46 @@
 ---
 import Slide from '../Slide.astro';
-import CircuitLanes from '../CircuitLanes.astro';
+import CircuitFlow from '../CircuitFlow.astro';
 import { kickerNumber } from '../../data/slides';
 ---
 
-<Slide id="flujo" matter="El circuito del oficio">
+<Slide id="flujo" matter="El circuito y el chat">
   <div class="stack">
     <p class="kicker">Decisión de producto · {kickerNumber('flujo')}</p>
-    <h2 class="pull">Cómo funciona MOFI: cinco pasos de la búsqueda a la reseña.</h2>
+    <h2 class="pull">Cómo funciona MOFI: cinco pasos de la búsqueda a la reseña, todo en el chat.</h2>
     <p class="lede">
-      De la búsqueda a la reseña: cada paso deja rastro de quién lo hizo y cuándo.
+      Un solo hilo por par concentra la conversación, la propuesta de visita,
+      el código presencial y la reseña: cada paso deja registro y habilita al siguiente.
     </p>
   </div>
 
-  <CircuitLanes />
-
-  <div class="cols cols-2">
-    <article class="card">
-      <p class="card__kicker">Reglas del circuito</p>
-      <ul class="list">
-        <li>Quien inicia el chat asume el rol de cliente.</li>
-        <li>Sin DNI validado, declaración jurada aceptada y suscripción activa, el profesional no puede responder.</li>
-        <li>Sólo una visita realizada habilita la reseña.</li>
-      </ul>
-    </article>
-
-    <article class="card card--sunk">
-      <p class="card__kicker">Lo que decidimos no hacer</p>
-      <ul class="list">
-        <li><strong>Sin cotizaciones formales</strong>: el precio se habla.</li>
-        <li><strong>Sin turnero con horarios fijos</strong>: el horario se acuerda por chat.</li>
-        <li><strong>Sin pago del trabajo</strong>: sin custodia de dinero.</li>
-      </ul>
-    </article>
+  <div class="flow">
+    <div class="step">
+      <span class="step__n">Paso 01</span>
+      <span class="step__title">Buscar</span>
+      <p class="step__text">Perfil visible, verificado, con plan activo y dentro del radio.</p>
+    </div>
+    <div class="step">
+      <span class="step__n">Paso 02</span>
+      <span class="step__title">Conversar</span>
+      <p class="step__text">Un hilo por par; quien inicia el chat asume el rol de cliente.</p>
+    </div>
+    <div class="step">
+      <span class="step__n">Paso 03</span>
+      <span class="step__title">Proponer</span>
+      <p class="step__text">Propuesta de visita en chat; pausa escritura hasta aceptar o rechazar.</p>
+    </div>
+    <div class="step">
+      <span class="step__n">Paso 04</span>
+      <span class="step__title">Verificar</span>
+      <p class="step__text">Código de 6 caracteres en el lugar; cierra la visita y el hilo.</p>
+    </div>
+    <div class="step">
+      <span class="step__n">Paso 05</span>
+      <span class="step__title">Reseñar</span>
+      <p class="step__text">Puntaje firme por 3 días, habilitado solo tras visita verificada.</p>
+    </div>
   </div>
+
+  <CircuitFlow />
 </Slide>
