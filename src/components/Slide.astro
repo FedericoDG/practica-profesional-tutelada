@@ -34,7 +34,7 @@ const badgeLabel = isAnnex ? `Anexo · ${labels[meta.kind]}` : labels[meta.kind]
 >
   <div class="sheet" data-kind={meta.kind}>
     <header class="sheet__head">
-      <span class="sheet__n">{String(n).padStart(2, '0')} / {total}</span>
+      <span class="sheet__n">{String(n).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
       <span class="sheet__matter">{matter ?? meta.title}</span>
       <span class="sheet__spacer"></span>
       <span class={`badge badge--${meta.kind}`}>{badgeLabel}</span>
