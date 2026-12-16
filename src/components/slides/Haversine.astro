@@ -16,30 +16,29 @@ import HaversineFigure from '../HaversineFigure.astro';
     </p>
   </div>
 
-  <div class="hv-grid cols">
+  <div class="hv-diagrams cols cols-2">
     <CoverageDiagram />
+    <HaversineFigure />
+  </div>
 
-    <div class="stack">
-      <div class="card">
-        <p class="card__kicker">Por qué lo descartamos</p>
-        <ul class="list">
-          <li>No usa índice: hay que <strong>traer los perfiles</strong> y descartar en memoria.</li>
-          <li>Ordenar y paginar exige calcular todas las distancias antes.</li>
-          <li>Esfera ideal: se rompe en el antimeridiano y en los polos.</li>
-        </ul>
-      </div>
-
-      <div class="card card--sunk">
-        <p class="card__kicker">Qué necesitábamos en su lugar</p>
-        <ul class="list">
-          <li>Filtrar por distancia <strong>dentro de la base</strong>, sin traer toda la tabla a memoria.</li>
-          <li>Contar con un <strong>índice espacial</strong> que escale al crecer los perfiles.</li>
-          <li>Combinar orden, paginación y filtros en una sola consulta.</li>
-        </ul>
-      </div>
+  <div class="hv-cards cols cols-2">
+    <div class="card">
+      <p class="card__kicker">Por qué lo descartamos</p>
+      <ul class="list">
+        <li>No usa índice: hay que <strong>traer los perfiles</strong> y descartar en memoria.</li>
+        <li>Ordenar y paginar exige calcular todas las distancias antes.</li>
+        <li>Esfera ideal: se rompe en el antimeridiano y en los polos.</li>
+      </ul>
     </div>
 
-    <HaversineFigure />
+    <div class="card card--sunk">
+      <p class="card__kicker">Qué necesitábamos en su lugar</p>
+      <ul class="list">
+        <li>Filtrar por distancia <strong>dentro de la base</strong>, sin traer toda la tabla a memoria.</li>
+        <li>Contar con un <strong>índice espacial</strong> que escale al crecer los perfiles.</li>
+        <li>Combinar orden, paginación y filtros en una sola consulta.</li>
+      </ul>
+    </div>
   </div>
 
   <p class="note note--anchor">
@@ -48,14 +47,8 @@ import HaversineFigure from '../HaversineFigure.astro';
 </Slide>
 
 <style>
-  .hv-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, 1fr);
+  .hv-diagrams,
+  .hv-cards {
     align-items: stretch;
-  }
-
-  @media (max-width: 900px) {
-    .hv-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
   }
 </style>
