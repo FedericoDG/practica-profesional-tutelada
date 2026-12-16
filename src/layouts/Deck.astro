@@ -5,11 +5,26 @@ import spaceGroteskLatin from '@fontsource-variable/space-grotesk/files/space-gr
 import jetbrainsMonoLatin from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
 import '../styles/blueprint.css';
 
-import { slides, totalSlides } from '../data/slides';
+import { slides, type SlideMeta } from '../data/slides';
+
+interface Props {
+  items?: SlideMeta[];
+  title?: string;
+  kicker?: string;
+  altLink?: { href: string; label: string };
+}
+
+const {
+  items = slides,
+  title = 'MOFI · Presentación — Práctica Profesional Tutelada (ULP)',
+  kicker = 'Índice de láminas',
+  altLink,
+} = Astro.props;
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-const indexedSlides = slides.map((slide, i) => ({ ...slide, num: i + 1 }));
+const totalSlides = items.length;
+const indexedSlides = items.map((slide, i) => ({ ...slide, num: i + 1 }));
 
 const drawerGroups = [
   { label: 'Panorama', items: indexedSlides.filter((s) => s.kind === 'panorama') },
@@ -30,7 +45,7 @@ const drawerGroups = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MOFI · Presentación — Práctica Profesional Tutelada (ULP)</title>
+    <title>{title}</title>
     <meta
       name="description"
       content="Presentación de MOFI, Mercado de Oficios: decisiones técnicas y de producto de una aplicación real para encontrar profesionales que resuelvan problemas del hogar. Práctica Profesional Tutelada, Tecnicatura Universitaria en Desarrollo de Software, Universidad de La Punta."
@@ -100,7 +115,7 @@ const drawerGroups = [
     >
       <header class="drawer__head">
         <div class="drawer__title-group">
-          <span class="drawer__kicker">Índice de láminas</span>
+          <span class="drawer__kicker">{kicker}</span>
           <span class="drawer__meta">{pad(totalSlides)} · MOFI</span>
         </div>
         <button type="button" class="drawer__close" data-drawer-close aria-label="Cerrar índice">
@@ -132,6 +147,13 @@ const drawerGroups = [
           ))
         }
       </nav>
+      {
+        altLink && (
+          <a class="drawer__alt" href={altLink.href}>
+            {altLink.label}
+          </a>
+        )
+      }
       <footer class="drawer__foot">
         <span><kbd>I</kbd> índice · <kbd>O</kbd> mapa · <kbd>F</kbd> pantalla · <kbd>H</kbd> ayuda</span>
       </footer>

@@ -1756,6 +1756,25 @@ strong {
   background: var(--paper);
 }
 
+.drawer__alt {
+  display: block;
+  border-top: 1px solid var(--rule-faint);
+  padding: 0.56rem 0.85rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--mark);
+  background: color-mix(in srgb, var(--mark) 6%, var(--paper-sheet));
+  transition: background 150ms ease;
+}
+
+.drawer__alt:hover {
+  background: color-mix(in srgb, var(--mark) 12%, var(--paper-sheet));
+}
+
 .drawer__foot kbd {
   font-family: var(--mono);
   padding: 0.05rem 0.28rem;

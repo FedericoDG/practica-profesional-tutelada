@@ -1,5 +1,5 @@
 ---
-import { slideMeta, slideNumber, totalSlides, type SlideKind } from '../data/slides';
+import { isAnnexSlide, slideMeta, slideNumber, slideTotal, type SlideKind } from '../data/slides';
 import TitleBlock from './TitleBlock.astro';
 
 interface Props {
@@ -12,6 +12,8 @@ interface Props {
 const { id, matter } = Astro.props;
 const meta = slideMeta(id);
 const n = slideNumber(id);
+const total = slideTotal(id);
+const isAnnex = isAnnexSlide(id);
 
 const labels: Record<SlideKind, string> = {
   panorama: 'Panorama',
@@ -20,6 +22,7 @@ const labels: Record<SlideKind, string> = {
   idea: 'Idea del equipo',
   cierre: 'Cierre',
 };
+const badgeLabel = isAnnex ? `Anexo · ${labels[meta.kind]}` : labels[meta.kind];
 ---
 
 <section
@@ -27,14 +30,14 @@ const labels: Record<SlideKind, string> = {
   id={id}
   data-slide
   aria-roledescription="diapositiva"
-  aria-label={`Diapositiva ${n} de ${totalSlides}: ${meta.title}`}
+  aria-label={`Diapositiva ${n} de ${total}: ${meta.title}`}
 >
   <div class="sheet" data-kind={meta.kind}>
     <header class="sheet__head">
-      <span class="sheet__n">{String(n).padStart(2, '0')} / {totalSlides}</span>
+      <span class="sheet__n">{String(n).padStart(2, '0')} / {total}</span>
       <span class="sheet__matter">{matter ?? meta.title}</span>
       <span class="sheet__spacer"></span>
-      <span class={`badge badge--${meta.kind}`}>{labels[meta.kind]}</span>
+      <span class={`badge badge--${meta.kind}`}>{badgeLabel}</span>
     </header>
 
     <div class="sheet__body">
@@ -42,7 +45,7 @@ const labels: Record<SlideKind, string> = {
     </div>
 
     <footer class="sheet__foot">
-      <TitleBlock n={n} total={totalSlides} title={meta.title} />
+      <TitleBlock n={n} total={total} title={meta.title} />
     </footer>
   </div>
 </section>

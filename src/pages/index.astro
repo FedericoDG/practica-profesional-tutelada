@@ -1,5 +1,6 @@
 ---
 import Deck from '../layouts/Deck.astro';
+import { annexSlides, slides } from '../data/slides';
 
 import Portada from '../components/slides/Portada.astro';
 import Problema from '../components/slides/Problema.astro';
@@ -7,29 +8,30 @@ import Propuesta from '../components/slides/Propuesta.astro';
 import Flujo from '../components/slides/Flujo.astro';
 import Negocio from '../components/slides/Negocio.astro';
 import Tiendas from '../components/slides/Tiendas.astro';
-import Operacion from '../components/slides/Operacion.astro';
 import Stack from '../components/slides/Stack.astro';
 import Arquitectura from '../components/slides/Arquitectura.astro';
-import Capas from '../components/slides/Capas.astro';
 import Firebase from '../components/slides/Firebase.astro';
 import Haversine from '../components/slides/Haversine.astro';
 import Datos from '../components/slides/Datos.astro';
 import Ci from '../components/slides/Ci.astro';
 import Deuda from '../components/slides/Deuda.astro';
 import Cierre from '../components/slides/Cierre.astro';
+
+const annexCount = String(annexSlides.length).padStart(2, '0');
 ---
 
-<Deck>
+<Deck
+  items={slides}
+  altLink={{ href: '/anexo', label: `Anexo para preguntas (${annexCount}) →` }}
+>
   <Portada />
   <Problema />
   <Propuesta />
   <Flujo />
   <Negocio />
   <Tiendas />
-  <Operacion />
   <Stack />
   <Arquitectura />
-  <Capas />
   <Firebase />
   <Haversine />
   <Datos />

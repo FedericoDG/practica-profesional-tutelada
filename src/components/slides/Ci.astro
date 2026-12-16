@@ -9,9 +9,9 @@ import { kickerNumber } from '../../data/slides';
     <p class="kicker">Decisión técnica · {kickerNumber('ci')}</p>
     <h2 class="pull">Automatización del despliegue: GitHub Actions y SSH sin intervención manual.</h2>
     <p class="lede">
-      La integración continua (CI) automatiza la construcción y validación de
-      cada cambio que entra a <span class="mono-code">main</span>: si algo falla, el pipeline se
-      detiene antes de afectar producción.
+      Automatizamos el paso a producción para que publicar sea solo hacer merge
+      a <span class="mono-code">main</span>: el pipeline compila, migra y levanta
+      el sistema, o se detiene si algo falla.
     </p>
   </div>
 

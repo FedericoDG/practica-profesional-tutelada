@@ -1,0 +1,17 @@
+---
+import Deck from '../layouts/Deck.astro';
+import { annexSlides } from '../data/slides';
+
+import Operacion from '../components/slides/Operacion.astro';
+import Capas from '../components/slides/Capas.astro';
+---
+
+<Deck
+  items={annexSlides}
+  title="MOFI · Anexo — Práctica Profesional Tutelada (ULP)"
+  kicker="Anexo · Respaldo"
+  altLink={{ href: '/', label: '← Volver a la presentación' }}
+>
+  <Operacion />
+  <Capas />
+</Deck>

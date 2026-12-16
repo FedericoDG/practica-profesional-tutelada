@@ -33,6 +33,10 @@ const sqlLines = [
   <div class="stack">
     <p class="kicker">Decisión técnica · {kickerNumber('datos')}</p>
     <h2 class="pull">La solución definitiva: modelo relacional y cercanía con PostGIS.</h2>
+    <p class="lede">
+      Extender PostgreSQL con PostGIS nos permitió guardar la ubicación como dato
+      espacial y resolver filtro por radio, distancia y orden en una sola consulta.
+    </p>
   </div>
 
   <DataModel />
@@ -40,7 +44,6 @@ const sqlLines = [
   <div class="datos-bottom cols">
     <div class="datos-sql">
       <CodeEditor
-        compact
         file="queries/buscar-profesionales.sql"
         lang="PostgreSQL · PostGIS"
         title="Consulta PostGIS · ST_DWithin + ST_Distance"
@@ -72,21 +75,40 @@ const sqlLines = [
   .datos-sql {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.5rem;
     min-width: 0;
+  }
+
+  .datos-sql :global(.ce__bar) {
+    padding: 0.42rem 0.72rem;
+    font-size: 0.74rem;
+  }
+
+  .datos-sql :global(.ce__lang) {
+    font-size: 0.64rem;
+  }
+
+  .datos-sql :global(.ce__body) {
+    padding: 0.6rem 0;
+    font-size: 0.8rem;
+    line-height: 1.56;
+  }
+
+  .datos-sql :global(.ce__ln) {
+    font-size: 0.72rem;
   }
 
   .datos-fns {
     margin: 0;
     display: grid;
-    gap: 0.28rem;
-    padding: 0.38rem 0.58rem;
+    gap: 0.45rem;
+    padding: 0.6rem 0.8rem;
     border: 1px solid rgba(28, 71, 110, 0.34);
     border-left: 3px solid var(--mark-line);
     background: var(--paper-card);
     box-shadow: 2px 2px 0 rgba(28, 71, 110, 0.06);
-    font-size: 0.72rem;
-    line-height: 1.32;
+    font-size: var(--fs-small);
+    line-height: 1.42;
   }
 
   @media print {
@@ -97,14 +119,14 @@ const sqlLines = [
 
   .datos-fns > div {
     display: grid;
-    grid-template-columns: 6.2rem minmax(0, 1fr);
-    gap: 0.45rem;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 0.55rem;
     align-items: baseline;
   }
 
   .datos-fns dt {
     font-family: var(--mono);
-    font-size: 0.68rem;
+    font-size: 0.82rem;
     font-weight: 600;
     color: var(--mark);
   }

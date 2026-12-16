@@ -8,6 +8,10 @@ import ArchDiagram from '../ArchDiagram.astro';
   <div class="stack">
     <p class="kicker">Decisión técnica · {kickerNumber('arquitectura')}</p>
     <h2 class="pull">Cómo se conectan las piezas: todo el tráfico pasa por Nginx y la API.</h2>
+    <p class="lede">
+      Elegimos una arquitectura centralizada: los tres clientes hablan solo con
+      la API vía Nginx, dejando datos y proveedores aislados en el servidor.
+    </p>
   </div>
 
   <ArchDiagram />

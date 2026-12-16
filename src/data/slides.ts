@@ -21,10 +21,8 @@ export const slides: SlideMeta[] = [
   { id: 'flujo', title: 'El circuito y el chat', kind: 'producto' },
   { id: 'negocio', title: 'Modelo de negocio', kind: 'idea' },
   { id: 'tiendas', title: 'El problema de las tiendas', kind: 'producto' },
-  { id: 'operacion', title: 'Operación y panel', kind: 'producto' },
   { id: 'stack', title: 'Stack y decisiones', kind: 'tecnica' },
   { id: 'arquitectura', title: 'Arquitectura del sistema', kind: 'tecnica' },
-  { id: 'capas', title: 'Capas de la API', kind: 'tecnica' },
   { id: 'firebase', title: 'Firebase · identidad sin fricción', kind: 'tecnica' },
   { id: 'haversine', title: 'El primer intento: Haversine', kind: 'tecnica' },
   { id: 'datos', title: 'Modelo de datos · PostGIS', kind: 'tecnica' },
@@ -33,25 +31,46 @@ export const slides: SlideMeta[] = [
   { id: 'cierre', title: 'Cierre', kind: 'cierre' },
 ];
 
+export const annexSlides: SlideMeta[] = [
+  { id: 'operacion', title: 'Operación y panel', kind: 'producto' },
+  { id: 'capas', title: 'Capas de la API', kind: 'tecnica' },
+];
+
 export const totalSlides = slides.length;
+
+function collectionFor(id: string): SlideMeta[] {
+  if (slides.some((s) => s.id === id)) return slides;
+  if (annexSlides.some((s) => s.id === id)) return annexSlides;
+  throw new Error(`Diapositiva desconocida: "${id}". Revisa src/data/slides.ts`);
+}
+
+export function isAnnexSlide(id: string): boolean {
+  return annexSlides.some((s) => s.id === id);
+}
+
+export function slideTotal(id: string): number {
+  return collectionFor(id).length;
+}
 
 /** Numero de rotulo (1-based) dentro de su tipo: "Decisión técnica · 02". */
 export function kickerNumber(id: string): string {
+  const list = collectionFor(id);
   const kind = slideMeta(id).kind;
-  const sameKind = slides.filter((s) => s.kind === kind);
+  const sameKind = list.filter((s) => s.kind === kind);
   const n = sameKind.findIndex((s) => s.id === id) + 1;
   return String(n).padStart(2, '0');
 }
 
 /** 1-based slide number for an id. */
 export function slideNumber(id: string): number {
-  const i = slides.findIndex((s) => s.id === id);
-  if (i < 0) throw new Error(`Diapositiva desconocida: "${id}". Revisa src/data/slides.ts`);
+  const list = collectionFor(id);
+  const i = list.findIndex((s) => s.id === id);
   return i + 1;
 }
 
 export function slideMeta(id: string): SlideMeta {
-  const meta = slides.find((s) => s.id === id);
+  const list = collectionFor(id);
+  const meta = list.find((s) => s.id === id);
   if (!meta) throw new Error(`Diapositiva desconocida: "${id}". Revisa src/data/slides.ts`);
   return meta;
 }
